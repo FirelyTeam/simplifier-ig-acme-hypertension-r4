@@ -1,0 +1,52 @@
+{
+  "resourceType": "Practitioner",
+  "id": "ht-practitioner-chen",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/NamingSystem/Practitioner-Identifier",
+      "value": "9876543213"
+    }
+  ],
+  "name": [
+    {
+      "family": "Chen",
+      "given": [
+        "Emily",
+        "Lin"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "use": "official"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+1-555-200-3000",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "dr.chen@acme-health.org"
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+            "code": "MD",
+            "display": "Doctor of Medicine"
+          }
+        ]
+      }
+    }
+  ]
+}

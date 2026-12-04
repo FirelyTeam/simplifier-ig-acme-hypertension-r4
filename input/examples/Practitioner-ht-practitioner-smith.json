@@ -1,0 +1,52 @@
+{
+  "resourceType": "Practitioner",
+  "id": "ht-practitioner-smith",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/NamingSystem/Practitioner-Identifier",
+      "value": "1234567893"
+    }
+  ],
+  "name": [
+    {
+      "family": "Smith",
+      "given": [
+        "John",
+        "Robert"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "use": "official"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+1-555-100-2000",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "dr.smith@acme-health.org"
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+            "code": "MD",
+            "display": "Doctor of Medicine"
+          }
+        ]
+      }
+    }
+  ]
+}

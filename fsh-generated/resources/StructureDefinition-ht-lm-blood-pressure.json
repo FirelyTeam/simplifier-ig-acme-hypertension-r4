@@ -1,0 +1,185 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-lm-blood-pressure",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
+  "name": "BloodPressureReading",
+  "title": "Blood Pressure Reading",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "A single blood pressure measurement recording systolic and diastolic values, the method used, and contextual information.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/BloodPressureReading",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "BloodPressureReading",
+        "path": "BloodPressureReading",
+        "short": "Blood Pressure Reading",
+        "definition": "A single blood pressure measurement recording systolic and diastolic values, the method used, and contextual information."
+      },
+      {
+        "id": "BloodPressureReading.patient",
+        "path": "BloodPressureReading.patient",
+        "short": "Patient",
+        "definition": "The patient whose blood pressure was measured.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.performer",
+        "path": "BloodPressureReading.performer",
+        "short": "Who performed the measurement",
+        "definition": "Clinician or device that performed the measurement.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.effectiveDateTime",
+        "path": "BloodPressureReading.effectiveDateTime",
+        "short": "Measurement date/time",
+        "definition": "When the blood pressure was measured.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.method",
+        "path": "BloodPressureReading.method",
+        "short": "Measurement method",
+        "definition": "How the blood pressure was measured (e.g., non-invasive, cuff method, automatic monitor, invasive).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-blood-pressure-method"
+        }
+      },
+      {
+        "id": "BloodPressureReading.systolic",
+        "path": "BloodPressureReading.systolic",
+        "short": "Systolic pressure",
+        "definition": "The systolic component of the blood pressure.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.systolic.value",
+        "path": "BloodPressureReading.systolic.value",
+        "short": "Systolic value",
+        "definition": "Numeric systolic pressure in mmHg.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.systolic.unit",
+        "path": "BloodPressureReading.systolic.unit",
+        "short": "Unit",
+        "definition": "Unit of measure – always mmHg.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.diastolic",
+        "path": "BloodPressureReading.diastolic",
+        "short": "Diastolic pressure",
+        "definition": "The diastolic component of the blood pressure.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.diastolic.value",
+        "path": "BloodPressureReading.diastolic.value",
+        "short": "Diastolic value",
+        "definition": "Numeric diastolic pressure in mmHg.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.diastolic.unit",
+        "path": "BloodPressureReading.diastolic.unit",
+        "short": "Unit",
+        "definition": "Unit of measure – always mmHg.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "BloodPressureReading.status",
+        "path": "BloodPressureReading.status",
+        "short": "Reading status",
+        "definition": "The status of the observation (e.g., final, amended).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      }
+    ]
+  }
+}

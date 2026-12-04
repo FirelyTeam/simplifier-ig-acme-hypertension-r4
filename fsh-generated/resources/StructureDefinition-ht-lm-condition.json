@@ -1,0 +1,133 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-lm-condition",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition",
+  "name": "HypertensionDiagnosis",
+  "title": "Hypertension Diagnosis",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "A clinical assertion that a patient has a hypertensive disorder, including severity, onset, and supporting evidence.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/HypertensionDiagnosis",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "HypertensionDiagnosis",
+        "path": "HypertensionDiagnosis",
+        "short": "Hypertension Diagnosis",
+        "definition": "A clinical assertion that a patient has a hypertensive disorder, including severity, onset, and supporting evidence."
+      },
+      {
+        "id": "HypertensionDiagnosis.patient",
+        "path": "HypertensionDiagnosis.patient",
+        "short": "Patient",
+        "definition": "The patient diagnosed with hypertension.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionDiagnosis.clinicalStatus",
+        "path": "HypertensionDiagnosis.clinicalStatus",
+        "short": "Clinical status",
+        "definition": "active | recurrence | relapse | inactive | remission | resolved.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionDiagnosis.verificationStatus",
+        "path": "HypertensionDiagnosis.verificationStatus",
+        "short": "Verification status",
+        "definition": "unconfirmed | provisional | differential | confirmed | refuted | entered-in-error.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionDiagnosis.code",
+        "path": "HypertensionDiagnosis.code",
+        "short": "Diagnosis code",
+        "definition": "The specific hypertensive disorder (from SNOMED CT hierarchy under 38341003).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-hypertensive-disorders"
+        }
+      },
+      {
+        "id": "HypertensionDiagnosis.severity",
+        "path": "HypertensionDiagnosis.severity",
+        "short": "Severity",
+        "definition": "The subjective severity of the condition (e.g., mild, moderate, severe).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionDiagnosis.onset",
+        "path": "HypertensionDiagnosis.onset",
+        "short": "Onset",
+        "definition": "When the hypertension was first noted or diagnosed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionDiagnosis.supportingEvidence",
+        "path": "HypertensionDiagnosis.supportingEvidence",
+        "short": "Supporting blood pressure readings",
+        "definition": "Blood pressure observations that support the diagnosis.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

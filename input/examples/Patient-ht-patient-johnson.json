@@ -1,0 +1,96 @@
+{
+  "resourceType": "Patient",
+  "id": "ht-patient-johnson",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          }
+        ]
+      },
+      "system": "https://fake-acme.org/fhir/NamingSystem/Patient-Identifier",
+      "value": "PT-20231015-001",
+      "assigner": {
+        "display": "ACME Health"
+      }
+    }
+  ],
+  "name": [
+    {
+      "family": "Johnson",
+      "given": [
+        "Sarah",
+        "Marie"
+      ],
+      "use": "official"
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1968-03-22",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+1-555-234-5678",
+      "use": "mobile"
+    },
+    {
+      "system": "email",
+      "value": "sarah.johnson@example.com"
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "1219 South Walnut Street"
+      ],
+      "city": "Springfield",
+      "state": "IL",
+      "postalCode": "62704",
+      "country": "US"
+    }
+  ],
+  "contact": [
+    {
+      "relationship": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+              "code": "C",
+              "display": "Emergency Contact"
+            }
+          ]
+        }
+      ],
+      "name": {
+        "family": "Johnson",
+        "given": [
+          "Michael"
+        ]
+      },
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "+1-555-234-5679",
+          "use": "mobile"
+        }
+      ]
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/ht-practitioner-smith",
+      "display": "Dr. John Robert Smith"
+    }
+  ]
+}

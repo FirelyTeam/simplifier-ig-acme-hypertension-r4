@@ -1,0 +1,85 @@
+{
+  "resourceType": "Goal",
+  "id": "ht-goal-bp-target",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+    ]
+  },
+  "lifecycleStatus": "active",
+  "achievementStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+        "code": "in-progress",
+        "display": "In Progress"
+      }
+    ]
+  },
+  "description": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "315612005",
+        "display": "Target systolic blood pressure"
+      }
+    ],
+    "text": "Maintain blood pressure below 130/80 mmHg"
+  },
+  "subject": {
+    "reference": "Patient/ht-patient-johnson",
+    "display": "Sarah Marie Johnson"
+  },
+  "startDate": "2024-11-01",
+  "target": [
+    {
+      "measure": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          }
+        ]
+      },
+      "detailQuantity": {
+        "value": 130,
+        "comparator": "<",
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      },
+      "dueDate": "2025-05-01"
+    },
+    {
+      "measure": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          }
+        ]
+      },
+      "detailQuantity": {
+        "value": 80,
+        "comparator": "<",
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      },
+      "dueDate": "2025-05-01"
+    }
+  ],
+  "statusDate": "2024-11-01",
+  "expressedBy": {
+    "reference": "Practitioner/ht-practitioner-smith",
+    "display": "Dr. John Robert Smith"
+  },
+  "addresses": [
+    {
+      "reference": "Condition/ht-condition-hypertension",
+      "display": "Hypertensive disorder"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "resourceType": "ValueSet",
+  "id": "ht-hypertensive-disorders",
+  "url": "https://fake-acme.org/fhir/ValueSet/ht-hypertensive-disorders",
+  "name": "HypertensiveDisorders",
+  "title": "Hypertensive Disorders",
+  "status": "active",
+  "experimental": false,
+  "publisher": "ACME",
+  "description": "A value set containing SNOMED CT codes for hypertensive disorder, systemic arterial (disorder) and all its subtypes. This includes essential hypertension, secondary hypertension, malignant hypertension, and other specific forms of systemic arterial hypertensive disorders. Used to code the Condition.code element in the Hypertension Diagnosis profile for remote patient monitoring applications.",
+  "purpose": "To provide a standardized set of codes for documenting hypertension diagnoses in remote patient monitoring programs. This value set ensures consistent coding of hypertensive conditions across the care continuum, supporting accurate diagnosis tracking, clinical decision support, quality measurement, and interoperability.",
+  "immutable": false,
+  "copyright": "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "is-a",
+            "value": "38341003"
+          }
+        ]
+      }
+    ]
+  }
+}

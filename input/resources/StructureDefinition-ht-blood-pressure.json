@@ -1,0 +1,48 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-blood-pressure",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure",
+  "name": "HtBloodPressure",
+  "title": "Hypertension Monitoring Blood Pressure",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Blood pressure observation profile for remote patient monitoring of hypertension. This profile constrains the vital signs blood pressure profile to capture systolic and diastolic measurements from patients, including the measurement method (e.g., manual, automatic device, home monitoring device). The profile ensures that blood pressure readings are linked to the monitored patient and tracks who performed the measurement, enabling healthcare providers to monitor trends and adjust treatment plans accordingly.",
+  "purpose": "To standardize the capture and exchange of blood pressure measurements in a remote patient monitoring context, supporting clinical decision-making for hypertension management. This profile enables tracking of both in-clinic and at-home blood pressure readings, facilitating early detection of hypertensive episodes and evaluation of treatment effectiveness.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/bp",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Observation.performer",
+        "path": "Observation.performer",
+        "mustSupport": true
+      },
+      {
+        "id": "Observation.method",
+        "path": "Observation.method",
+        "min": 1,
+        "mustSupport": true,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-blood-pressure-method"
+        }
+      }
+    ]
+  }
+}

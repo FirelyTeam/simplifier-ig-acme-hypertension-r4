@@ -1,0 +1,14 @@
+title: ACME Hypertension Remote Patient Monitoring IG
+description: 
+version: 0.1.0
+style-root: project
+style-name: custom
+numbered-headings: false
+# --------------------------------------- #
+# Start of non-standard Simplifier fields #
+# --------------------------------------- #
+id: acme.hypertension.r4
+status: draft # draft | active | retired | unknown
+fhirVersion: 4.0.1
+canonical: https://fake-acme.org/fhir
+url-key: acme-hypertension-r4

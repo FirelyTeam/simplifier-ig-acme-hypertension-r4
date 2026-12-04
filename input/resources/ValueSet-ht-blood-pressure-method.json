@@ -1,0 +1,39 @@
+{
+  "resourceType": "ValueSet",
+  "id": "ht-blood-pressure-method",
+  "url": "https://fake-acme.org/fhir/ValueSet/ht-blood-pressure-method",
+  "name": "HtBloodPressureMethod",
+  "title": "Blood Pressure Measurement Method",
+  "status": "active",
+  "experimental": false,
+  "publisher": "ACME",
+  "description": "A value set containing SNOMED CT codes for blood pressure measurement methods. This includes non-invasive methods (manual cuff, automatic monitor) and invasive methods (intra-arterial). Used to code the Observation.method element in the Hypertension Monitoring Blood Pressure profile to specify how blood pressure readings were obtained in remote patient monitoring contexts.",
+  "purpose": "To provide standardized codes for documenting the method used to measure blood pressure in remote monitoring programs. This enables differentiation between clinic-based measurements, home monitoring device readings, and invasive measurements, which is critical for proper interpretation of blood pressure values and clinical decision-making.",
+  "immutable": false,
+  "copyright": "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "22762002",
+            "display": "Non-invasive"
+          },
+          {
+            "code": "371911009",
+            "display": "Measurement of blood pressure using cuff method"
+          },
+          {
+            "code": "95691000146106",
+            "display": "Measurement of blood pressure using automatic blood pressure monitor"
+          },
+          {
+            "code": "10179008",
+            "display": "Invasive"
+          }
+        ]
+      }
+    ]
+  }
+}

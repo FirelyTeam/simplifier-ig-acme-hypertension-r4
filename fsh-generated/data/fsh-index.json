@@ -1,0 +1,82 @@
+[
+  {
+    "outputFile": "ConceptMap-ht-cm-blood-pressure.json",
+    "fshName": "ht-cm-blood-pressure",
+    "fshType": "Instance",
+    "fshFile": "logical.fsh",
+    "startLine": 264,
+    "endLine": 343
+  },
+  {
+    "outputFile": "ConceptMap-ht-cm-condition.json",
+    "fshName": "ht-cm-condition",
+    "fshType": "Instance",
+    "fshFile": "logical.fsh",
+    "startLine": 346,
+    "endLine": 407
+  },
+  {
+    "outputFile": "ConceptMap-ht-cm-management-plan.json",
+    "fshName": "ht-cm-management-plan",
+    "fshType": "Instance",
+    "fshFile": "logical.fsh",
+    "startLine": 412,
+    "endLine": 679
+  },
+  {
+    "outputFile": "ConceptMap-ht-cm-patient.json",
+    "fshName": "ht-cm-patient",
+    "fshType": "Instance",
+    "fshFile": "logical.fsh",
+    "startLine": 149,
+    "endLine": 224
+  },
+  {
+    "outputFile": "ConceptMap-ht-cm-practitioner.json",
+    "fshName": "ht-cm-practitioner",
+    "fshType": "Instance",
+    "fshFile": "logical.fsh",
+    "startLine": 227,
+    "endLine": 261
+  },
+  {
+    "outputFile": "StructureDefinition-ht-lm-blood-pressure.json",
+    "fshName": "BloodPressureReading",
+    "fshType": "Logical",
+    "fshFile": "logical.fsh",
+    "startLine": 48,
+    "endLine": 67
+  },
+  {
+    "outputFile": "StructureDefinition-ht-lm-condition.json",
+    "fshName": "HypertensionDiagnosis",
+    "fshType": "Logical",
+    "fshFile": "logical.fsh",
+    "startLine": 72,
+    "endLine": 87
+  },
+  {
+    "outputFile": "StructureDefinition-ht-lm-management-plan.json",
+    "fshName": "HypertensionManagementPlan",
+    "fshType": "Logical",
+    "fshFile": "logical.fsh",
+    "startLine": 93,
+    "endLine": 138
+  },
+  {
+    "outputFile": "StructureDefinition-ht-lm-patient.json",
+    "fshName": "HypertensionPatient",
+    "fshType": "Logical",
+    "fshFile": "logical.fsh",
+    "startLine": 12,
+    "endLine": 28
+  },
+  {
+    "outputFile": "StructureDefinition-ht-lm-practitioner.json",
+    "fshName": "HypertensionPractitioner",
+    "fshType": "Logical",
+    "fshFile": "logical.fsh",
+    "startLine": 33,
+    "endLine": 43
+  }
+]

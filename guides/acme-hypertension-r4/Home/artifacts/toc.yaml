@@ -1,0 +1,16 @@
+- name: Index
+  filename: index.page.md
+- name: CapabilityStatement
+  filename: capabilitystatement
+- name: CodeSystem
+  filename: codesystem
+- name: ConceptMap
+  filename: conceptmap
+- name: Logical
+  filename: logical
+- name: StructureDefinition
+  filename: structuredefinition
+- name: ValueSet
+  filename: valueset
+- name: Examples
+  filename: examples

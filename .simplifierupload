@@ -1,0 +1,7 @@
+!scripts/
+!.github/
+!validator/advisor.json
+!validator/README.md
+!feed.config.json
+!fsh-generated\data\fsh-index.json
+!pipelines/

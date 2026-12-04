@@ -1,0 +1,97 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ht-cm-condition",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ht-cm-condition",
+  "title": "Logical Model Map: HypertensionDiagnosis → HtCondition",
+  "description": "Maps elements from the HypertensionDiagnosis logical model to the HtCondition FHIR profile.",
+  "publisher": "ACME",
+  "name": "HtCmCondition",
+  "status": "draft",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ht-condition",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-condition",
+      "element": [
+        {
+          "code": "patient",
+          "display": "Patient",
+          "target": [
+            {
+              "code": "Condition.subject",
+              "display": "Condition.subject",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "clinicalStatus",
+          "display": "Clinical status",
+          "target": [
+            {
+              "code": "Condition.clinicalStatus",
+              "display": "Condition.clinicalStatus",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "verificationStatus",
+          "display": "Verification status",
+          "target": [
+            {
+              "code": "Condition.verificationStatus",
+              "display": "Condition.verificationStatus",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "code",
+          "display": "Diagnosis code",
+          "target": [
+            {
+              "code": "Condition.code",
+              "display": "Condition.code",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "severity",
+          "display": "Severity",
+          "target": [
+            {
+              "code": "Condition.severity",
+              "display": "Condition.severity",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "onset",
+          "display": "Onset",
+          "target": [
+            {
+              "code": "Condition.onset[x]",
+              "display": "Condition.onset[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "supportingEvidence",
+          "display": "Supporting blood pressure readings",
+          "target": [
+            {
+              "code": "Condition.evidence.detail",
+              "display": "Condition.evidence.detail",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

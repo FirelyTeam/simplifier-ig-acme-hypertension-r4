@@ -1,0 +1,33 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-practitioner",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+  "name": "HtPractitioner",
+  "title": "Hypertension Practitioner",
+  "status": "draft",
+  "description": "Practitioner profile for healthcare providers involved in remote patient monitoring for hypertension. This profile captures essential identifying information for clinicians who prescribe antihypertensive medications, review blood pressure readings, adjust treatment plans, and provide clinical oversight for monitored patients. It requires practitioner identifiers and names to ensure proper attribution of clinical actions and support care team coordination.",
+  "purpose": "To standardize the representation of healthcare providers participating in hypertension remote monitoring programs. This profile ensures consistent identification of clinicians for prescription management, clinical oversight, and care coordination. It supports proper attribution of clinical decisions, enables communication among care team members, and facilitates quality measurement and accountability in hypertension management.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Practitioner",
+  "baseDefinition": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Practitioner.identifier",
+        "path": "Practitioner.identifier",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "Practitioner.name",
+        "path": "Practitioner.name",
+        "min": 1,
+        "mustSupport": true
+      }
+    ]
+  },
+  "publisher": "ACME"
+}

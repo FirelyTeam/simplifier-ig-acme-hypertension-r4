@@ -1,0 +1,4 @@
+- name: Patient Device
+  filename: patient-device.page.md
+- name: Practitioner App
+  filename: practitioner-app.page.md

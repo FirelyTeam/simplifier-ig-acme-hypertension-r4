@@ -1,0 +1,82 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-condition",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-condition",
+  "name": "HtCondition",
+  "title": "Hypertension Diagnosis",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Condition profile representing a hypertension diagnosis for patients enrolled in remote monitoring programs. This profile captures the clinical status, verification status, and severity of hypertensive disorders. It requires coded hypertension diagnoses (hypertensive disorder, systemic arterial, or more specific subtypes) and tracks the onset date and clinical course. The profile ensures that the diagnosis is properly verified and linked to the patient being monitored, supporting accurate clinical decision-making and treatment planning.",
+  "purpose": "To standardize the documentation of hypertension diagnoses in remote patient monitoring scenarios. This profile enables consistent recording of hypertensive conditions with appropriate clinical context, supporting care coordination, treatment selection, risk stratification, and quality measurement. It ensures that all stakeholders have access to accurate and current information about the patient's hypertensive condition and its severity.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Condition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Condition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Condition.clinicalStatus",
+        "path": "Condition.clinicalStatus",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "Condition.verificationStatus",
+        "path": "Condition.verificationStatus",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "Condition.severity",
+        "path": "Condition.severity",
+        "mustSupport": true
+      },
+      {
+        "id": "Condition.code",
+        "path": "Condition.code",
+        "definition": "Hypertensive disorder, systemic arterial (disorder) or any more specific disorder.",
+        "min": 1,
+        "mustSupport": true,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-hypertensive-disorders"
+        }
+      },
+      {
+        "id": "Condition.subject",
+        "path": "Condition.subject",
+        "mustSupport": true,
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Condition.onset[x]",
+        "path": "Condition.onset[x]",
+        "mustSupport": true,
+        "min": 1
+      },
+      {
+        "id": "Condition.evidence.detail",
+        "path": "Condition.evidence.detail",
+        "mustSupport": true,
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure",
+              "http://hl7.org/fhir/StructureDefinition/Resource"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

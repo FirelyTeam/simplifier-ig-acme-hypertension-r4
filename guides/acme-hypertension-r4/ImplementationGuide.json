@@ -1,0 +1,720 @@
+{
+  "resourceType": "ImplementationGuide",
+  "id": "acme.hypertension.r4",
+  "url": "https://fake-acme.org/fhir/ImplementationGuide/acme.hypertension.r4",
+  "version": "0.1.0",
+  "name": "ACMEHypertensionRemotePatientMonitoringIG",
+  "title": "ACME Hypertension Remote Patient Monitoring IG",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "ACME Hypertension Remote Patient Monitoring IG: sharing home blood pressure readings, care plans and medication between patient apps and clinical systems.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+          "code": "001"
+        }
+      ]
+    }
+  ],
+  "packageId": "acme.hypertension.r4",
+  "fhirVersion": [
+    "4.0.1"
+  ],
+  "definition": {
+    "resource": [
+      {
+        "reference": {
+          "reference": "CapabilityStatement/ht-patient-app"
+        },
+        "name": "HT Patient Application",
+        "description": "Expected capabilities of the patient-facing mobile application in the hypertension remote monitoring program. The app submits home blood pressure readings and weekly check-in questionnaire responses, and reads the patient's own care plan, goals and medications.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/ht-practitioner-app"
+        },
+        "name": "HT Practitioner RPM Application",
+        "description": "Expected capabilities of the practitioner remote patient monitoring application in the hypertension remote monitoring program. The app reviews blood pressure trends and check-in questionnaires, and manages the patient's diagnosis, goals, care plan and antihypertensive medication.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/ht-antihypertensive-medications"
+        },
+        "name": "ACME Antihypertensive Medications",
+        "description": "A code system defining antihypertensive medications used in the ACME remote patient monitoring program for hypertension. This code system includes common blood pressure-lowering medications across multiple drug classes including ACE inhibitors, calcium channel blockers, angiotensin receptor blockers, beta blockers, and diuretics. Each code represents a specific medication with its therapeutic class and typical dosing information.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Questionnaire/ht-weekly-check-in"
+        },
+        "name": "Hypertension Weekly Check-in",
+        "description": "Weekly self-reported check-in for patients enrolled in the hypertension remote monitoring program, covering medication adherence, symptoms and lifestyle. Patients complete it in the patient app; the care team reviews the responses alongside the home blood pressure readings.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-blood-pressure"
+        },
+        "name": "Hypertension Monitoring Blood Pressure",
+        "description": "Blood pressure observation profile for remote patient monitoring of hypertension. This profile constrains the vital signs blood pressure profile to capture systolic and diastolic measurements from patients, including the measurement method (e.g., manual, automatic device, home monitoring device). The profile ensures that blood pressure readings are linked to the monitored patient and tracks who performed the measurement, enabling healthcare providers to monitor trends and adjust treatment plans accordingly.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-care-plan"
+        },
+        "name": "Hypertension Management Plan",
+        "description": "Care plan profile for structured hypertension clinical management in a remote patient monitoring context. This profile defines a comprehensive care plan that coordinates all aspects of hypertension management, including monitoring schedules, treatment goals, medication regimens, and lifestyle modifications. It references blood pressure goals, medication requests, and activity definitions, providing a cohesive framework for managing the patient's condition. The plan tracks the care team involved and ensures proper categorization as a hypertension clinical management plan.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-condition"
+        },
+        "name": "Hypertension Diagnosis",
+        "description": "Condition profile representing a hypertension diagnosis for patients enrolled in remote monitoring programs. This profile captures the clinical status, verification status, and severity of hypertensive disorders. It requires coded hypertension diagnoses (hypertensive disorder, systemic arterial, or more specific subtypes) and tracks the onset date and clinical course. The profile ensures that the diagnosis is properly verified and linked to the patient being monitored, supporting accurate clinical decision-making and treatment planning.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-goal"
+        },
+        "name": "Hypertension Treatment Goal",
+        "description": "Goal profile for defining blood pressure targets and treatment objectives in remote patient monitoring for hypertension. This profile captures specific, measurable goals such as target systolic and diastolic blood pressure ranges, lifestyle modification objectives, and medication adherence targets. It tracks the lifecycle status of goals, who expressed or set the goal, and when the goal status was last updated. The profile ensures goals are properly linked to the patient and, when applicable, to the practitioner who established them.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-medication-request"
+        },
+        "name": "Antihypertensive Medication Request",
+        "description": "Medication request profile for antihypertensive medications prescribed as part of remote patient monitoring for hypertension. This profile captures prescription orders for blood pressure-lowering medications, including the medication details, dosage instructions, and prescribing information. It ensures that medication requests are properly linked to the monitored patient and the prescribing practitioner, with clear documentation of the authoring date and dosing regimen. The profile supports medication adherence tracking and enables healthcare providers to adjust treatment based on remote blood pressure monitoring results.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-patient"
+        },
+        "name": "Hypertension Patient",
+        "description": "Patient profile for individuals enrolled in a remote hypertension monitoring program. This profile ensures that essential demographic and contact information is captured for patients undergoing hypertension management. It mandates key identifying information including name (family and given names), gender (required for clinical risk assessment), date of birth, and contact details. These data elements are critical for patient identification, risk stratification, communication, and coordination of care in a remote monitoring context.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-practitioner"
+        },
+        "name": "Hypertension Practitioner",
+        "description": "Practitioner profile for healthcare providers involved in remote patient monitoring for hypertension. This profile captures essential identifying information for clinicians who prescribe antihypertensive medications, review blood pressure readings, adjust treatment plans, and provide clinical oversight for monitored patients. It requires practitioner identifiers and names to ensure proper attribution of clinical actions and support care team coordination.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/ht-antihypertensive-medications"
+        },
+        "name": "Antihypertensive Medications",
+        "description": "A value set containing all codes from the ACME Antihypertensive Medications code system. This includes ACE inhibitors (lisinopril, enalapril), calcium channel blockers (amlodipine), angiotensin receptor blockers (losartan), beta blockers (metoprolol), and diuretics (hydrochlorothiazide) used in remote patient monitoring for hypertension. Used to code the MedicationRequest.medicationCodeableConcept element in the Antihypertensive Medication Request profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/ht-blood-pressure-method"
+        },
+        "name": "Blood Pressure Measurement Method",
+        "description": "A value set containing SNOMED CT codes for blood pressure measurement methods. This includes non-invasive methods (manual cuff, automatic monitor) and invasive methods (intra-arterial). Used to code the Observation.method element in the Hypertension Monitoring Blood Pressure profile to specify how blood pressure readings were obtained in remote patient monitoring contexts.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/ht-hypertension-management-goals"
+        },
+        "name": "Hypertension Management Goals",
+        "description": "A value set containing SNOMED CT codes for management goals in hypertension care. This includes target blood pressure parameters (systolic and diastolic), as well as all other target parameters defined under the 'Target parameter (observable entity)' hierarchy such as weight management, medication adherence, and lifestyle modification targets. Used to code the Goal.description element in the Hypertension Treatment Goal profile to specify what clinical or behavioral parameter the goal addresses.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/ht-hypertensive-disorders"
+        },
+        "name": "Hypertensive Disorders",
+        "description": "A value set containing SNOMED CT codes for hypertensive disorder, systemic arterial (disorder) and all its subtypes. This includes essential hypertension, secondary hypertension, malignant hypertension, and other specific forms of systemic arterial hypertensive disorders. Used to code the Condition.code element in the Hypertension Diagnosis profile for remote patient monitoring applications.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/ht-cm-blood-pressure"
+        },
+        "name": "Logical Model Map: BloodPressureReading → HtBloodPressure",
+        "description": "Maps elements from the BloodPressureReading logical model to the HtBloodPressure FHIR profile (Observation).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/ht-cm-condition"
+        },
+        "name": "Logical Model Map: HypertensionDiagnosis → HtCondition",
+        "description": "Maps elements from the HypertensionDiagnosis logical model to the HtCondition FHIR profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/ht-cm-management-plan"
+        },
+        "name": "Logical Model Map: HypertensionManagementPlan → FHIR Profiles",
+        "description": "Maps elements from the combined HypertensionManagementPlan logical model to the HtCarePlan, HtGoal, and HtMedicationRequest FHIR profiles.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/ht-cm-patient"
+        },
+        "name": "Logical Model Map: HypertensionPatient → HtPatient",
+        "description": "Maps elements from the HypertensionPatient logical model to the HtPatient FHIR profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/ht-cm-practitioner"
+        },
+        "name": "Logical Model Map: HypertensionPractitioner → HtPractitioner",
+        "description": "Maps elements from the HypertensionPractitioner logical model to the HtPractitioner FHIR profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-lm-blood-pressure"
+        },
+        "name": "Blood Pressure Reading",
+        "description": "A single blood pressure measurement recording systolic and diastolic values, the method used, and contextual information.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-lm-condition"
+        },
+        "name": "Hypertension Diagnosis",
+        "description": "A clinical assertion that a patient has a hypertensive disorder, including severity, onset, and supporting evidence.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-lm-management-plan"
+        },
+        "name": "Hypertension Management Plan",
+        "description": "A comprehensive plan that coordinates the management of a patient's hypertension. Combines the care plan, blood pressure goals, and antihypertensive medication prescriptions into a single domain concept.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-lm-patient"
+        },
+        "name": "Hypertension Patient",
+        "description": "A person enrolled in and monitored by a hypertension management program.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ht-lm-practitioner"
+        },
+        "name": "Hypertension Practitioner",
+        "description": "A healthcare professional involved in the management of hypertensive patients (e.g., physician, nurse practitioner).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CarePlan/ht-care-plan-hypertension-management"
+        },
+        "name": "Remote Hypertension Monitoring Care Plan",
+        "description": "Comprehensive care plan for remote patient monitoring and management of hypertension, including medication, lifestyle modifications, and regular blood pressure monitoring.",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+      },
+      {
+        "reference": {
+          "reference": "CarePlan/ht-care-plan-williams-management"
+        },
+        "name": "Comprehensive Hypertension Management Plan",
+        "description": "Integrated care plan for managing hypertension with medication therapy, lifestyle modifications, regular monitoring, and patient education to achieve blood pressure control.",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+      },
+      {
+        "reference": {
+          "reference": "Condition/ht-condition-hypertension"
+        },
+        "name": "Ht Condition Hypertension",
+        "description": "Condition for Sarah Marie Johnson",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-condition"
+      },
+      {
+        "reference": {
+          "reference": "Condition/ht-condition-williams-hypertension"
+        },
+        "name": "Ht Condition Williams Hypertension",
+        "description": "Condition for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-condition"
+      },
+      {
+        "reference": {
+          "reference": "Goal/ht-goal-bp-target"
+        },
+        "name": "Ht Goal Bp Target",
+        "description": "Maintain blood pressure below 130/80 mmHg",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+      },
+      {
+        "reference": {
+          "reference": "Goal/ht-goal-williams-bp-control"
+        },
+        "name": "Ht Goal Williams Bp Control",
+        "description": "Achieve and maintain blood pressure below 135/85 mmHg",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+      },
+      {
+        "reference": {
+          "reference": "MedicationRequest/ht-medication-request-lisinopril"
+        },
+        "name": "Ht Medication Request Lisinopril",
+        "description": "MedicationRequest for Sarah Marie Johnson",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+      },
+      {
+        "reference": {
+          "reference": "MedicationRequest/ht-medication-request-williams-amlodipine"
+        },
+        "name": "Ht Medication Request Williams Amlodipine",
+        "description": "MedicationRequest for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+      },
+      {
+        "reference": {
+          "reference": "MedicationRequest/ht-medication-request-williams-hydrochlorothiazide"
+        },
+        "name": "Ht Medication Request Williams Hydrochlorothiazide",
+        "description": "MedicationRequest for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-home-measurement"
+        },
+        "name": "Ht Blood Pressure Home Measurement",
+        "description": "Observation for Sarah Marie Johnson",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-baseline"
+        },
+        "name": "Ht Blood Pressure Williams Baseline",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-clinic"
+        },
+        "name": "Ht Blood Pressure Williams Clinic",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-home-apr15"
+        },
+        "name": "Ht Blood Pressure Williams Home Apr15",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-home-feb20"
+        },
+        "name": "Ht Blood Pressure Williams Home Feb20",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-home-jan15"
+        },
+        "name": "Ht Blood Pressure Williams Home Jan15",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-blood-pressure-williams-home-mar10"
+        },
+        "name": "Ht Blood Pressure Williams Home Mar10",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Patient/ht-patient-johnson"
+        },
+        "name": "Sarah Marie Johnson",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+      },
+      {
+        "reference": {
+          "reference": "Patient/ht-patient-williams"
+        },
+        "name": "Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+      },
+      {
+        "reference": {
+          "reference": "Practitioner/ht-practitioner-chen"
+        },
+        "name": "Emily Lin Chen",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner"
+      },
+      {
+        "reference": {
+          "reference": "Practitioner/ht-practitioner-smith"
+        },
+        "name": "John Robert Smith",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner"
+      },
+      {
+        "reference": {
+          "reference": "QuestionnaireResponse/ht-weekly-check-in-williams-mar09"
+        },
+        "name": "Ht Weekly Check In Williams Mar09",
+        "description": "QuestionnaireResponse for Robert James Williams",
+        "exampleBoolean": true
+      }
+    ],
+    "page": {
+      "nameUrl": "Home",
+      "title": "Home",
+      "generation": "generated",
+      "page": [
+        {
+          "nameUrl": "Home/guidance",
+          "title": "Guidance",
+          "generation": "generated",
+          "page": [
+            {
+              "nameUrl": "Home/guidance/general-requirements.page.md",
+              "title": "General Requirements",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "Home/guidance/how-to-read-this-guide.page.md",
+              "title": "How To Read This Guide",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
+          "nameUrl": "Home/specification",
+          "title": "Specification",
+          "generation": "generated",
+          "page": [
+            {
+              "nameUrl": "Home/specification/patient-device.page.md",
+              "title": "Patient Device",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "Home/specification/practitioner-app.page.md",
+              "title": "Practitioner App",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
+          "nameUrl": "Home/artifacts",
+          "title": "Artifacts",
+          "generation": "generated",
+          "page": [
+            {
+              "nameUrl": "Home/artifacts/capabilitystatement",
+              "title": "CapabilityStatement",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/capabilitystatement/ht-patient-app.page.md",
+                  "title": "ht-patient-app",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/capabilitystatement/ht-practitioner-app.page.md",
+                  "title": "ht-practitioner-app",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/codesystem",
+              "title": "CodeSystem",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/codesystem/ht-antihypertensive-medications.page.md",
+                  "title": "ht-antihypertensive-medications",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/conceptmap",
+              "title": "ConceptMap",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/ht-cm-blood-pressure.page.md",
+                  "title": "ht-cm-blood-pressure",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/ht-cm-condition.page.md",
+                  "title": "ht-cm-condition",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/ht-cm-management-plan.page.md",
+                  "title": "ht-cm-management-plan",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/ht-cm-patient.page.md",
+                  "title": "ht-cm-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/ht-cm-practitioner.page.md",
+                  "title": "ht-cm-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/logical",
+              "title": "Logical",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/logical/ht-lm-blood-pressure.page.md",
+                  "title": "ht-lm-blood-pressure",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/ht-lm-condition.page.md",
+                  "title": "ht-lm-condition",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/ht-lm-management-plan.page.md",
+                  "title": "ht-lm-management-plan",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/ht-lm-patient.page.md",
+                  "title": "ht-lm-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/ht-lm-practitioner.page.md",
+                  "title": "ht-lm-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/structuredefinition",
+              "title": "StructureDefinition",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-blood-pressure.page.md",
+                  "title": "ht-blood-pressure",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-care-plan.page.md",
+                  "title": "ht-care-plan",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-condition.page.md",
+                  "title": "ht-condition",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-goal.page.md",
+                  "title": "ht-goal",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-medication-request.page.md",
+                  "title": "ht-medication-request",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-patient.page.md",
+                  "title": "ht-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/ht-practitioner.page.md",
+                  "title": "ht-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/valueset",
+              "title": "ValueSet",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/valueset/ht-antihypertensive-medications.page.md",
+                  "title": "ht-antihypertensive-medications",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/valueset/ht-blood-pressure-method.page.md",
+                  "title": "ht-blood-pressure-method",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/valueset/ht-hypertension-management-goals.page.md",
+                  "title": "ht-hypertension-management-goals",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/valueset/ht-hypertensive-disorders.page.md",
+                  "title": "ht-hypertensive-disorders",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/examples",
+              "title": "Examples",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-home-measurement.page.md",
+                  "title": "ht-blood-pressure-home-measurement",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-baseline.page.md",
+                  "title": "ht-blood-pressure-williams-baseline",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-clinic.page.md",
+                  "title": "ht-blood-pressure-williams-clinic",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-home-apr15.page.md",
+                  "title": "ht-blood-pressure-williams-home-apr15",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-home-feb20.page.md",
+                  "title": "ht-blood-pressure-williams-home-feb20",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-home-jan15.page.md",
+                  "title": "ht-blood-pressure-williams-home-jan15",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-blood-pressure-williams-home-mar10.page.md",
+                  "title": "ht-blood-pressure-williams-home-mar10",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-care-plan-hypertension-management.page.md",
+                  "title": "ht-care-plan-hypertension-management",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-care-plan-williams-management.page.md",
+                  "title": "ht-care-plan-williams-management",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-condition-hypertension.page.md",
+                  "title": "ht-condition-hypertension",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-condition-williams-hypertension.page.md",
+                  "title": "ht-condition-williams-hypertension",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-goal-bp-target.page.md",
+                  "title": "ht-goal-bp-target",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-goal-williams-bp-control.page.md",
+                  "title": "ht-goal-williams-bp-control",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-medication-request-lisinopril.page.md",
+                  "title": "ht-medication-request-lisinopril",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-medication-request-williams-amlodipine.page.md",
+                  "title": "ht-medication-request-williams-amlodipine",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-medication-request-williams-hydrochlorothiazide.page.md",
+                  "title": "ht-medication-request-williams-hydrochlorothiazide",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-patient-johnson.page.md",
+                  "title": "ht-patient-johnson",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-patient-williams.page.md",
+                  "title": "ht-patient-williams",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-practitioner-chen.page.md",
+                  "title": "ht-practitioner-chen",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-practitioner-smith.page.md",
+                  "title": "ht-practitioner-smith",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-weekly-check-in.page.md",
+                  "title": "ht-weekly-check-in",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-weekly-check-in-williams-mar09.page.md",
+                  "title": "ht-weekly-check-in-williams-mar09",
+                  "generation": "markdown"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

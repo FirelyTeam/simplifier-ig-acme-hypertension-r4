@@ -1,0 +1,173 @@
+{
+  "resourceType": "CarePlan",
+  "id": "ht-care-plan-williams-management",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/careplans",
+      "value": "CP-2025-HT-002"
+    }
+  ],
+  "status": "active",
+  "intent": "plan",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "736286003",
+          "display": "Hypertension clinical management plan"
+        }
+      ]
+    }
+  ],
+  "title": "Comprehensive Hypertension Management Plan",
+  "description": "Integrated care plan for managing hypertension with medication therapy, lifestyle modifications, regular monitoring, and patient education to achieve blood pressure control.",
+  "subject": {
+    "reference": "Patient/ht-patient-williams",
+    "display": "Robert James Williams"
+  },
+  "period": {
+    "start": "2025-01-05",
+    "end": "2025-07-05"
+  },
+  "created": "2025-01-05T09:45:00-06:00",
+  "author": {
+    "reference": "Practitioner/ht-practitioner-chen",
+    "display": "Dr. Emily Lin Chen"
+  },
+  "addresses": [
+    {
+      "reference": "Condition/ht-condition-williams-hypertension",
+      "display": "Hypertensive disorder"
+    }
+  ],
+  "goal": [
+    {
+      "reference": "Goal/ht-goal-williams-bp-control",
+      "display": "Blood pressure target <135/85"
+    }
+  ],
+  "activity": [
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "135840009",
+              "display": "Blood pressure monitoring"
+            }
+          ],
+          "text": "Home blood pressure monitoring"
+        },
+        "status": "in-progress",
+        "scheduledTiming": {
+          "repeat": {
+            "frequency": 1,
+            "period": 1,
+            "periodUnit": "d",
+            "when": [
+              "MORN"
+            ]
+          }
+        },
+        "description": "Measure and record blood pressure daily in the morning using home monitor, log results in patient portal"
+      }
+    },
+    {
+      "reference": {
+        "reference": "MedicationRequest/ht-medication-request-williams-amlodipine",
+        "display": "Amlodipine 5mg daily"
+      }
+    },
+    {
+      "reference": {
+        "reference": "MedicationRequest/ht-medication-request-williams-hydrochlorothiazide",
+        "display": "Hydrochlorothiazide 12.5mg daily"
+      }
+    },
+    {
+      "detail": {
+        "instantiatesCanonical": [
+          "https://fake-acme.org/fhir/Questionnaire/ht-weekly-check-in"
+        ],
+        "code": {
+          "text": "Weekly hypertension check-in"
+        },
+        "status": "in-progress",
+        "scheduledTiming": {
+          "repeat": {
+            "frequency": 1,
+            "period": 1,
+            "periodUnit": "wk"
+          }
+        },
+        "description": "Complete the weekly check-in questionnaire in the patient app (medication adherence, symptoms, lifestyle)"
+      }
+    },
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "183063000",
+              "display": "Low salt diet education"
+            }
+          ],
+          "text": "DASH diet and sodium reduction"
+        },
+        "status": "in-progress",
+        "description": "Follow DASH eating plan, limit sodium to less than 2000mg daily, increase fruits and vegetables"
+      }
+    },
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "281090004",
+              "display": "Recommendation to exercise"
+            }
+          ],
+          "text": "Regular aerobic exercise"
+        },
+        "status": "in-progress",
+        "scheduledTiming": {
+          "repeat": {
+            "frequency": 4,
+            "period": 1,
+            "periodUnit": "wk"
+          }
+        },
+        "description": "30 minutes of moderate-intensity aerobic exercise (brisk walking, cycling) at least 4 days per week"
+      }
+    },
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up visit"
+            }
+          ],
+          "text": "Follow-up appointment"
+        },
+        "status": "scheduled",
+        "scheduledPeriod": {
+          "start": "2025-05-06T10:30:00-05:00",
+          "end": "2025-05-06T11:00:00-05:00"
+        },
+        "description": "In-person follow-up visit to assess blood pressure control and medication efficacy"
+      }
+    }
+  ]
+}

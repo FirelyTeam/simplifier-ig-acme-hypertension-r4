@@ -1,0 +1,209 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "ht-weekly-check-in",
+  "url": "https://fake-acme.org/fhir/Questionnaire/ht-weekly-check-in",
+  "version": "1.0.0",
+  "name": "HtWeeklyCheckIn",
+  "title": "Hypertension Weekly Check-in",
+  "status": "active",
+  "experimental": false,
+  "subjectType": [
+    "Patient"
+  ],
+  "date": "2025-01-05",
+  "publisher": "ACME",
+  "description": "Weekly self-reported check-in for patients enrolled in the hypertension remote monitoring program, covering medication adherence, symptoms and lifestyle. Patients complete it in the patient app; the care team reviews the responses alongside the home blood pressure readings.",
+  "item": [
+    {
+      "linkId": "medication",
+      "text": "Medication",
+      "type": "group",
+      "item": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ],
+          "linkId": "missed-doses",
+          "text": "In the past 7 days, on how many days did you miss one or more doses of your blood pressure medication?",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "linkId": "missed-doses-reason",
+          "text": "What was the main reason you missed a dose?",
+          "type": "choice",
+          "enableWhen": [
+            {
+              "question": "missed-doses",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ],
+          "answerOption": [
+            {
+              "valueString": "I forgot"
+            },
+            {
+              "valueString": "I had side effects"
+            },
+            {
+              "valueString": "I ran out of medication"
+            },
+            {
+              "valueString": "I felt fine and did not think I needed it"
+            },
+            {
+              "valueString": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "symptoms",
+      "text": "Symptoms",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "symptoms-past-week",
+          "text": "Have you had any of the following in the past 7 days? Select all that apply.",
+          "type": "choice",
+          "required": true,
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "25064002",
+                "display": "Headache"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "404640003",
+                "display": "Dizziness"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "11833005",
+                "display": "Dry cough"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "26237000",
+                "display": "Ankle edema"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "111516008",
+                "display": "Blurring of visual image"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "29857009",
+                "display": "Chest pain"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "267036007",
+                "display": "Dyspnea"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "260413007",
+                "display": "None"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "urgent-symptoms-warning",
+          "text": "If you have chest pain or shortness of breath right now, call 911.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "symptoms-past-week",
+              "operator": "=",
+              "answerCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "29857009"
+              }
+            },
+            {
+              "question": "symptoms-past-week",
+              "operator": "=",
+              "answerCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "267036007"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        }
+      ]
+    },
+    {
+      "linkId": "lifestyle",
+      "text": "Lifestyle",
+      "type": "group",
+      "item": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ],
+          "linkId": "exercise-days",
+          "text": "In the past 7 days, on how many days did you do at least 30 minutes of moderate exercise, such as brisk walking or cycling?",
+          "type": "integer"
+        },
+        {
+          "linkId": "salt-intake",
+          "text": "How would you describe your salt intake this week?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueString": "Low"
+            },
+            {
+              "valueString": "Moderate"
+            },
+            {
+              "valueString": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "comments",
+      "text": "Is there anything else you would like your care team to know?",
+      "type": "text"
+    }
+  ]
+}

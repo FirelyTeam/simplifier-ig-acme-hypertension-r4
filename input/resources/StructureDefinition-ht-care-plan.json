@@ -1,0 +1,111 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-care-plan",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan",
+  "name": "HtCarePlan",
+  "title": "Hypertension Management Plan",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Care plan profile for structured hypertension clinical management in a remote patient monitoring context. This profile defines a comprehensive care plan that coordinates all aspects of hypertension management, including monitoring schedules, treatment goals, medication regimens, and lifestyle modifications. It references blood pressure goals, medication requests, and activity definitions, providing a cohesive framework for managing the patient's condition. The plan tracks the care team involved and ensures proper categorization as a hypertension clinical management plan.",
+  "purpose": "To provide a structured framework for coordinating all elements of hypertension care in a remote monitoring program. This profile enables healthcare teams to document and communicate treatment strategies, monitoring protocols, and patient goals. It supports care coordination across multiple providers, tracks progress toward blood pressure targets, and ensures that all stakeholders have a clear understanding of the management approach. The profile facilitates longitudinal care management and quality improvement initiatives.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "CarePlan",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/CarePlan",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "CarePlan.identifier",
+        "path": "CarePlan.identifier",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.category",
+        "path": "CarePlan.category",
+        "comment": "Hypertension clinical management plan (record artifact)\r\nSCTID: 736286003",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "736286003"
+            }
+          ]
+        },
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.subject",
+        "path": "CarePlan.subject",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.period",
+        "path": "CarePlan.period",
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.created",
+        "path": "CarePlan.created",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.author",
+        "path": "CarePlan.author",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+              "http://hl7.org/fhir/StructureDefinition/Patient",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Device",
+              "http://hl7.org/fhir/StructureDefinition/RelatedPerson",
+              "http://hl7.org/fhir/StructureDefinition/Organization",
+              "http://hl7.org/fhir/StructureDefinition/CareTeam"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.goal",
+        "path": "CarePlan.goal",
+        "min": 1,
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.activity.detail",
+        "path": "CarePlan.activity.detail",
+        "mustSupport": true
+      },
+      {
+        "id": "CarePlan.activity.detail.code",
+        "path": "CarePlan.activity.detail.code",
+        "min": 1,
+        "mustSupport": true
+      }
+    ]
+  }
+}

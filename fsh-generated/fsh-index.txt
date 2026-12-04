@@ -1,0 +1,11 @@
+Output File                                     Name                        Type      FSH File     Lines
+ConceptMap-ht-cm-blood-pressure.json            ht-cm-blood-pressure        Instance  logical.fsh  264 - 343
+ConceptMap-ht-cm-condition.json                 ht-cm-condition             Instance  logical.fsh  346 - 407
+ConceptMap-ht-cm-management-plan.json           ht-cm-management-plan       Instance  logical.fsh  412 - 679
+ConceptMap-ht-cm-patient.json                   ht-cm-patient               Instance  logical.fsh  149 - 224
+ConceptMap-ht-cm-practitioner.json              ht-cm-practitioner          Instance  logical.fsh  227 - 261
+StructureDefinition-ht-lm-blood-pressure.json   BloodPressureReading        Logical   logical.fsh  48 - 67
+StructureDefinition-ht-lm-condition.json        HypertensionDiagnosis       Logical   logical.fsh  72 - 87
+StructureDefinition-ht-lm-management-plan.json  HypertensionManagementPlan  Logical   logical.fsh  93 - 138
+StructureDefinition-ht-lm-patient.json          HypertensionPatient         Logical   logical.fsh  12 - 28
+StructureDefinition-ht-lm-practitioner.json     HypertensionPractitioner    Logical   logical.fsh  33 - 43
