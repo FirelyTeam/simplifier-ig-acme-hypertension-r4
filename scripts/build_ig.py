@@ -2,7 +2,8 @@
 """Generate the derived parts of the Simplifier IG in guides/<url-key>/.
 
 The guide itself (guide.yaml, variables.yaml, styles/ and the pages, images and
-pagetemplates under Home/) is edited in place. This script adds what can be derived:
+_pagetemplates under Home/) is edited in place. Folders whose name starts
+with _ hold fragments that pages include, not pages, so they stay out of the TOC. This script adds what can be derived:
   - Home/<artifacts-path>/: a page per resource in input/resources/ and
     fsh-generated/resources/ and per example in input/examples/, from
     scripts/templates/<folder>.md (default.md when there is no specific one), plus
@@ -10,8 +11,8 @@ pagetemplates under Home/) is edited in place. This script adds what can be deri
     is wiped and rebuilt on every run, so don't edit it by hand.
   - toc.yaml in every other folder: entries for removed pages are dropped and new
     pages and folders are appended, so order and names you set by hand are kept.
-  - ImplementationGuide.json (version, publisher, description and jurisdiction
-    from package.json, the rest from guide.yaml),
+  - ImplementationGuide.json (version, publisher, description, jurisdiction and
+    license from package.json, the rest from guide.yaml),
   - the in-page TOCs (add_page_toc.py).
 
 Requires PyYAML (pip install pyyaml). Run SUSHI first if you changed FSH.
@@ -131,7 +132,7 @@ def found_entries(folder):
     """toc entries for the pages and page-holding subfolders in folder, index first."""
     files = sorted(folder.glob("*.page.md"), key=lambda f: (f.name.lower() != "index.page.md", f.name))
     dirs = sorted(d for d in folder.iterdir()
-                  if d.is_dir() and d.name != "pagetemplates" and d.name[0] not in "._"
+                  if d.is_dir() and d.name[0] not in "._"
                   and any(d.rglob("*.page.md")))
     return ([{"name": title(f.name[:-len(".page.md")]), "filename": f.name} for f in files]
             + [{"name": title(d.name), "filename": d.name} for d in dirs])
@@ -148,9 +149,10 @@ def sync_toc(folder):
 
 def sync_tocs(home, artifacts):
     for folder in [home, *sorted(d for d in home.rglob("*") if d.is_dir())]:
-        if artifacts in (folder, *folder.parents) or any(p[0] in "._" for p in folder.relative_to(home).parts):
+        parts = folder.relative_to(home).parts
+        if artifacts in (folder, *folder.parents) or any(p[0] == "." for p in parts):
             continue
-        if folder.name == "pagetemplates":  # fragments, not pages: Simplifier only needs the file
+        if any(p[0] == "_" for p in parts):  # _pagetemplates etc.: fragments, not pages; Simplifier only needs the file
             if not (folder / "toc.yaml").is_file():
                 write_toc(folder, [])
         else:
@@ -220,6 +222,7 @@ def build_ig_resource(cfg, pkg, home):
         "jurisdiction": [{"coding": [dict(zip(("system", "code"), j.split("#", 1)))]}
                          for j in [pkg.get("jurisdiction")] if j and "#" in j],
         "packageId": pkg["name"],
+        "license": pkg.get("license"),
         "fhirVersion": pkg.get("fhirVersions") or [str(cfg["fhirVersion"])],
         "definition": {"resource": entries, "page": page_tree(home, "Home", "Home")},
     }

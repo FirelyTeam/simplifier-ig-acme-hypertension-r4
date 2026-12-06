@@ -19,6 +19,7 @@
     }
   ],
   "packageId": "acme.hypertension.r4",
+  "license": "CC0-1.0",
   "fhirVersion": [
     "4.0.1"
   ],

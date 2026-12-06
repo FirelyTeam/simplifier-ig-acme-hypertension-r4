@@ -143,8 +143,8 @@ def process(path):
 def main():
     changed = 0
     for path in sorted(GUIDES.rglob("*.page.md")):
-        if any(part.startswith(".") for part in path.parts):
-            continue  # .pagetemplates etc. are fragments, not pages
+        if any(part[0] in "._" for part in path.relative_to(GUIDES).parts):
+            continue  # _pagetemplates etc. are fragments, not pages
         if process(path):
             changed += 1
             print(f"TOC added: {path.relative_to(ROOT)}")

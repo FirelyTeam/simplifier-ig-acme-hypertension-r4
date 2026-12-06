@@ -7,6 +7,7 @@
     "4.0.1"
   ],
   "jurisdiction": "http://unstats.un.org/unsd/methods/m49/m49.htm#001",
+  "license": "CC0-1.0",
   "dependencies": {
     "hl7.fhir.r4.core": "4.0.1",
     "hl7.fhir.uv.extensions.r4": "5.4.0",
