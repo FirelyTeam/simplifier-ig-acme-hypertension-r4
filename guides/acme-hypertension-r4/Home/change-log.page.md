@@ -4,9 +4,9 @@ topic: change-log
 
 ## Change log
 
-### Unreleased
+### 1.0.0 (2026-12-08)
 
-First release of the ACME Hypertension Remote Patient Monitoring IG, planned as version 1.0.0.
+First release of the ACME Hypertension Remote Patient Monitoring IG.
 
 - Hypertension Patient and Hypertension Practitioner derive from ACME Base Patient and ACME Base Practitioner (`acme.base.r4` 5.0.0), so every patient and practitioner carries an ACME identifier.
 - Profiles for Condition, CarePlan, Goal, MedicationRequest and the blood pressure Observation, on FHIR R4 core.

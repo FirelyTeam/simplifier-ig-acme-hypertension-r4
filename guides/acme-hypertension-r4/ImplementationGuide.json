@@ -2,7 +2,7 @@
   "resourceType": "ImplementationGuide",
   "id": "acme.hypertension.r4",
   "url": "https://fake-acme.org/fhir/ImplementationGuide/acme.hypertension.r4",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "name": "ACMEHypertensionRemotePatientMonitoringIG",
   "title": "ACME Hypertension Remote Patient Monitoring IG",
   "status": "draft",
