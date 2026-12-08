@@ -2,7 +2,6 @@
   "resourceType": "StructureDefinition",
   "id": "ht-condition",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-condition",
-  "version": "0.1.0",
   "name": "HtCondition",
   "title": "Hypertension Diagnosis",
   "status": "draft",

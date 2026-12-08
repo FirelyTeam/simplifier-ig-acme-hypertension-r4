@@ -8,7 +8,6 @@
     }
   ],
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
-  "version": "0.1.0",
   "name": "BloodPressureReading",
   "title": "Blood Pressure Reading",
   "status": "draft",

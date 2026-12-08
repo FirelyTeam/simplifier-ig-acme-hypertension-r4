@@ -9,16 +9,13 @@
   python scripts/set_version.py --notes print the change log section of that version,
                                         for the GitHub release notes
 
-"Everywhere" is: package.json, guide.yaml, sushi-config.yaml, version and date of every
-resource in input/ that has a version, the FSH resources (SUSHI stamps the version from
-sushi-config.yaml), ImplementationGuide.json (via build_ig.py), and the
+"Everywhere" is: package.json, guide.yaml, version and date of every resource in input/
+that has a version, ImplementationGuide.json (via build_ig.py), and the
 '<package> <version>' and '"<package>": "<version>"' snippets on the hand-written pages.
 """
 import datetime
 import json
 import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -27,9 +24,6 @@ PACKAGE = ROOT / "package.json"
 GUIDE = next((ROOT / "guides").glob("*/guide.yaml")).parent
 CHANGE_LOG = GUIDE / "Home" / "change-log.page.md"
 UNRELEASED = "### Unreleased"
-# Files with a top-level 'version:' line
-VERSION_YAML = [GUIDE / "guide.yaml", ROOT / "sushi-config.yaml"]
-FSH = ROOT / "input" / "fsh"
 
 
 def read_json(path):
@@ -40,13 +34,9 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def resources(folders=("input/resources", "input/examples")):
-    return [p for folder in folders for p in sorted((ROOT / folder).glob("*.json")) if "version" in read_json(p)]
-
-
-def yaml_version(path):
-    m = re.search(r"(?m)^version:\s*(\S+)", path.read_text(encoding="utf-8"))
-    return m and m.group(1)
+def resources():
+    return [p for folder in ("resources", "examples") for p in sorted((ROOT / "input" / folder).glob("*.json"))
+            if "version" in read_json(p)]
 
 
 def pages():
@@ -75,9 +65,9 @@ def set_version(version):
     pkg["version"] = version
     write_json(PACKAGE, pkg)
 
-    for path in VERSION_YAML:
-        path.write_text(re.sub(r"(?m)^version:.*$", f"version: {version}",
-                               path.read_text(encoding="utf-8")), encoding="utf-8")
+    guide_yaml = GUIDE / "guide.yaml"
+    guide_yaml.write_text(re.sub(r"(?m)^version:.*$", f"version: {version}",
+                                 guide_yaml.read_text(encoding="utf-8")), encoding="utf-8")
 
     for path in resources():
         res = read_json(path)
@@ -96,8 +86,6 @@ def set_version(version):
             path.write_text(new, encoding="utf-8")
             print(f"Updated {path.relative_to(ROOT)}")
 
-    if any(FSH.glob("*.fsh")):  # stamp the new version on the FSH resources before the guide reads them
-        subprocess.run([shutil.which("sushi") or "sushi", "."], cwd=ROOT, check=True)
     build_ig.main()
     print(f"Version set to {version}. Run --check, then the QC build.")
 
@@ -106,16 +94,15 @@ def check():
     version = read_json(PACKAGE)["version"]
     name = read_json(PACKAGE)["name"]
     problems = []
-    for path in VERSION_YAML:
-        if yaml_version(path) != version:
-            problems.append(f"{path.relative_to(ROOT)} version is {yaml_version(path)}")
+    guide_version = re.search(r"(?m)^version:\s*(\S+)", (GUIDE / "guide.yaml").read_text(encoding="utf-8"))
+    if not guide_version or guide_version.group(1) != version:
+        problems.append(f"guide.yaml version is {guide_version and guide_version.group(1)}")
     ig = read_json(GUIDE / "ImplementationGuide.json")
     if ig.get("version") != version:
         problems.append(f"ImplementationGuide.json version is {ig.get('version')}; run scripts/build_ig.py")
-    for path in resources(("input/resources", "input/examples", "fsh-generated/resources")):
+    for path in resources():
         if read_json(path)["version"] != version:
-            hint = "; run SUSHI" if path.is_relative_to(ROOT / "fsh-generated") else ""
-            problems.append(f"{path.relative_to(ROOT)} version is {read_json(path)['version']}{hint}")
+            problems.append(f"{path.relative_to(ROOT)} version is {read_json(path)['version']}")
     pattern = snippet_pattern(name)
     for path in pages():
         for found in set(pattern.findall(path.read_text(encoding="utf-8"))) - {version}:

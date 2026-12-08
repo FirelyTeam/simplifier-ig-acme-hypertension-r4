@@ -8,7 +8,6 @@
     }
   ],
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient",
-  "version": "0.1.0",
   "name": "HypertensionPatient",
   "title": "Hypertension Patient",
   "status": "draft",

@@ -2,7 +2,6 @@
   "resourceType": "StructureDefinition",
   "id": "ht-care-plan",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan",
-  "version": "0.1.0",
   "name": "HtCarePlan",
   "title": "Hypertension Management Plan",
   "status": "draft",

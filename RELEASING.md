@@ -8,7 +8,7 @@ develop ──► release/x.y.z ──PR──► main ──► GitHub release 
 
 ## Ground rules
 
-- **One version number, in `package.json`.** `scripts/set_version.py` copies it everywhere else: `guide.yaml`, `sushi-config.yaml` (SUSHI stamps it on the FSH resources), the version and date of every resource, `ImplementationGuide.json` and the install snippets on the pages. `--check` fails when anything is out of step; the [release check](.github/workflows/release-check.yaml) runs it on release branches and pull requests to `main`.
+- **One version number, in `package.json`.** `scripts/set_version.py` copies it everywhere else: `guide.yaml`, `ImplementationGuide.json` and the install snippets on the pages. The profiles and other resources carry no version of their own, in JSON or FSH: Simplifier sets it when it creates the package. `--check` fails when anything is out of step; the [release check](.github/workflows/release-check.yaml) runs it on release branches and pull requests to `main`.
 - **One change log**, the [Change log page](guides/acme-hypertension-r4/Home/change-log.page.md). While you work, add every change under `### Unreleased`. The release turns that heading into the version and date, and the GitHub release notes are taken from it.
 - **`main` only receives release branches.** Every merge into `main` is a release.
 - **The Simplifier project follows `develop`.** The live guide is the current build. Packages and published guide versions are frozen snapshots of a release.
@@ -33,7 +33,7 @@ python scripts/set_version.py --check
 ./scripts/build.ps1
 ```
 
-`set_version.py` sets the version and today's date, turns `### Unreleased` into `### 1.0.0 (date)`, runs SUSHI and rebuilds the guide. `build.ps1` runs the quality control; fix every error before you go on. Read the change log section once more: it becomes the release notes.
+`set_version.py` sets the version and today's date, turns `### Unreleased` into `### 1.0.0 (date)` and rebuilds the guide. `build.ps1` runs the quality control; fix every error before you go on. Read the change log section once more: it becomes the release notes.
 
 ```powershell
 git commit -am "Set version 1.0.0"
@@ -86,7 +86,7 @@ fhir project sync
 
 Then, on [simplifier.net](https://simplifier.net/acme-hypertension-r4):
 
-1. **Package.** Create a new package version of the project. Simplifier builds it with [`package.bake.yaml`](package.bake.yaml): conformance resources (including the FSH logical models and ConceptMaps in `fsh-generated/`), examples and snapshots, without the guide. Check that the name is `acme.hypertension.r4` and the version is `1.0.0`, then publish it. A published package version cannot be changed or removed.
+1. **Package.** Create a new package version of the project. Simplifier builds it with [`package.bake.yaml`](package.bake.yaml): conformance resources (including the FSH logical models and ConceptMaps in `fsh-generated/`), examples and snapshots, without the guide. Check that the name is `acme.hypertension.r4` and the version is `1.0.0`, also on the resources in it, then publish it. A published package version cannot be changed or removed.
 2. **Guide.** Publish the guide `acme-hypertension-r4` as version `1.0.0`. This freezes the guide as it is now; the live guide keeps following `develop`.
 
 Check the result:

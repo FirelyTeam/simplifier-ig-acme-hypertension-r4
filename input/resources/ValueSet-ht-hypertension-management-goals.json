@@ -2,7 +2,6 @@
   "resourceType": "ValueSet",
   "id": "ht-hypertension-management-goals",
   "url": "https://fake-acme.org/fhir/ValueSet/ht-hypertension-management-goals",
-  "version": "0.1.0",
   "name": "HtHypertensionManagementGoals",
   "title": "Hypertension Management Goals",
   "status": "active",

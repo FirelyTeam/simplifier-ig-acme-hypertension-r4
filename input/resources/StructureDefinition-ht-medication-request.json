@@ -2,7 +2,6 @@
   "resourceType": "StructureDefinition",
   "id": "ht-medication-request",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request",
-  "version": "0.1.0",
   "name": "HtMedicationRequest",
   "title": "Antihypertensive Medication Request",
   "status": "draft",
