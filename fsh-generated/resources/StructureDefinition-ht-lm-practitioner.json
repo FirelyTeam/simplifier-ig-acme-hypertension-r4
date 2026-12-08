@@ -8,6 +8,7 @@
     }
   ],
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+  "version": "0.1.0",
   "name": "HypertensionPractitioner",
   "title": "Hypertension Practitioner",
   "status": "draft",

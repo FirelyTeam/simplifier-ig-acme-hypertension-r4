@@ -16,7 +16,7 @@ The guide lives in `guides/<url-key>/`, in the folder layout Simplifier reads, a
 
 - **`Home/artifacts/`**: a page per resource in `input/resources/` and `fsh-generated/resources/`, and per example in `input/examples/`, made from the templates in `scripts/templates/`. The folder is wiped and rebuilt on every run, so don't edit it by hand: change the template instead.
 - **`toc.yaml`** in every folder: entries for removed pages are dropped and new pages and folders are added at the end. Reorder or rename entries by hand and the next build keeps your changes.
-- **`ImplementationGuide.json`**, the profile relationship diagram (`profile_diagram.py`) and the in-page TOCs (`add_page_toc.py`).
+- **`ImplementationGuide.json`**, the Mermaid profile diagram from the profiles and the references in the examples (`profile_diagram.py`) and the in-page TOCs (`add_page_toc.py`).
 
 ### Prerequisites
 

@@ -19,34 +19,82 @@ topic: structuredefinition-index
 ### Profile relationships
 
 <!-- PROFILE-DIAGRAM:START -->
-<plantuml>
-@startuml
-!theme plain
-skinparam backgroundColor transparent
-skinparam classAttributeIconSize 0
-hide empty members
-hide circle
-
-class "Hypertension Monitoring Blood Pressure" as ht_blood_pressure <<Observation>>
-class "Hypertension Management Plan" as ht_care_plan <<CarePlan>>
-class "Hypertension Diagnosis" as ht_condition <<Condition>>
-class "Hypertension Treatment Goal" as ht_goal <<Goal>>
-class "Antihypertensive Medication Request" as ht_medication_request <<MedicationRequest>>
-class "Hypertension Patient" as ht_patient <<Patient>>
-class "Hypertension Practitioner" as ht_practitioner <<Practitioner>>
-
-ht_blood_pressure --> ht_patient : subject
-ht_care_plan --> ht_patient : subject
-ht_care_plan --> ht_practitioner : author
-ht_care_plan --> ht_goal : goal
-ht_condition --> ht_patient : subject
-ht_condition --> ht_blood_pressure : evidence.detail
-ht_goal --> ht_patient : subject\nexpressedBy
-ht_goal --> ht_practitioner : expressedBy
-ht_medication_request --> ht_patient : subject
-ht_medication_request --> ht_practitioner : requester
-ht_medication_request --> ht_blood_pressure : reasonReference
-ht_medication_request --> ht_condition : reasonReference
-@enduml
-</plantuml>
+<mermaid>
+%%{init: { "theme": "base", "themeVariables": { "fontFamily": "Roboto, Arial, sans-serif", "fontSize": "14px", "primaryColor": "#EAF5FA", "primaryBorderColor": "#205069", "primaryTextColor": "#205069", "lineColor": "#205069", "edgeLabelBackground": "#FFFFFF" } } }%%
+classDiagram
+direction LR
+class ht_blood_pressure["Hypertension Monitoring Blood Pressure"] {
+  subject 0..1 Reference
+  performer 0..*
+  method 1..1
+}
+class ht_care_plan["Hypertension Management Plan"] {
+  identifier 1..*
+  category 1..1
+  subject 1..1 Reference
+  period 0..1
+  created 1..1
+  author 0..1 Reference
+  goal 1..* Reference
+  activity.detail 0..1
+  activity.detail.code 1..1
+}
+class ht_condition["Hypertension Diagnosis"] {
+  clinicalStatus 1..1
+  verificationStatus 1..1
+  severity 0..1
+  code 1..1
+  subject 1..1 Reference
+  onset[x] 1..1
+  evidence.detail 0..* Reference
+}
+class ht_goal["Hypertension Treatment Goal"] {
+  lifecycleStatus 1..1
+  description 1..1
+  subject 1..1 Reference
+  statusDate 1..1
+  expressedBy 0..1 Reference
+}
+class ht_medication_request["Antihypertensive Medication Request"] {
+  intent 1..1
+  medication[x] 1..1 CodeableConcept
+  subject 1..1 Reference
+  authoredOn 1..1
+  requester 0..1 Reference
+  reasonReference 1..1 Reference
+  dosageInstruction.text 1..1
+}
+class ht_patient["Hypertension Patient"] {
+  identifier 1..*
+  name 1..*
+  name.family 0..1
+  name.given 0..*
+  gender 1..1
+  birthDate 1..1
+  address 1..*
+  contact 0..*
+}
+class ht_practitioner["Hypertension Practitioner"] {
+  identifier 1..*
+  name 1..*
+}
+ht_care_plan --> "1..1" ht_patient : subject
+ht_care_plan --> "0..1" ht_practitioner : author
+ht_care_plan --> "0..*" ht_condition : addresses
+ht_care_plan --> "1..*" ht_goal : goal
+ht_care_plan --> "0..1" ht_medication_request : activity.reference
+ht_condition --> "1..1" ht_patient : subject
+ht_condition --> "0..1" ht_practitioner : recorder
+ht_condition --> "0..*" ht_blood_pressure : evidence.detail
+ht_goal --> "1..1" ht_patient : subject
+ht_goal --> "0..1" ht_practitioner : expressedBy
+ht_goal --> "0..*" ht_condition : addresses
+ht_medication_request --> "1..1" ht_patient : subject
+ht_medication_request --> "0..1" ht_practitioner : requester
+ht_medication_request --> "1..1" ht_condition : reasonReference
+ht_blood_pressure --> "0..1" ht_patient : subject
+ht_blood_pressure --> "0..*" ht_patient : performer
+ht_blood_pressure --> "0..*" ht_practitioner : performer
+ht_patient --> "0..*" ht_practitioner : generalPractitioner
+</mermaid>
 <!-- PROFILE-DIAGRAM:END -->

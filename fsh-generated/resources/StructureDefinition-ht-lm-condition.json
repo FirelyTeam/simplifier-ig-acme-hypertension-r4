@@ -8,6 +8,7 @@
     }
   ],
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition",
+  "version": "0.1.0",
   "name": "HypertensionDiagnosis",
   "title": "Hypertension Diagnosis",
   "status": "draft",

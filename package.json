@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "ACME Hypertension Remote Patient Monitoring IG: sharing home blood pressure readings, care plans and medication between patient apps and clinical systems.",
   "author": "ACME",
+  "canonical": "https://fake-acme.org/fhir",
   "fhirVersions": [
     "4.0.1"
   ],

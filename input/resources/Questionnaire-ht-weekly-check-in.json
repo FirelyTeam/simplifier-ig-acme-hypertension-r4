@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "ht-weekly-check-in",
   "url": "https://fake-acme.org/fhir/Questionnaire/ht-weekly-check-in",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": "HtWeeklyCheckIn",
   "title": "Hypertension Weekly Check-in",
   "status": "active",

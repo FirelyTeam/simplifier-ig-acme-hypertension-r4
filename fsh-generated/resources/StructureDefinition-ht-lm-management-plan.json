@@ -2,6 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "ht-lm-management-plan",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+  "version": "0.1.0",
   "name": "HypertensionManagementPlan",
   "title": "Hypertension Management Plan",
   "status": "draft",

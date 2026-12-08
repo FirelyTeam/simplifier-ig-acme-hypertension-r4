@@ -10,7 +10,7 @@ topic: profile-meta-table
   </tr>
   <tr>
     <td colspan="3">
-      <i>Parent:</i> <code>{{page:FQL-get-resource-base}}</code>
+      <i>Parent:</i> {{page:FQL-get-resource-base}}
     </td>
   </tr>
   <tr>

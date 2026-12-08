@@ -11,8 +11,10 @@ with _ hold fragments that pages include, not pages, so they stay out of the TOC
     is wiped and rebuilt on every run, so don't edit it by hand.
   - toc.yaml in every other folder: entries for removed pages are dropped and new
     pages and folders are appended, so order and names you set by hand are kept.
-  - ImplementationGuide.json (version, publisher, description, jurisdiction and
-    license from package.json, the rest from guide.yaml),
+  - ImplementationGuide.json: id, canonical, version, publisher, description,
+    jurisdiction, license and FHIR version from package.json, title from
+    guide.yaml and status from guide-status in variables.yaml. guide.yaml holds
+    only the fields Simplifier knows,
   - the in-page TOCs (add_page_toc.py).
 
 Requires PyYAML (pip install pyyaml). Run SUSHI first if you changed FSH.
@@ -125,7 +127,8 @@ def build_artifacts(artifacts):
         print(f"  {len(groups[name])} {name} page(s)")
     write_toc(artifacts, toc)
     if (artifacts / "structuredefinition").is_dir():
-        profile_diagram.main(artifacts / "structuredefinition" / "index.page.md")
+        profile_diagram.main(artifacts / "structuredefinition" / "index.page.md",
+                             *artifacts.parent.rglob("profile-relationships.page.md"))
 
 
 def found_entries(folder):
@@ -194,7 +197,7 @@ def describe(res):
     return f"{res['resourceType']} for {subject}" if subject else None
 
 
-def build_ig_resource(cfg, pkg, home):
+def build_ig_resource(cfg, pkg, variables, home):
     entries = []
     for is_example, res in ([(False, r) for r in load_resources(INPUT / "resources", FSH_RESOURCES)]
                             + [(True, r) for r in load_resources(INPUT / "examples")]):
@@ -211,19 +214,19 @@ def build_ig_resource(cfg, pkg, home):
 
     ig = {
         "resourceType": "ImplementationGuide",
-        "id": cfg["id"],
-        "url": f"{cfg['canonical'].rstrip('/')}/ImplementationGuide/{cfg['id']}",
+        "id": pkg["name"],
+        "url": f"{pkg['canonical'].rstrip('/')}/ImplementationGuide/{pkg['name']}",
         "version": pkg["version"],
         "name": cfg["title"].replace(" ", ""),
         "title": cfg["title"],
-        "status": cfg["status"].lower(),
+        "status": str(variables.get("guide-status", "draft")).lower(),
         "publisher": pkg.get("author"),
         "description": pkg.get("description") or cfg.get("description"),
         "jurisdiction": [{"coding": [dict(zip(("system", "code"), j.split("#", 1)))]}
                          for j in [pkg.get("jurisdiction")] if j and "#" in j],
         "packageId": pkg["name"],
         "license": pkg.get("license"),
-        "fhirVersion": pkg.get("fhirVersions") or [str(cfg["fhirVersion"])],
+        "fhirVersion": pkg["fhirVersions"],
         "definition": {"resource": entries, "page": page_tree(home, "Home", "Home")},
     }
     ig = {k: v for k, v in ig.items() if v}  # drop empty optional elements
@@ -234,6 +237,7 @@ def build_ig_resource(cfg, pkg, home):
 def main():
     cfg = yaml.safe_load((GUIDE / "guide.yaml").read_text(encoding="utf-8"))
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    variables = yaml.safe_load((GUIDE / "variables.yaml").read_text(encoding="utf-8")) or {}
     if str(cfg.get("version")) != pkg["version"]:
         print(f"Warning: guide.yaml version {cfg.get('version')} differs from package.json {pkg['version']}")
     home = GUIDE / "Home"
@@ -241,7 +245,7 @@ def main():
     print(f"Building {GUIDE.relative_to(ROOT)}")
     build_artifacts(artifacts)
     sync_tocs(home, artifacts)
-    build_ig_resource(cfg, pkg, home)
+    build_ig_resource(cfg, pkg, variables, home)
     add_page_toc.main()
     print("Done.")
 

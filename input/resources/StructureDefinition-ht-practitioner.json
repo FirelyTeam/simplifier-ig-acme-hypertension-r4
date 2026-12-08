@@ -2,6 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "ht-practitioner",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+  "version": "0.1.0",
   "name": "HtPractitioner",
   "title": "Hypertension Practitioner",
   "status": "draft",

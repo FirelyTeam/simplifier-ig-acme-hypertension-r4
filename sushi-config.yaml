@@ -1,3 +1,4 @@
 FSHOnly: true
 fhirVersion: 4.0.1
 canonical: https://fake-acme.org/fhir
+version: 0.1.0

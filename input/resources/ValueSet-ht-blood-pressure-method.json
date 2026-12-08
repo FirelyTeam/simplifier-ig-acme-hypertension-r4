@@ -2,6 +2,7 @@
   "resourceType": "ValueSet",
   "id": "ht-blood-pressure-method",
   "url": "https://fake-acme.org/fhir/ValueSet/ht-blood-pressure-method",
+  "version": "0.1.0",
   "name": "HtBloodPressureMethod",
   "title": "Blood Pressure Measurement Method",
   "status": "active",

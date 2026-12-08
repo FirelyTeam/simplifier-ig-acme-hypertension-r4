@@ -1,0 +1,24 @@
+name: Release check
+
+# On release branches and pull requests to main: every version number in the IG must
+# match package.json, and the change log must have a section for that version.
+# See RELEASING.md.
+
+on:
+  push:
+    branches: [ "release/**" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: {}
+
+jobs:
+  versions:
+    name: Versions match package.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Check versions
+        run: python scripts/set_version.py --check

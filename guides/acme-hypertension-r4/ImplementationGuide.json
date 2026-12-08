@@ -406,6 +406,11 @@
               "generation": "markdown"
             },
             {
+              "nameUrl": "Home/guidance/profile-relationships.page.md",
+              "title": "Profile Relationships",
+              "generation": "markdown"
+            },
+            {
               "nameUrl": "Home/guidance/how-to-read-this-guide.page.md",
               "title": "How To Read This Guide",
               "generation": "markdown"
@@ -714,6 +719,16 @@
               ]
             }
           ]
+        },
+        {
+          "nameUrl": "Home/downloads.page.md",
+          "title": "Downloads",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "Home/change-log.page.md",
+          "title": "Change log",
+          "generation": "markdown"
         }
       ]
     }

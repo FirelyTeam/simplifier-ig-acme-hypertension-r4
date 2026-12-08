@@ -2,6 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "ht-blood-pressure",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure",
+  "version": "0.1.0",
   "name": "HtBloodPressure",
   "title": "Hypertension Monitoring Blood Pressure",
   "status": "draft",

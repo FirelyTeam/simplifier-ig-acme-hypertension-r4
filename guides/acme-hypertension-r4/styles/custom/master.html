@@ -1,84 +1,177 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
+    <title>{{variable:scope}} | {{page-title}} - FHIR {{variable:guide-fhir-version}}</title>
 
-    <meta charset="utf-8" />
-    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>ACME Hypertension RPM IG: {{page-title}} - FHIR {{variable:guide-fhir-version}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="{{variable:publisher-name}}" />
 
-    <link rel="icon" href="{{content}}/styles/common/favicon.ico" />
+    <!-- ACME HOUSE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FAVICONS -->
+    <link rel="shortcut icon" href="{{content}}/{{style-folder}}/images/favicon.ico" />
 
-    <script src="{{content}}/styles/common/jquery/jquery.min.js"></script>
-    <script src="{{content}}/styles/common/bootstrap/bootstrap.min.js"></script>
+    <!-- HL7 BASE TEMPLATE DEPENDENCIES -->
+    <link href="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap-fhir.css" rel="stylesheet" />
+    <link href="{{content}}/styles/dependencies/jqueryui@1.11.1/jquery-ui.css" rel="stylesheet" />
+    <link href="{{content}}/styles/dependencies/prism@1.21.0/prism.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="{{content}}/styles/common/main.min.css" />
-    <link rel="stylesheet" href="{{content}}/styles/common/bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="{{content}}/styles/common/rendering/rendering.min.css" />
+    <script src="{{content}}/styles/dependencies/jquery@3.7.0/jquery.min.js"></script>
+    <script src="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap.min.js"></script>
+    <script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>
 
-    <script src="{{content}}/styles/common/rendering/stu3TreeTable.min.js"></script>
-    <script src="{{content}}/styles/common/rendering/baseTreetable.min.js"></script>
+    <!-- Simplifier js and css files used for rendering -->
+    {{ simplifier-rendering-dependencies }}
 
-    <link rel="stylesheet" href="{{content}}/{{style-folder}}/style.css?v={{version}}" />
+
+    <!-- FHIR BASE TEMPLATE THEME + FIXES FOR COLLISION WITH SIMPLIFIER STYLE -->
+    <link href="{{content}}/{{style-folder}}/style.css?v={{version}}" rel="stylesheet" />
+
+    <!-- We are hiding the body until all the style files are loaded. The <body> onload handler reveals it; -->
+    <style>
+        body { opacity: 0; }
+    </style>
 
 </head>
 
-<body>
+<body onload="document.body.style.opacity='1'">
 
-    <div id="ig-viewer">
+    <!-- HEADER -->
+    <div id="segment-header" class="segment">
+        <div class="container">
 
-        <div class="ig-view-content">
+            <a id="acme-brand" href="{{variable:publisher-url}}" no-external="true" aria-label="{{variable:publisher-name}}">ACME</a>
 
-            <div id="ig-view-twolevelmenu">
+            <div id="ig-status">
+                <p>
+                    <span class="ig-title">{{ guide-title }}</span>
+                    <br />
+                    <span class="ig-version">{{variable:guide-version}}</span>
+                    &middot; FHIR {{variable:guide-fhir-version}}
+                </p>
+            </div>
+        </div>
+    </div>
 
-                <div class="header" role="banner" aria-label="Header">
-                    {{ dropdown-navigation, show-title:yes }}
-                </div>
+    <div id="segment-navbar" class="segment">
+        <div class="container">
+            <div class="header" role="banner" aria-label="Header">
+                {{ dropdown-navigation, show-index:yes }}
+            </div>
+        </div>
+    </div>
 
-                <div class="container breadcrumbs-container">
-                    {{ breadcrumbs }}
-                </div>
+    <div id="segment-breadcrumb" class="segment">
+        <div class="container">
+            <ul class="breadcrumb">
+                {{breadcrumbs}}
+            </ul>
+        </div>
+    </div>
 
-                <div class="content container" role="main" aria-label="Main content">
-                    <div class="main-content-column">
+    <a name="top"> </a>
+
+    <!-- MAIN CONTENT -->
+
+    <div id="segment-content" class="segment">
+        <div class="container">
+            <div class="row">
+                <div class="inner-wrapper">
+                    <div class="col-12">
+                        <p id="publish-box">{{variable:publish-box}}</p>
                         {{ page }}
                     </div>
                 </div>
-
-            </div>
-
-        </div>
-
-        <div class="ig-view-footer" role="contentinfo" aria-label="Footer">
-            <div id="segment-footer" igtool="footer" class="segment">
-                <div class="container">
-                    <div class="inner-wrapper">
-                        <p>
-                            IG &#169; {{publish-date, format:yyy}} <a href="{{variable:publisher-url}}">{{variable:publisher-name}}</a>. Package <strong>{{variable:scope}}</strong> based on <a href="https://hl7.org/fhir/{{variable:guide-fhir-version}}">FHIR {{variable:guide-fhir-version}}</a>. Generated
-                            <span title="{{publish-date}}">
-                                {{publish-date, format:yyy-MM-dd}}
-                            </span>
-                            <br/>
-                            <span>
-                                Links: <a href="{{content}}/../">Table of Contents</a> |
-                                <a href="https://simplifier.net/{{variable:project-url-key}}/~issues?source=QualityControl">QA Report</a> |
-                                <a target="_blank" href="https://simplifier.net/published-guide/{{variable:guide-url-key}}/versions">Version History</a> |
-                                <a rel="license" alt="" href="https://hl7.org/fhir/{{variable:guide-fhir-version}}/license.html">CC0</a> |
-                                <a href="https://simplifier.net/search?guide={{variable:guide-url-key}}">Search</a> |
-                                <a target="_blank" href="https://simplifier.net/{{variable:project-url-key}}/~issues">Propose a change</a>
-                            </span>
-                        </p>
-                    </div>
-                </div>
             </div>
         </div>
-
     </div>
 
-</body>
+    <a name="bottom"> </a>
 
+    <!-- FOOTER -->
+
+    <div id="segment-footer" igtool="footer" class="segment">
+        <div class="container">
+            <div class="inner-wrapper">
+                <p>
+                    IG &#169; {{publish-date, format:yyyy}} <a href="{{variable:publisher-url}}">{{variable:publisher-name}}</a>. Package <strong>{{variable:scope}}</strong> based on <a href="https://hl7.org/fhir/{{variable:guide-fhir-version}}">FHIR {{variable:guide-fhir-version}}</a>. Generated
+                    <span title="{{publish-date}}">{{publish-date, format:yyyy-MM-dd}}</span>.
+                    <br />
+                    <span class="footer-links">
+                        Links: <a href="{{content}}/../">Table of Contents</a> |
+                        <a href="https://simplifier.net/{{variable:project-url-key}}/~issues?source=QualityControl">QA Report</a> |
+                        <a target="_blank" href="https://simplifier.net/published-guide/{{variable:guide-url-key}}/versions">Version History</a> |
+                        <a href="https://simplifier.net/search?guide={{variable:guide-url-key}}">Search</a> |
+                        <a target="_blank" href="https://simplifier.net/{{variable:project-url-key}}/~issues">Propose a change</a> |
+                        <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/"><img class="cc0" alt="CC0" src="{{content}}/{{style-folder}}/images/cc0.png" /></a>
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="segment-post-footer" class="segment hidden">
+        <div class="container">
+
+        </div>
+    </div>
+
+    <!-- HL7 BASE TEMPLATE DEPENDENCIES -->
+
+    <script src="{{content}}/styles/dependencies/prism@1.21.0/prism.min.js"></script>
+    <script src="{{content}}/styles/dependencies/anchorjs@4.1.0/anchor.min.js"></script>
+    <script src="{{content}}/styles/dependencies/clipboard@2.0.0/clipboard.min.js"></script>
+
+    <script type="text/javascript">
+        anchors.options.visible = 'hover'
+        anchors.add()
+    </script>
+
+    <!-- HL7 BASE TEMPLATE CUSTOM JS + FIXES FOR COLLISIONS WITH SIMPLIFIER STYLE -->
+    <script src="{{content}}/styles/dependencies/hl7-custom/custom.js"></script>
+
+
+    <!-- IMAGES REFERENCED FROM CSS -->
+    <style>
+
+        a[href$=".sch"]:after, a[href$=".xlsx"]:after, a[href$=".zip"]:after, a[href$=".tgz"]:after, a[href$=".xml"]:not([no-download^="true"]):after, a[href$=".json"]:not([no-download^="true"]):after, a[href$=".csv"]:after, a[href$=".ttl"]:not([no-download^="true"]):after {
+            content: url({{content}}/{{style-folder}}/images/download.png);
+        }
+
+        p a[href^="http://"]:not([no-external^="true"]):after, p a[href^="https://"]:not([no-external^="true"]):after {
+            content: url({{content}}/{{style-folder}}/images/external.png);
+        }
+
+        li a[href^="http://"]:not([no-external^="true"]):after, li a[href^="https://"]:not([no-external^="true"]):after {
+            content: url({{content}}/{{style-folder}}/images/external.png);
+        }
+
+        .btn-copy {
+            background-image: url('{{content}}/{{style-folder}}/images/noun_copy to clipboard_1669410.png');
+        }
+
+        .watermark {
+            background-image: url({{content}}/{{style-folder}}/images/watermark.png);
+        }
+
+        li.nselected {
+            background-image: url({{content}}/{{style-folder}}/images/strip.png);
+        }
+
+        .dragon::before {
+            background-image: url({{content}}/{{style-folder}}/images/dragon.png);
+        }
+
+        a.to-top {
+            background: url({{content}}/{{style-folder}}/images/theme/up.png) no-repeat;
+        }
+
+    </style>
+
+</body>
 </html>

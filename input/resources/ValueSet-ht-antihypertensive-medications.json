@@ -2,6 +2,7 @@
   "resourceType": "ValueSet",
   "id": "ht-antihypertensive-medications",
   "url": "https://fake-acme.org/fhir/ValueSet/ht-antihypertensive-medications",
+  "version": "0.1.0",
   "name": "HtAntihypertensiveMedications",
   "title": "Antihypertensive Medications",
   "status": "active",

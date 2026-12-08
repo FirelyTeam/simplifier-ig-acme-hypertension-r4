@@ -2,6 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "ht-patient",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-patient",
+  "version": "0.1.0",
   "name": "HtPatient",
   "title": "Hypertension Patient",
   "status": "draft",

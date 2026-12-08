@@ -2,6 +2,7 @@
   "resourceType": "CodeSystem",
   "id": "ht-antihypertensive-medications",
   "url": "https://fake-acme.org/fhir/CodeSystem/ht-antihypertensive-medications",
+  "version": "0.1.0",
   "name": "HtAntihypertensiveMedications",
   "title": "ACME Antihypertensive Medications",
   "status": "active",

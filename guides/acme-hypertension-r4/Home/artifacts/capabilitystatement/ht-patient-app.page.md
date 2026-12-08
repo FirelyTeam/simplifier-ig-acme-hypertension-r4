@@ -7,7 +7,21 @@ expand: 2
 ## {{page-title}}
 
   {{page:Resource-Meta-Table}}
-  
+
   {{page:FQL-get-resource-description}}
 
-  {{page:resource-view-render}}
+### Supported profiles
+
+<fql>
+	from CapabilityStatement
+	where url = %canonical
+	select join rest.resource { Resource: type, Profile: supportedProfile }
+</fql>
+
+### Capabilities
+
+{{render}}
+
+### Formal views
+
+{{page:Resource-View-Example}}

@@ -2,6 +2,7 @@
   "resourceType": "CapabilityStatement",
   "id": "ht-practitioner-app",
   "url": "https://fake-acme.org/fhir/CapabilityStatement/ht-practitioner-app",
+  "version": "0.1.0",
   "name": "HtPractitionerApp",
   "title": "HT Practitioner RPM Application",
   "status": "active",

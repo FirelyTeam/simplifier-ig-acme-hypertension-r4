@@ -2,6 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "ht-goal",
   "url": "https://fake-acme.org/fhir/StructureDefinition/ht-goal",
+  "version": "0.1.0",
   "name": "HtGoal",
   "title": "Hypertension Treatment Goal",
   "status": "draft",

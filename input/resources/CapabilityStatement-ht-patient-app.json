@@ -2,6 +2,7 @@
   "resourceType": "CapabilityStatement",
   "id": "ht-patient-app",
   "url": "https://fake-acme.org/fhir/CapabilityStatement/ht-patient-app",
+  "version": "0.1.0",
   "name": "HtPatientApp",
   "title": "HT Patient Application",
   "status": "active",

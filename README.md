@@ -6,9 +6,9 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 
 | | |
 |---|---|
-| Package | [`acme.hypertension.r4`](https://simplifier.net/packages/acme.hypertension.r4) |
-| Simplifier project | [ACME Hypertension RPM R4](https://simplifier.net/acmehypertensionr4) |
-| Implementation Guide | [acme-hypertension-r4](https://simplifier.net/guide/acme-hypertension-r4) |
+| Package | [`acme.hypertension.r4`](https://simplifier.net/packages/acme.hypertension.r4): not published yet, the first release will be 1.0.0 |
+| Simplifier project | [ACME Hypertension RPM R4](https://simplifier.net/acme-hypertension-r4) |
+| Implementation Guide | [ACME Hypertension Remote Patient Monitoring IG](https://simplifier.net/guide/acme-hypertension-r4) |
 | Canonical base | `https://fake-acme.org/fhir` |
 | FHIR version | R4 (4.0.1) |
 | Builds on | [`acme.base.r4`](https://github.com/FirelyTeam/simplifier-ig-acme-base-r4) 5.0.0 |
@@ -28,10 +28,11 @@ The guide also describes the API interactions of the patient device and the prac
 
 ## Branches and releases
 
-- `main` holds stable releases only. Every release is a tagged merge from `develop` (`v0.1.0`, ...).
-- `develop` is where work happens. Open pull requests against `develop`.
+- `develop` is where work happens. Open pull requests against `develop`. The Simplifier project follows `develop`, so the live guide is the current build.
+- `release/x.y.z` branches prepare a release: version numbers, dates and last fixes.
+- `main` holds releases only. Every release is a merge of a release branch, tagged `vx.y.z`, with a GitHub release and a package and guide version on Simplifier. The first will be 1.0.0.
 
-See [release-notes.md](release-notes.md) for what changed in each version.
+See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme-hypertension-r4/Home/change-log.page.md) for what changed in each version.
 
 ## Repository structure
 
@@ -45,7 +46,8 @@ See [release-notes.md](release-notes.md) for what changed in each version.
 │   ├── resources/                # Profiles, terminology, CapabilityStatements, Questionnaire
 │   ├── examples/                 # Example instances
 │   └── fsh/                      # FHIR Shorthand: logical models and ConceptMaps
-├── fsh-generated/                # SUSHI output
+├── fsh-generated/                # SUSHI output - do not edit
+├── sushi-config.yaml             # SUSHI settings (FSH only, no IG Publisher)
 ├── scripts/                      # Build scripts; templates/ holds the artifact page templates
 ├── validator/                    # Quality control rules and validator advisor
 └── .github/workflows/            # Validation, Simplifier sync and package publication

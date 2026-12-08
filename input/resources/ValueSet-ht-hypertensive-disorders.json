@@ -2,6 +2,7 @@
   "resourceType": "ValueSet",
   "id": "ht-hypertensive-disorders",
   "url": "https://fake-acme.org/fhir/ValueSet/ht-hypertensive-disorders",
+  "version": "0.1.0",
   "name": "HypertensiveDisorders",
   "title": "Hypertensive Disorders",
   "status": "active",
