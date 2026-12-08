@@ -12,4 +12,8 @@ expand: 2
 
 ### Content
 
-{{page:Resource-View-Render}}
+{{render}}
+
+### Formal views
+
+{{page:Resource-View-Example}}
