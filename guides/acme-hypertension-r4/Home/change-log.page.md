@@ -4,6 +4,10 @@ topic: change-log
 
 ## Change log
 
+### Unreleased
+
+<!-- Add the changes for the next version here. -->
+
 ### 1.0.0 (2026-12-08)
 
 First release of the ACME Hypertension Remote Patient Monitoring IG.
