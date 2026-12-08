@@ -147,6 +147,20 @@
       },
       {
         "reference": {
+          "reference": "Basic/ht-patient-app"
+        },
+        "name": "Ht Patient App",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Basic/ht-practitioner-app"
+        },
+        "name": "Ht Practitioner App",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "ConceptMap/ht-cm-blood-pressure"
         },
         "name": "Logical Model Map: BloodPressureReading → HtBloodPressure",
@@ -444,6 +458,23 @@
           "title": "Artifacts",
           "generation": "generated",
           "page": [
+            {
+              "nameUrl": "Home/artifacts/actordefinition",
+              "title": "ActorDefinition",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/actordefinition/ht-patient-app.page.md",
+                  "title": "ht-patient-app",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/actordefinition/ht-practitioner-app.page.md",
+                  "title": "ht-practitioner-app",
+                  "generation": "markdown"
+                }
+              ]
+            },
             {
               "nameUrl": "Home/artifacts/capabilitystatement",
               "title": "CapabilityStatement",

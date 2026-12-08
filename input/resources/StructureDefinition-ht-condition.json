@@ -19,23 +19,115 @@
       {
         "id": "Condition.clinicalStatus",
         "path": "Condition.clinicalStatus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "min": 1,
         "mustSupport": true
       },
       {
         "id": "Condition.verificationStatus",
         "path": "Condition.verificationStatus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "min": 1,
         "mustSupport": true
       },
       {
         "id": "Condition.severity",
         "path": "Condition.severity",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "mustSupport": true
       },
       {
         "id": "Condition.code",
         "path": "Condition.code",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "definition": "Hypertensive disorder, systemic arterial (disorder) or any more specific disorder.",
         "min": 1,
         "mustSupport": true,
@@ -47,6 +139,29 @@
       {
         "id": "Condition.subject",
         "path": "Condition.subject",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "mustSupport": true,
         "type": [
           {
@@ -60,12 +175,58 @@
       {
         "id": "Condition.onset[x]",
         "path": "Condition.onset[x]",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "mustSupport": true,
         "min": 1
       },
       {
         "id": "Condition.evidence.detail",
         "path": "Condition.evidence.detail",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "mustSupport": true,
         "type": [
           {

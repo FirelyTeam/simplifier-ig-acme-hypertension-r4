@@ -11,17 +11,18 @@ move-conformance-resources:
   - move: /package/
   - target: output
 
+# NamingSystems and ActorDefinitions (Basic in R4) are definitions, not examples
 move-naming-systems:
   - source: input
   - category: Resource
-  - filter: NamingSystem.exists()
+  - filter: NamingSystem.exists() or Basic.where(code.coding.code = 'ActorDefinition').exists()
   - move: /package/
   - target: output
 
 move-examples:
   - source: input
   - category: Instance
-  - filter: (NamingSystem).exists().not()
+  - filter: NamingSystem.exists().not() and Basic.where(code.coding.code = 'ActorDefinition').exists().not()
   - move: /package/examples
   - target: output
 

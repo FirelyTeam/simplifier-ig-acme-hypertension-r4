@@ -1,5 +1,21 @@
 [
   {
+    "outputFile": "Basic-ht-patient-app.json",
+    "fshName": "ht-patient-app",
+    "fshType": "Instance",
+    "fshFile": "actors.fsh",
+    "startLine": 24,
+    "endLine": 29
+  },
+  {
+    "outputFile": "Basic-ht-practitioner-app.json",
+    "fshName": "ht-practitioner-app",
+    "fshType": "Instance",
+    "fshFile": "actors.fsh",
+    "startLine": 31,
+    "endLine": 36
+  },
+  {
     "outputFile": "ConceptMap-ht-cm-blood-pressure.json",
     "fshName": "ht-cm-blood-pressure",
     "fshType": "Instance",

@@ -8,7 +8,7 @@ topic: examples-index
 	from
 		Resource
 	where 
-		meta.profile.empty().not()
+		meta.profile.empty().not() and meta.profile[0] != 'http://hl7.org/fhir/5.0/StructureDefinition/profile-ActorDefinition'
 	select
 		Example: '{{pagelink:example-'+ id + '}}',
 		ResourceType: typename(),

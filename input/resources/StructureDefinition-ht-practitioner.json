@@ -18,12 +18,84 @@
       {
         "id": "Practitioner.identifier",
         "path": "Practitioner.identifier",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "min": 1,
         "mustSupport": true
       },
       {
         "id": "Practitioner.name",
         "path": "Practitioner.name",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
         "min": 1,
         "mustSupport": true
       }

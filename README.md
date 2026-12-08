@@ -21,6 +21,7 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 | Logical models | The clinical data model, written in FHIR Shorthand, with ConceptMaps to the profiles |
 | Terminology | CodeSystem and ValueSets for antihypertensive medications, blood pressure methods, hypertensive disorders and management goals |
 | CapabilityStatements | The patient app and the practitioner app |
+| Actors and obligations | ActorDefinitions for both apps (in FSH, as R4 `Basic` resources via `hl7.fhir.uv.xver-r5.r4`), with obligations on every profiled element |
 | Questionnaire | Weekly check-in |
 | Examples | Two complete patient scenarios with observations, care plans, goals and medication |
 
@@ -45,7 +46,7 @@ See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme
 ├── input/
 │   ├── resources/                # Profiles, terminology, CapabilityStatements, Questionnaire
 │   ├── examples/                 # Example instances
-│   └── fsh/                      # FHIR Shorthand: logical models and ConceptMaps
+│   └── fsh/                      # FHIR Shorthand: logical models, ConceptMaps and actors
 ├── fsh-generated/                # SUSHI output - do not edit
 ├── sushi-config.yaml             # SUSHI settings (FSH only, no IG Publisher)
 ├── scripts/                      # Build scripts; templates/ holds the artifact page templates

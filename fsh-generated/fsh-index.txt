@@ -1,4 +1,6 @@
 Output File                                     Name                        Type      FSH File     Lines
+Basic-ht-patient-app.json                       ht-patient-app              Instance  actors.fsh   24 - 29
+Basic-ht-practitioner-app.json                  ht-practitioner-app         Instance  actors.fsh   31 - 36
 ConceptMap-ht-cm-blood-pressure.json            ht-cm-blood-pressure        Instance  logical.fsh  264 - 343
 ConceptMap-ht-cm-condition.json                 ht-cm-condition             Instance  logical.fsh  346 - 407
 ConceptMap-ht-cm-management-plan.json           ht-cm-management-plan       Instance  logical.fsh  412 - 679

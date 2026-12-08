@@ -1,0 +1,58 @@
+{
+  "resourceType": "Basic",
+  "id": "ht-patient-app",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/5.0/StructureDefinition/profile-ActorDefinition"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.type",
+      "valueCode": "entity"
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.url",
+      "valueUri": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.name",
+      "valueString": "HtPatientApp"
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.title",
+      "valueString": "Patient Application"
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.publisher",
+      "valueString": "ACME"
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.description",
+      "valueMarkdown": "The patient-facing app that sends home blood pressure readings and shows the patient's care plan, goals and medication."
+    },
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.capabilities",
+      "valueCanonical": "https://fake-acme.org/fhir/CapabilityStatement/ht-patient-app"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.status",
+      "valueCode": "active"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "code": "ActorDefinition",
+        "system": "http://hl7.org/fhir/fhir-types",
+        "display": "ActorDefinition"
+      }
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Patient Application</b> (system)</p><p>The patient-facing app that sends home blood pressure readings and shows the patient's care plan, goals and medication.</p><p>Capabilities: CapabilityStatement ht-patient-app</p></div>"
+  }
+}

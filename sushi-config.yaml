@@ -1,3 +1,6 @@
 FSHOnly: true
 fhirVersion: 4.0.1
 canonical: https://fake-acme.org/fhir
+dependencies:
+  hl7.fhir.uv.extensions.r4: 5.4.0
+  hl7.fhir.uv.xver-r5.r4: 0.1.0

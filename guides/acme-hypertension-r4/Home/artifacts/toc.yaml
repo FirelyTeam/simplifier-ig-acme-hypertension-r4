@@ -1,5 +1,7 @@
 - name: Index
   filename: index.page.md
+- name: ActorDefinition
+  filename: actordefinition
 - name: CapabilityStatement
   filename: capabilitystatement
 - name: CodeSystem

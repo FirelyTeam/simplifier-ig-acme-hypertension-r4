@@ -88,6 +88,9 @@ def artifact_group(res):
             return "Logical"
         if res.get("type") == "Extension":
             return "Extension"
+    if res["resourceType"] == "Basic" and any(c.get("code") == "ActorDefinition"
+                                              for c in res.get("code", {}).get("coding", [])):
+        return "ActorDefinition"  # an R5 ActorDefinition in R4, see input/fsh/actors.fsh
     return res["resourceType"] if res["resourceType"] in ARTIFACT_TYPES else None
 
 
