@@ -442,6 +442,11 @@
               "generation": "markdown"
             },
             {
+              "nameUrl": "Home/specification/actor-requirements.page.md",
+              "title": "Actor Requirements",
+              "generation": "markdown"
+            },
+            {
               "nameUrl": "Home/specification/patient-device.page.md",
               "title": "Patient Device",
               "generation": "markdown"

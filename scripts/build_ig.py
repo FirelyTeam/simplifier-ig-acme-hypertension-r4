@@ -15,6 +15,8 @@ with _ hold fragments that pages include, not pages, so they stay out of the TOC
     jurisdiction, license and FHIR version from package.json, title from
     guide.yaml and status from guide-status in variables.yaml. guide.yaml holds
     only the fields Simplifier knows,
+  - the requirements per actor on pages with ACTOR-REQUIREMENTS markers
+    (actor_requirements.py),
   - the in-page TOCs (add_page_toc.py).
 
 Requires PyYAML (pip install pyyaml). Run SUSHI first if you changed FSH.
@@ -28,6 +30,7 @@ from pathlib import Path
 
 import yaml
 
+import actor_requirements
 import add_page_toc
 import profile_diagram
 
@@ -150,6 +153,7 @@ def build_artifacts(artifacts):
     if (artifacts / "structuredefinition").is_dir():
         profile_diagram.main(artifacts / "structuredefinition" / "index.page.md",
                              *artifacts.parent.rglob("profile-relationships.page.md"))
+    actor_requirements.main(*artifacts.parent.rglob("actor-requirements.page.md"))
 
 
 def found_entries(folder):

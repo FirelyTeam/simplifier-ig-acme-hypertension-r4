@@ -11,7 +11,7 @@ This page explains how the guide is organised, so you can find what you need, wh
     - {{pagelink:guidance-general-requirements, text:General Requirements}} covers the FHIR requirements, the packages this guide builds on, and what Must Support and missing data mean here.
     - {{pagelink:profile-relationships, text:Profile Relationships}} shows the profiles and how the examples connect them.
     - **How to Read This Guide** is this page.
-- **Specification**: the {{pagelink:specification-system-architecture, text:system architecture}}, and the FHIR API interactions for each actor, the patient device and the practitioner app.
+- **Specification**: the {{pagelink:specification-system-architecture, text:system architecture}}, the {{pagelink:specification-actor-requirements, text:requirements per actor}}, and the FHIR API interactions for each actor, the patient device and the practitioner app.
 - **Artifacts**: the technical reference for all FHIR resources in this guide: profiles, logical models, terminology, CapabilityStatements, ConceptMaps and examples. Profiles are shown in several views:
     - _Snapshot_: the complete structure, combining the base resource definition with all constraints from this profile and its parent profiles. Elements that must not be present (0..0) are usually hidden in this view.
     - _Differential_: only the changes this profile makes to its parent. Use it to see quickly what this guide requires.
