@@ -1,5 +1,6 @@
 ---
 topic: {{ig-var: folder }}-{{ig-var: id }}
+subject: {{ig-var: reference }}
 expand: 2
 ---
 
