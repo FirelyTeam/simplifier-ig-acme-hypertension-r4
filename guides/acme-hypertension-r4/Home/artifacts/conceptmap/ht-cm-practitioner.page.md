@@ -12,8 +12,4 @@ expand: 2
 
 ### Mapping
 
-{{render}}
-
-### Formal views
-
-{{page:Resource-View-Example}}
+{{page:Resource-View-Render}}

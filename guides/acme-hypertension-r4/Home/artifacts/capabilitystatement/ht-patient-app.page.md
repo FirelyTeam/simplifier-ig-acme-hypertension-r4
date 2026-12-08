@@ -20,8 +20,4 @@ expand: 2
 
 ### Capabilities
 
-{{render}}
-
-### Formal views
-
-{{page:Resource-View-Example}}
+{{page:Resource-View-Render}}
