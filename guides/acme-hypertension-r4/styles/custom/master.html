@@ -135,6 +135,97 @@
     <!-- HL7 BASE TEMPLATE CUSTOM JS + FIXES FOR COLLISIONS WITH SIMPLIFIER STYLE -->
     <script src="{{content}}/styles/dependencies/hl7-custom/custom.js"></script>
 
+    <!-- DIAGRAM VIEWER: an "Expand diagram" button on every Mermaid diagram opens it in a
+         full-window dialog with zoom controls. The rendered SVG is moved, not re-rendered.
+         Styles: .acme-diagram-* in style.css. -->
+    <script>
+    (() => {
+        const host = document.getElementById('segment-content');
+        if (!host || !window.HTMLDialogElement) return;
+        let dialog, canvas, level, current;
+
+        const button = (text, label, action) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'acme-diagram-button';
+            b.textContent = text;
+            b.setAttribute('aria-label', label);
+            b.addEventListener('click', action);
+            return b;
+        };
+
+        function zoom(scale) {
+            const { svg, width, height } = current;
+            current.scale = Math.min(4, Math.max(0.1, scale));
+            svg.style.cssText = `width: ${width * current.scale}px; height: ${height * current.scale}px; max-width: none;`;
+            level.textContent = `${Math.round(current.scale * 100)}%`;
+        }
+
+        // 32px: the 1rem padding on each side of the pre in the canvas
+        const fit = () => zoom(Math.min(1, (canvas.clientWidth - 32) / current.width, (canvas.clientHeight - 32) / current.height));
+
+        function restore() {
+            if (!current) return;
+            const { pre, svg, style, placeholder, trigger } = current;
+            if (style === null) svg.removeAttribute('style'); else svg.setAttribute('style', style);
+            placeholder.replaceWith(pre);
+            current = null;
+            trigger.focus();
+        }
+
+        function createDialog() {
+            dialog = document.createElement('dialog');
+            dialog.className = 'acme-diagram-dialog';
+            dialog.setAttribute('aria-label', 'Expanded diagram');
+            const bar = document.createElement('div');
+            bar.className = 'acme-diagram-bar';
+            level = document.createElement('output');
+            level.setAttribute('aria-live', 'polite');
+            bar.append(
+                button('−', 'Zoom out', () => zoom(current.scale / 1.25)), level,
+                button('+', 'Zoom in', () => zoom(current.scale * 1.25)),
+                button('Fit', 'Fit to window', fit),
+                button('100%', 'Actual size', () => zoom(1)),
+                button('Close', 'Close diagram', () => dialog.close()));
+            canvas = document.createElement('div');
+            canvas.className = 'acme-diagram-canvas';
+            canvas.tabIndex = 0;  // scroll with the arrow keys
+            dialog.append(bar, canvas);
+            dialog.addEventListener('close', restore);  // Close button and Esc
+            document.body.append(dialog);
+        }
+
+        function open(pre, trigger) {
+            const svg = pre.querySelector(':scope > svg');
+            const box = svg && svg.viewBox.baseVal;
+            if (current || !box || !box.width) return;
+            if (!dialog) createDialog();
+            const placeholder = document.createElement('div');
+            placeholder.style.height = `${pre.offsetHeight}px`;
+            pre.before(placeholder);
+            current = { pre, svg, placeholder, trigger, style: svg.getAttribute('style'), width: box.width, height: box.height };
+            canvas.append(pre);
+            dialog.showModal();
+            fit();
+        }
+
+        // Mermaid renders after the page loads, and again when a tab opens: watch for new diagrams.
+        function enhance() {
+            host.querySelectorAll('pre.mermaid > svg').forEach(svg => {
+                const pre = svg.parentElement;
+                if (pre.dataset.expandable) return;
+                pre.dataset.expandable = 'true';
+                const trigger = button('Expand diagram', 'Expand diagram', () => open(pre, trigger));
+                trigger.classList.add('acme-diagram-expand');
+                pre.before(trigger);
+                pre.addEventListener('click', e => { if (!e.target.closest('a') && !(dialog && dialog.open)) open(pre, trigger); });
+            });
+        }
+        new MutationObserver(enhance).observe(host, { childList: true, subtree: true });
+        enhance();
+    })();
+    </script>
+
 
     <!-- IMAGES REFERENCED FROM CSS -->
     <style>
