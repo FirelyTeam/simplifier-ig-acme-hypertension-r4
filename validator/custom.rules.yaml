@@ -18,6 +18,15 @@
   category: Resource
   filter: StructureDefinition.where(kind != 'logical').exists()
   status: "Validating profiles and extensions with .NET validator"
+  suppress:
+    # 6006: "Terminology service failed while validating code". Every obligation extension
+    # (http://hl7.org/fhir/StructureDefinition/obligation) has a code such as SHALL:handle,
+    # bound to the obligation ValueSet. That ValueSet uses a `not-in` filter, which Firely
+    # Terminal's local terminology can't expand yet, so it reports each obligation code
+    # (about 300). The codes are valid; the Java validator checks them against tx.fhir.org.
+    # Note: this hides every 6006 in the profiles, not only the obligations. Remove when
+    # Firely Terminal supports `not-in`.
+    - 6006
 
 - action: validate
   name: validate-logical-models
