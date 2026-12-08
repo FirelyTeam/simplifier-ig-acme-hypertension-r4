@@ -52,36 +52,53 @@ def tables(resources):
     sds = [r for r in resources if r["resourceType"] == "StructureDefinition"]
     profiles = sorted((sd for sd in sds if sd.get("derivation") == "constraint" and sd.get("kind") == "resource"),
                       key=lambda sd: sd.get("title") or sd["name"])
-    models = {sd["id"]: sd for sd in sds if sd.get("kind") == "logical"}
-    model_order = {m: i for i, m in enumerate(sorted(models, key=lambda m: models[m].get("title") or m))}
-    lm_elements = {e["id"]: (model_order[m], i, e.get("short", ""))
-                   for m, sd in models.items() for i, e in enumerate(sd["differential"]["element"])}
+    models = sorted((sd for sd in sds if sd.get("kind") == "logical"), key=lambda sd: sd.get("title") or sd["name"])
+    model_ids = {sd["id"] for sd in models}
     displays = code_displays()
 
     out = []
     for actor in actors:
-        rows = []  # (sort key, row)
-        for p_index, sd in enumerate(profiles):
-            for e_index, el in enumerate(sd["differential"]["element"]):
+        mapped, unmapped = {}, []  # logical model element id -> [(fhir, needs)]; cells without a logical model
+        for sd in profiles:
+            for el in sd["differential"]["element"]:
                 codes = [c["valueCode"] for o in el.get("extension", []) if o["url"] == OBLIGATION
                          if any(a.get("valueCanonical") == ext(actor, "url") for a in o["extension"] if a["url"] == "actor")
                          for c in o["extension"] if c["url"] == "code"]
                 if not codes:
                     continue
-                fhir = f'{{{{pagelink:structuredefinition-{sd["id"]}, text:{el["id"]}}}}}'
-                needs = "<br/>".join(displays.get(c, c) for c in codes)
-                maps = [m["map"] for m in el.get("mapping", []) if m["identity"] in models and m["map"] in lm_elements]
+                cell = (f'{{{{pagelink:structuredefinition-{sd["id"]}, text:{el["id"]}}}}}',
+                        "<br/>".join(displays.get(c, c) for c in codes))
+                maps = [m["map"] for m in el.get("mapping", []) if m["identity"] in model_ids]
                 for m in maps:
-                    model, index, short = lm_elements[m]
-                    rows.append(((0, model, index, p_index, e_index), f"| **{m}**<br/>{short} | {fhir} | {needs} |"))
-                if not maps:  # profiled, but not in a logical model: after the mapped elements
-                    rows.append(((1, p_index, e_index), f"| - | {fhir} | {needs} |"))
+                    mapped.setdefault(m, []).append(cell)
+                if not maps:
+                    unmapped.append(cell)
+
+        rows = []
+        for lm in models:
+            elements = lm["differential"]["element"]
+            # the mapped elements and their ancestors, so the tree has no gaps
+            shown = {".".join(e["id"].split(".")[:n]) for e in elements if e["id"] in mapped
+                     for n in range(1, e["id"].count(".") + 2)}
+            for e in elements:
+                if e["id"] not in shown:
+                    continue
+                depth = e["id"].count(".")
+                if depth == 0:
+                    name = f'**{{{{pagelink:logical-{lm["id"]}, text:{e["id"]}}}}}**'
+                else:  # indented by depth; the description shows on hover
+                    tip = e.get("short", "").replace('"', "&quot;")
+                    name = "&emsp;" * depth + f'<span title="{tip}">{e["id"].rsplit(".", 1)[-1]}</span>'
+                cells = mapped.get(e["id"]) or [("", "")]
+                rows += [f"| {name if i == 0 else ''} | {fhir} | {needs} |" for i, (fhir, needs) in enumerate(cells)]
+        if unmapped:  # profiled, but not in a logical model
+            rows += ["| *Not in a logical model* | | |"] + [f"| | {fhir} | {needs} |" for fhir, needs in unmapped]
+
         cap = (ext(actor, "capabilities") or "").rstrip("/").rsplit("/", 1)[-1]
         out += [f"### {ext(actor, 'title') or actor['id']}", "",
                 f"{ext(actor, 'description') or ''} See the {{{{pagelink:actordefinition-{actor['id']}, text:ActorDefinition}}}}"
                 + (f" and the {{{{pagelink:capabilitystatement-{cap}, text:CapabilityStatement}}}}." if cap else "."), "",
-                "| Logical model element | FHIR element | Requirements |", "|---|---|---|",
-                *[row for _, row in sorted(rows)], ""]
+                "| Logical model element | FHIR element | Requirements |", "|---|---|---|", *rows, ""]
     return "\n".join(out).rstrip()
 
 
