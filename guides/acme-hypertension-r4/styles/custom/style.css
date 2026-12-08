@@ -2008,6 +2008,13 @@ p, li, td {
     font-size: 12px;
 }
 
+/* Bootstrap sets code to nowrap: long FHIRPath constraints would stretch the
+   Detailed Descriptions table past the page and push the Obligations actors off-screen */
+table.dict code {
+    white-space: normal;
+    word-break: break-word;
+}
+
 h1, h2, h3, h4, h5, h6, .title {
     font-family: var(--acme-font-heading);
     color: var(--acme-navy);
