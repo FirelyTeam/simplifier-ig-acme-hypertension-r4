@@ -1,3 +1,5 @@
+- name: System Architecture
+  filename: system-architecture.page.md
 - name: Patient Device
   filename: patient-device.page.md
 - name: Practitioner App

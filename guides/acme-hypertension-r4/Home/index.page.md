@@ -18,7 +18,6 @@
     <li><a href="#continuous-monitoring">Continuous Monitoring</a></li>
     </ul></li>
   <li><a href="#actors-responsibilities">Actors & Responsibilities</a></li>
-  <li><a href="#system-architecture">System Architecture</a></li>
 </ul>
 </div>
 <!-- AUTO-TOC:END -->
@@ -28,6 +27,8 @@
 The Hypertension Remote Patient Monitoring (RPM) Implementation Guide provides the technical framework for sharing patient-generated health data (PGHD) and clinical interventions between patient-facing applications and clinical EHR systems.
 
 This Implementation Guide focuses on the complete lifecycle of hypertension management: from initial diagnosis and care planning to the continuous tracking of vital signs and medication adjustments. By standardizing the exchange of hypertension-related data, this IG enables seamless integration between home monitoring devices, patient applications, and healthcare provider systems.
+
+This guide builds on [ACME Base Profiles R4 5.0.0](https://simplifier.net/guide/acmebaseprofiles-r4?version=5.0.0) (package [`acme.base.r4` 5.0.0](https://simplifier.net/packages/acme.base.r4/5.0.0)): the Hypertension Patient and Hypertension Practitioner profiles derive from the ACME base profiles, so every patient and practitioner carries an ACME identifier.
 
 ## Scope & Purpose {#scope-purpose}
 
@@ -67,62 +68,4 @@ The cycle continues with ongoing home monitoring, periodic clinical reviews, and
 | **Practitioner RPM Application** | Clinical dashboard for monitoring patient trends, reviewing data, and adjusting treatment plans | Clinical Manager (Read, Create, Update) |
 | **FHIR Server** | Central repository for all hypertension monitoring data with validation against IG profiles | Data Repository & Validator (Source of Truth) |
 
-## System Architecture {#system-architecture}
-
-The following diagram illustrates the high-level actors and components in the Remote Patient Monitoring for Hypertension solution:
-
-<plantuml>
-@startuml
-!theme plain
-skinparam backgroundColor transparent
-
-actor "Patient" as patient #LightBlue
-component "Home Monitoring\nDevices & Apps" as patientapp #LightGreen {
-  component "Smart BP Device" as device
-  component "Patient Mobile App" as mobileapp
-}
-
-component "FHIR Server" as fhir #Orange {
-  database "Patient Data\n(Profiles)" as data
-}
-
-component "Clinical Systems" as clinical #LightCoral {
-  component "Practitioner Portal" as portal
-  component "EHR/EMR" as emr
-}
-actor "Healthcare\nProvider" as practitioner #LightCoral
-
-patient --> device : Uses
-device --> mobileapp : Syncs readings
-mobileapp --> fhir : Posts/Gets\nFHIR Resources
-fhir --> data : Validates &\nStores
-
-practitioner --> portal : Reviews &\nManages
-portal --> fhir : Posts/Gets\nFHIR Resources
-portal <--> emr : Integrates
-
-note right of fhir
-  Central repository for:
-  • Patient profiles
-  • Blood pressure observations
-  • Conditions & diagnoses
-  • Care plans & goals
-  • Medication requests
-end note
-
-note left of patientapp
-  Patient-generated health data:
-  • Daily BP measurements
-  • Symptoms & notes
-  • Medication adherence
-end note
-
-note right of clinical
-  Clinical decision support:
-  • Trend analysis
-  • Alert generation
-  • Treatment planning
-end note
-
-@enduml
-</plantuml>
+See {{pagelink:specification-system-architecture, text:System Architecture}} for how these actors and their systems connect.
