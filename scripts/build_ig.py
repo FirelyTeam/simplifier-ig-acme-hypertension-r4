@@ -94,6 +94,23 @@ def artifact_group(res):
     return res["resourceType"] if res["resourceType"] in ARTIFACT_TYPES else None
 
 
+def extension_vars(res):
+    """ig-vars ext-<name> for the cross-version extensions of a Basic, e.g. ActorDefinition.title -> ext-title.
+
+    Written into the page at build time: Simplifier's inline FQL cannot select these extension values.
+    """
+    if res["resourceType"] != "Basic":
+        return {}
+    out = {}
+    for ext in res.get("extension", []) + res.get("modifierExtension", []):
+        value = next((v for k, v in ext.items() if k.startswith("value")), None)
+        if isinstance(value, str):
+            out[f"ext-{ext['url'].rsplit('.', 1)[-1]}"] = value
+    if "ext-capabilities" in out:  # the CapabilityStatement's page is capabilitystatement-<its id>
+        out["ext-capabilities-id"] = out["ext-capabilities"].rstrip("/").rsplit("/", 1)[-1]
+    return out
+
+
 def build_artifacts(artifacts):
     if artifacts.exists():
         shutil.rmtree(artifacts)
@@ -124,6 +141,7 @@ def build_artifacts(artifacts):
                 "url": res.get("url", ""),
                 "folder": folder.name,
                 "reference": f"{res['resourceType']}/{res['id']}",
+                **extension_vars(res),
             }), encoding="utf-8")
             entries.append({"name": res["id"], "filename": f"{res['id']}.page.md"})
         write_toc(folder, entries)

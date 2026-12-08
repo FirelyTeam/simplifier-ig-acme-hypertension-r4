@@ -9,28 +9,28 @@ expand: 2
 <table class="table meta-table">
   <tr>
     <td colspan="3">
-      <i>Official URL:</i> <code><fql output="inline">for Basic where id = '{{ig-var: id }}' select extension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.url').value</fql></code>
+      <i>Official URL:</i> <code>{{ig-var: ext-url }}</code>
     </td>
   </tr>
   <tr>
     <td>
-      <i>Type:</i> <fql output="inline">for Basic where id = '{{ig-var: id }}' select extension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.type').value</fql>
+      <i>Type:</i> {{ig-var: ext-type }}
     </td>
     <td>
-      <i>Status:</i> <fql output="inline">for Basic where id = '{{ig-var: id }}' select modifierExtension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.status').value</fql>
+      <i>Status:</i> {{ig-var: ext-status }}
     </td>
     <td>
-      <i>Computable name:</i> <fql output="inline">for Basic where id = '{{ig-var: id }}' select extension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.name').value</fql>
+      <i>Computable name:</i> {{ig-var: ext-name }}
     </td>
   </tr>
   <tr>
     <td colspan="3">
-      <i>Capabilities:</i> <fql output="inline">for Basic where id = '{{ig-var: id }}' select '{{pagelink:capabilitystatement-' + extension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.capabilities').value.toString().split('/').last() + '}}'</fql>
+      <i>Capabilities:</i> {{pagelink:capabilitystatement-{{ig-var: ext-capabilities-id }}, text:{{ig-var: ext-title }} CapabilityStatement}}
     </td>
   </tr>
 </table>
 
-<fql output="inline">for Basic where id = '{{ig-var: id }}' select extension.where(url = 'http://hl7.org/fhir/5.0/StructureDefinition/extension-ActorDefinition.description').value</fql>
+{{ig-var: ext-description }}
 
 The obligations of this actor are on the elements of the {{pagelink:structuredefinition-index, text:profiles}}; see {{pagelink:guidance-general-requirements, text:General Requirements}} for an overview.
 
