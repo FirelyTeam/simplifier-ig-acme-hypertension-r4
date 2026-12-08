@@ -306,34 +306,30 @@ Usage:  #definition
     * code = #systolic.value
     * display = "Systolic value"
     * target[+]
-      * code = #Observation.component.value[x].value
-      * display = "Observation.component:SystolicBP.value[x].value"
+      * code = #"Observation.component:SystolicBP.value[x]:valueQuantity.value"
+      * display = "Observation.component:SystolicBP.value[x]:valueQuantity.value"
       * equivalence = #equivalent
-      * comment = "Maps to the SystolicBP slice of Observation.component"
   * element[+]
     * code = #systolic.unit
     * display = "Systolic unit"
     * target[+]
-      * code = #Observation.component.value[x].unit
-      * display = "Observation.component:SystolicBP.value[x].unit"
+      * code = #"Observation.component:SystolicBP.value[x]:valueQuantity.unit"
+      * display = "Observation.component:SystolicBP.value[x]:valueQuantity.unit"
       * equivalence = #equivalent
-      * comment = "Maps to the SystolicBP slice of Observation.component"
   * element[+]
     * code = #diastolic.value
     * display = "Diastolic value"
     * target[+]
-      * code = #Observation.component.value[x].value
-      * display = "Observation.component:DiastolicBP.value[x].value"
+      * code = #"Observation.component:DiastolicBP.value[x]:valueQuantity.value"
+      * display = "Observation.component:DiastolicBP.value[x]:valueQuantity.value"
       * equivalence = #equivalent
-      * comment = "Maps to the DiastolicBP slice of Observation.component"
   * element[+]
     * code = #diastolic.unit
     * display = "Diastolic unit"
     * target[+]
-      * code = #Observation.component.value[x].unit
-      * display = "Observation.component:DiastolicBP.value[x].unit"
+      * code = #"Observation.component:DiastolicBP.value[x]:valueQuantity.unit"
+      * display = "Observation.component:DiastolicBP.value[x]:valueQuantity.unit"
       * equivalence = #equivalent
-      * comment = "Maps to the DiastolicBP slice of Observation.component"
   * element[+]
     * code = #status
     * display = "Reading status"

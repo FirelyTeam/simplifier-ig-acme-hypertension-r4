@@ -21,23 +21,23 @@
     "fshType": "Instance",
     "fshFile": "logical.fsh",
     "startLine": 264,
-    "endLine": 343
+    "endLine": 339
   },
   {
     "outputFile": "ConceptMap-ht-cm-condition.json",
     "fshName": "ht-cm-condition",
     "fshType": "Instance",
     "fshFile": "logical.fsh",
-    "startLine": 346,
-    "endLine": 407
+    "startLine": 342,
+    "endLine": 403
   },
   {
     "outputFile": "ConceptMap-ht-cm-management-plan.json",
     "fshName": "ht-cm-management-plan",
     "fshType": "Instance",
     "fshFile": "logical.fsh",
-    "startLine": 412,
-    "endLine": 679
+    "startLine": 408,
+    "endLine": 675
   },
   {
     "outputFile": "ConceptMap-ht-cm-patient.json",

@@ -9,6 +9,13 @@
   "description": "Goal profile for defining blood pressure targets and treatment objectives in remote patient monitoring for hypertension. This profile captures specific, measurable goals such as target systolic and diastolic blood pressure ranges, lifestyle modification objectives, and medication adherence targets. It tracks the lifecycle status of goals, who expressed or set the goal, and when the goal status was last updated. The profile ensures goals are properly linked to the patient and, when applicable, to the practitioner who established them.",
   "purpose": "To standardize the documentation of treatment targets and patient objectives in hypertension management programs. This profile enables healthcare providers to set clear, measurable goals for blood pressure control, track progress toward those goals over time, and adjust treatment plans based on goal achievement. It supports shared decision-making between patients and providers, facilitates outcome measurement, and provides a framework for evaluating the effectiveness of remote monitoring interventions.",
   "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "ht-lm-management-plan",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "name": "Hypertension Management Plan logical model"
+    }
+  ],
   "kind": "resource",
   "abstract": false,
   "type": "Goal",
@@ -59,7 +66,13 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.lifecycleStatus"
+          }
+        ]
       },
       {
         "id": "Goal.description",
@@ -108,7 +121,13 @@
         "binding": {
           "strength": "required",
           "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-hypertension-management-goals"
-        }
+        },
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.description"
+          }
+        ]
       },
       {
         "id": "Goal.subject",
@@ -161,7 +180,214 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.patient",
+            "comment": "The plan-level patient is propagated to each Goal resource."
+          }
+        ]
+      },
+      {
+        "id": "Goal.target",
+        "path": "Goal.target",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.target"
+          }
+        ]
+      },
+      {
+        "id": "Goal.target.measure",
+        "path": "Goal.target.measure",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.target.measure"
+          }
+        ]
+      },
+      {
+        "id": "Goal.target.detail[x]",
+        "path": "Goal.target.detail[x]",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.target.detailQuantity"
+          }
+        ]
+      },
+      {
+        "id": "Goal.target.due[x]",
+        "path": "Goal.target.due[x]",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.target.dueDate"
+          }
+        ]
       },
       {
         "id": "Goal.statusDate",
@@ -207,7 +433,13 @@
           }
         ],
         "min": 1,
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.statusDate"
+          }
+        ]
       },
       {
         "id": "Goal.expressedBy",
@@ -265,7 +497,13 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal.expressedBy"
+          }
+        ]
       }
     ]
   }

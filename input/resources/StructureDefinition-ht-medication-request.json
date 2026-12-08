@@ -9,6 +9,13 @@
   "description": "Medication request profile for antihypertensive medications prescribed as part of remote patient monitoring for hypertension. This profile captures prescription orders for blood pressure-lowering medications, including the medication details, dosage instructions, and prescribing information. It ensures that medication requests are properly linked to the monitored patient and the prescribing practitioner, with clear documentation of the authoring date and dosing regimen. The profile supports medication adherence tracking and enables healthcare providers to adjust treatment based on remote blood pressure monitoring results.",
   "purpose": "To standardize the prescription and management of antihypertensive medications in a remote monitoring context. This profile enables consistent documentation of medication orders, supports clinical decision-making based on remote blood pressure readings, facilitates medication reconciliation, and enables tracking of treatment changes over time. It provides a foundation for evaluating medication adherence and effectiveness in hypertension management.",
   "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "ht-lm-management-plan",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "name": "Hypertension Management Plan logical model"
+    }
+  ],
   "kind": "resource",
   "abstract": false,
   "type": "MedicationRequest",
@@ -59,7 +66,13 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.intent"
+          }
+        ]
       },
       {
         "id": "MedicationRequest.medication[x]",
@@ -109,7 +122,13 @@
             "code": "CodeableConcept"
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.code"
+          }
+        ]
       },
       {
         "id": "MedicationRequest.subject",
@@ -161,6 +180,13 @@
               "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
             ]
           }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.patient",
+            "comment": "The plan-level patient is propagated to each MedicationRequest resource."
+          }
         ]
       },
       {
@@ -207,7 +233,13 @@
           }
         ],
         "min": 1,
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.authoredOn"
+          }
+        ]
       },
       {
         "id": "MedicationRequest.requester",
@@ -265,7 +297,13 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.requester"
+          }
+        ]
       },
       {
         "id": "MedicationRequest.reasonReference",
@@ -321,7 +359,63 @@
             ]
           }
         ],
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.reason"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction",
+        "path": "MedicationRequest.dosageInstruction",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.dosageInstruction"
+          }
+        ]
       },
       {
         "id": "MedicationRequest.dosageInstruction.text",
@@ -366,7 +460,163 @@
             ]
           }
         ],
-        "min": 1
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.dosageInstruction.text"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.timing",
+        "path": "MedicationRequest.dosageInstruction.timing",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.dosageInstruction.timing"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route",
+        "path": "MedicationRequest.dosageInstruction.route",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.dosageInstruction.route"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication.dosageInstruction.dose"
+          }
+        ]
       }
     ]
   }

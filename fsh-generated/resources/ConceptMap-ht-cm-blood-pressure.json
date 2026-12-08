@@ -63,10 +63,9 @@
           "display": "Systolic value",
           "target": [
             {
-              "code": "Observation.component.value[x].value",
-              "display": "Observation.component:SystolicBP.value[x].value",
-              "equivalence": "equivalent",
-              "comment": "Maps to the SystolicBP slice of Observation.component"
+              "code": "Observation.component:SystolicBP.value[x]:valueQuantity.value",
+              "display": "Observation.component:SystolicBP.value[x]:valueQuantity.value",
+              "equivalence": "equivalent"
             }
           ]
         },
@@ -75,10 +74,9 @@
           "display": "Systolic unit",
           "target": [
             {
-              "code": "Observation.component.value[x].unit",
-              "display": "Observation.component:SystolicBP.value[x].unit",
-              "equivalence": "equivalent",
-              "comment": "Maps to the SystolicBP slice of Observation.component"
+              "code": "Observation.component:SystolicBP.value[x]:valueQuantity.unit",
+              "display": "Observation.component:SystolicBP.value[x]:valueQuantity.unit",
+              "equivalence": "equivalent"
             }
           ]
         },
@@ -87,10 +85,9 @@
           "display": "Diastolic value",
           "target": [
             {
-              "code": "Observation.component.value[x].value",
-              "display": "Observation.component:DiastolicBP.value[x].value",
-              "equivalence": "equivalent",
-              "comment": "Maps to the DiastolicBP slice of Observation.component"
+              "code": "Observation.component:DiastolicBP.value[x]:valueQuantity.value",
+              "display": "Observation.component:DiastolicBP.value[x]:valueQuantity.value",
+              "equivalence": "equivalent"
             }
           ]
         },
@@ -99,10 +96,9 @@
           "display": "Diastolic unit",
           "target": [
             {
-              "code": "Observation.component.value[x].unit",
-              "display": "Observation.component:DiastolicBP.value[x].unit",
-              "equivalence": "equivalent",
-              "comment": "Maps to the DiastolicBP slice of Observation.component"
+              "code": "Observation.component:DiastolicBP.value[x]:valueQuantity.unit",
+              "display": "Observation.component:DiastolicBP.value[x]:valueQuantity.unit",
+              "equivalence": "equivalent"
             }
           ]
         },

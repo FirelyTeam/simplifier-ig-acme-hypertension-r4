@@ -8,6 +8,13 @@
   "description": "Practitioner profile for healthcare providers involved in remote patient monitoring for hypertension. This profile captures essential identifying information for clinicians who prescribe antihypertensive medications, review blood pressure readings, adjust treatment plans, and provide clinical oversight for monitored patients. It requires practitioner identifiers and names to ensure proper attribution of clinical actions and support care team coordination.",
   "purpose": "To standardize the representation of healthcare providers participating in hypertension remote monitoring programs. This profile ensures consistent identification of clinicians for prescription management, clinical oversight, and care coordination. It supports proper attribution of clinical decisions, enables communication among care team members, and facilitates quality measurement and accountability in hypertension management.",
   "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "ht-lm-practitioner",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+      "name": "Hypertension Practitioner logical model"
+    }
+  ],
   "kind": "resource",
   "abstract": false,
   "type": "Practitioner",
@@ -55,7 +62,13 @@
           }
         ],
         "min": 1,
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-practitioner",
+            "map": "HypertensionPractitioner.identifier"
+          }
+        ]
       },
       {
         "id": "Practitioner.name",
@@ -97,7 +110,60 @@
           }
         ],
         "min": 1,
-        "mustSupport": true
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-practitioner",
+            "map": "HypertensionPractitioner.name"
+          }
+        ]
+      },
+      {
+        "id": "Practitioner.qualification.code",
+        "path": "Practitioner.qualification.code",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-practitioner",
+            "map": "HypertensionPractitioner.specialty",
+            "comment": "Specialty is conceptually related to practitioner qualifications but not a direct structural equivalent."
+          }
+        ]
       }
     ]
   },

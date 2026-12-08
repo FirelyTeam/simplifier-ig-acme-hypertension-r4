@@ -88,7 +88,8 @@ def build_diagram(profiles, examples):
     for sd in profiles:
         lines.append(f'class {alias[sd["url"]]}["{sd.get("title") or sd["name"]}"] {{')
         for el in sd.get("differential", {}).get("element", []):
-            if "." in el["id"]:
+            # only elements the profile constrains: not those that are only there for a mapping or obligation
+            if "." in el["id"] and set(el) - {"id", "path", "extension", "mapping", "sliceName"}:
                 types = ", ".join(t["code"] for t in el.get("type", []))
                 member = f'{el["id"].split(".", 1)[1]} {cardinality(el)}{" " + types if types else ""}'
                 # A trailing * marks an abstract member in Mermaid (italic, * dropped): write it as entity code #42;
