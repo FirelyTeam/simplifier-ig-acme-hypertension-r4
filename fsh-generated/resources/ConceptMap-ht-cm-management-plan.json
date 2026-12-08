@@ -1,0 +1,411 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ht-cm-management-plan",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ht-cm-management-plan",
+  "title": "Logical Model Map: HypertensionManagementPlan → FHIR Profiles",
+  "description": "Maps elements from the combined HypertensionManagementPlan logical model to the HtCarePlan, HtGoal, and HtMedicationRequest FHIR profiles.",
+  "publisher": "ACME",
+  "status": "draft",
+  "name": "HtCmManagementPlan",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan",
+      "element": [
+        {
+          "code": "identifier",
+          "display": "Plan identifier(s)",
+          "target": [
+            {
+              "code": "CarePlan.identifier",
+              "display": "CarePlan.identifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "patient",
+          "display": "Patient",
+          "target": [
+            {
+              "code": "CarePlan.subject",
+              "display": "CarePlan.subject",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "status",
+          "display": "Plan status",
+          "target": [
+            {
+              "code": "CarePlan.status",
+              "display": "CarePlan.status",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "category",
+          "display": "Plan category",
+          "target": [
+            {
+              "code": "CarePlan.category",
+              "display": "CarePlan.category",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "period",
+          "display": "Coverage period",
+          "target": [
+            {
+              "code": "CarePlan.period",
+              "display": "CarePlan.period",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "created",
+          "display": "Date created",
+          "target": [
+            {
+              "code": "CarePlan.created",
+              "display": "CarePlan.created",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "author",
+          "display": "Plan author",
+          "target": [
+            {
+              "code": "CarePlan.author",
+              "display": "CarePlan.author",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "condition",
+          "display": "Related diagnosis",
+          "target": [
+            {
+              "code": "CarePlan.addresses",
+              "display": "CarePlan.addresses",
+              "equivalence": "relatedto",
+              "comment": "The hypertension diagnosis this plan addresses."
+            }
+          ]
+        },
+        {
+          "code": "goal",
+          "display": "Blood pressure goals (backbone)",
+          "target": [
+            {
+              "code": "CarePlan.goal",
+              "display": "CarePlan.goal",
+              "equivalence": "relatedto",
+              "comment": "Each inline goal backbone becomes a separate Goal resource referenced by CarePlan.goal."
+            }
+          ]
+        },
+        {
+          "code": "medication",
+          "display": "Antihypertensive medications (backbone)",
+          "target": [
+            {
+              "code": "CarePlan.activity.reference",
+              "display": "CarePlan.activity.reference",
+              "equivalence": "relatedto",
+              "comment": "Each inline medication backbone becomes a separate MedicationRequest referenced by a CarePlan activity."
+            }
+          ]
+        },
+        {
+          "code": "activity",
+          "display": "Planned activities",
+          "target": [
+            {
+              "code": "CarePlan.activity.detail",
+              "display": "CarePlan.activity.detail",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "activity.code",
+          "display": "Activity code",
+          "target": [
+            {
+              "code": "CarePlan.activity.detail.code",
+              "display": "CarePlan.activity.detail.code",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "activity.description",
+          "display": "Activity description",
+          "target": [
+            {
+              "code": "CarePlan.activity.detail.description",
+              "display": "CarePlan.activity.detail.description",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "activity.status",
+          "display": "Activity status",
+          "target": [
+            {
+              "code": "CarePlan.activity.detail.status",
+              "display": "CarePlan.activity.detail.status",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-goal",
+      "element": [
+        {
+          "code": "patient",
+          "display": "Patient (plan-level)",
+          "target": [
+            {
+              "code": "Goal.subject",
+              "display": "Goal.subject",
+              "equivalence": "equivalent",
+              "comment": "The plan-level patient is propagated to each Goal resource."
+            }
+          ]
+        },
+        {
+          "code": "goal.description",
+          "display": "Goal description",
+          "target": [
+            {
+              "code": "Goal.description",
+              "display": "Goal.description",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.lifecycleStatus",
+          "display": "Lifecycle status",
+          "target": [
+            {
+              "code": "Goal.lifecycleStatus",
+              "display": "Goal.lifecycleStatus",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.statusDate",
+          "display": "Status date",
+          "target": [
+            {
+              "code": "Goal.statusDate",
+              "display": "Goal.statusDate",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.expressedBy",
+          "display": "Who set the goal",
+          "target": [
+            {
+              "code": "Goal.expressedBy",
+              "display": "Goal.expressedBy",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.target",
+          "display": "Target values",
+          "target": [
+            {
+              "code": "Goal.target",
+              "display": "Goal.target",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.target.measure",
+          "display": "Measure",
+          "target": [
+            {
+              "code": "Goal.target.measure",
+              "display": "Goal.target.measure",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.target.detailQuantity",
+          "display": "Target value",
+          "target": [
+            {
+              "code": "Goal.target.detail[x]",
+              "display": "Goal.target.detail[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "goal.target.dueDate",
+          "display": "Due date",
+          "target": [
+            {
+              "code": "Goal.target.due[x]",
+              "display": "Goal.target.due[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request",
+      "element": [
+        {
+          "code": "patient",
+          "display": "Patient (plan-level)",
+          "target": [
+            {
+              "code": "MedicationRequest.subject",
+              "display": "MedicationRequest.subject",
+              "equivalence": "equivalent",
+              "comment": "The plan-level patient is propagated to each MedicationRequest resource."
+            }
+          ]
+        },
+        {
+          "code": "medication.code",
+          "display": "Medication",
+          "target": [
+            {
+              "code": "MedicationRequest.medication[x]",
+              "display": "MedicationRequest.medication[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.intent",
+          "display": "Intent",
+          "target": [
+            {
+              "code": "MedicationRequest.intent",
+              "display": "MedicationRequest.intent",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.authoredOn",
+          "display": "Authored on",
+          "target": [
+            {
+              "code": "MedicationRequest.authoredOn",
+              "display": "MedicationRequest.authoredOn",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.requester",
+          "display": "Prescriber",
+          "target": [
+            {
+              "code": "MedicationRequest.requester",
+              "display": "MedicationRequest.requester",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.reason",
+          "display": "Reason for prescription",
+          "target": [
+            {
+              "code": "MedicationRequest.reasonReference",
+              "display": "MedicationRequest.reasonReference",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.dosageInstruction",
+          "display": "Dosage instructions",
+          "target": [
+            {
+              "code": "MedicationRequest.dosageInstruction",
+              "display": "MedicationRequest.dosageInstruction",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.dosageInstruction.text",
+          "display": "Dosage text",
+          "target": [
+            {
+              "code": "MedicationRequest.dosageInstruction.text",
+              "display": "MedicationRequest.dosageInstruction.text",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.dosageInstruction.timing",
+          "display": "Timing",
+          "target": [
+            {
+              "code": "MedicationRequest.dosageInstruction.timing",
+              "display": "MedicationRequest.dosageInstruction.timing",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.dosageInstruction.dose",
+          "display": "Dose per administration",
+          "target": [
+            {
+              "code": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+              "display": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "medication.dosageInstruction.route",
+          "display": "Route",
+          "target": [
+            {
+              "code": "MedicationRequest.dosageInstruction.route",
+              "display": "MedicationRequest.dosageInstruction.route",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

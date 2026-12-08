@@ -1,0 +1,206 @@
+- action: parse
+  name: parse-fhir-resources 
+  status: "Checking if all FHIR Resource files can be parsed"
+  files:
+    - /**/*.xml
+    - /**/*.json
+    - "!package.json"
+    - "!feed.config.json"
+    - "!**/node_modules/**"
+    - "!validator/**"
+    - "!fhirpkg.lock.json"
+    - "!fsh-generated/data/**"
+    - "!**/bin/**"
+
+# Validate in four passes, so each kind of resource gets its own suppressions
+- action: validate
+  name: validate-profiles
+  category: Resource
+  filter: StructureDefinition.where(kind != 'logical').exists()
+  status: "Validating profiles and extensions with .NET validator"
+
+- action: validate
+  name: validate-logical-models
+  category: Resource
+  filter: StructureDefinition.where(kind = 'logical').exists()
+  status: "Validating logical models with .NET validator"
+
+- action: validate
+  name: validate-implementation-guide
+  category: Resource
+  filter: ImplementationGuide.exists()
+  status: "Validating the ImplementationGuide with .NET validator"
+  # Validating the ImplementationGuide also validates the resources it lists, and reports
+  # their issues under the ImplementationGuide. That includes snapshots of the logical models.
+  # Those snapshots inherit two mistakes from FHIR R4 core: Element carries the
+  # normative-version extension, which is only allowed on StructureDefinition, and Element.id
+  # puts the fhir-type extension on type instead of type.code. The hl7.fhir.uv.extensions.r4
+  # package corrects these, but Firely Terminal 4.0 still uses the R4 core definitions.
+  # The generated snapshot's root element also lacks base.min and base.max (sdf-3).
+  # Note: this hides all invalid-content (1028) and failed-constraint (1012) errors in the
+  # ImplementationGuide, not only these. Remove when a newer Firely Terminal no longer reports them.
+  suppress:
+    - 1028   # Extension used outside of appropriate contexts / missing base.min and base.max
+    - 1012   # sdf-3: snapshot elements need a definition and cardinalities
+    - 6006   # Terminology service failed, see validate-resources below
+
+- action: validate
+  name: validate-resources
+  category: Resource
+  filter: StructureDefinition.exists().not() and ImplementationGuide.exists().not()
+  status: "Validating all other resources and examples with .NET validator"
+  suppress:
+    # 6006: "Terminology service failed while validating a code". Our ValueSets include
+    # SNOMED CT codes. Firely Terminal's local terminology can't expand SNOMED CT, and a
+    # remote terminology server (e.g. tx.fhir.org) only receives the ValueSet's URL, which
+    # it doesn't know. So these codes can't be checked by the .NET validator; use the
+    # Java validator workflow, which validates codes against tx.fhir.org, for that.
+    - 6006
+
+- name: no-snapshot
+  status: "Checking that structure definitions do not have a pre-generated snapshot"
+  category: StructureDefinition
+  predicate: snapshot.element.count() = 0
+  error-message: You should not generate a snapshot in your source. Allow consuming tools to generate the snapshot.
+ 
+- name: id-mandatory
+  error: https://fake-acme.org/fhir/qa/errors|id-mandatory
+  status: "Checking if all resources have an id"
+  category: Resource
+  predicate: id.exists()
+  error-message: "Resource must have an id"
+
+- name: id-valid
+  category: Resource
+  status: "Checking if all resources have valid ids"
+  predicate: id.matches('^[A-Za-z0-9\\-\\.]{1,64}$')
+  error-message: The resource must have a valid id
+
+- name: id-unique-profiles
+  error: https://fake-acme.org/fhir/qa/errors|id-unique-profiles
+  status: "Checking if all profiles resources have a unique id"
+  category: Resource
+  filter: StructureDefinition.exists()
+  unique: id
+ 
+- name: id-unique-examples
+  error: https://fake-acme.org/fhir/qa/errors|id-unique-examples
+  status: "Checking if all examples have a unique id"
+  category: example
+  unique: id
+ 
+- name: id-format-starts-with-ht
+  error: https://fake-acme.org/fhir/qa/errors|id-format-starts-with-ht
+  status: "Checking if all profiles start with 'ht-'"
+  category: conformance
+  predicate: id.startsWith('ht-')
+  files: 
+    - "!guides/acme-hypertension-r4/ImplementationGuide.json"
+ 
+- name: url-unique
+  error: https://fake-acme.org/fhir/qa/errors|url-unique
+  status: "Checking if all resources have a unique url"
+  category: Resource
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap).exists()
+  unique: url
+  # custom error messages for unique checks do not work.
+ 
+- name: url-starts-with-correct-base
+  error: https://fake-acme.org/fhir/qa/errors|url-starts-with-correct-base
+  status: "Checking if all resources have a canonical URL that start with the correct base"
+  category: Resource
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap).exists()
+  predicate: url.exists() and url.startsWith('https://fake-acme.org/fhir/')
+  error-message: "Resource canonical URL doesn't start with 'https://fake-acme.org/fhir/'"  
+  
+- name: name-mandatory
+  error: https://fake-acme.org/fhir/qa/errors|name-mandatory
+  error-message: "Resource does not have a name"
+  status: "Checking if all conformance resources contain a name"
+  category: Resource
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  predicate: name.exists()
+ 
+- name: name-format-starts-with
+  error: https://fake-acme.org/fhir/qa/errors|name-format-starts-with
+  error-message: "Resource does not a correct formatted name"
+  category: Resource
+  status: "Checking if all conformance resources contain a proper name"
+  filter: StructureDefinition.where(kind != 'logical').exists()
+  predicate: name.startsWith('Ht')
+ 
+- name: title-mandatory
+  error: https://fake-acme.org/fhir/qa/errors|title-mandatory
+  error-message: "Resource does not contain a title" 
+  category: Resource
+  status: "Checking if all profiles contain a title"
+  filter: StructureDefinition.exists()
+  predicate: title.exists()
+ 
+- name: description-mandatory
+  error: https://fake-acme.org/fhir/qa/errors|description-mandatory
+  error-message: "Resource does not contain a description" 
+  category: Resource
+  status: "Checking if resource contain a description"
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  predicate: description.exists()
+ 
+- name: publisher-filled
+  error: https://fake-acme.org/fhir/qa/errors|publisher-filled
+  error-message: "Incorrect publisher info, should be 'ACME'" 
+  category: Resource
+  status: "Checking if all resources have 'ACME' as publisher"
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  predicate: publisher.exists() and publisher = 'ACME'
+ 
+- name: abstract-false
+  error: https://fake-acme.org/fhir/qa/errors|abstract-false
+  error-message: "Resource has abstract = true" 
+  status: "Checking if all profiles are not considered abstract"
+  category: conformance
+  predicate: abstract = false
+ 
+- name: example-profile-mandatory
+  error: https://fake-acme.org/fhir/qa/errors|example-profile-mandatory
+  error-message: "Example resource does not claim conformance to a profile" 
+  status: "Checking if example has a meta.profile"
+  category: example
+  filter: (NamingSystem or ConceptMap or Questionnaire).exists().not()
+  files: 
+    - fsh-generated/resources/**
+    - input/resources/**
+  predicate: meta.profile.exists()
+ 
+- name: example-reference-display
+  error: https://fake-acme.org/fhir/qa/errors|example-reference-display
+  error-message: "Reference does not have a display value" 
+  severity: warning
+  status: "Checking if all References have a display value"
+  category: example
+  predicate: descendants().where($this.is(Reference)).all(display.exists() or extension.exists())
+ 
+- name: example-reference-makeup
+  error: https://fake-acme.org/fhir/qa/errors|example-reference-makeup
+  error-message: "Reference.reference is not absolute URL, relative URL or an internal fragment reference." 
+  severity: warning
+  status: "Checking if all literal References (Reference.reference) are an absolute URL, a relative URL or an internal fragment reference (contained)."
+  category: example
+  predicate: descendants().where($this.is(Reference)).reference.all(
+                startsWith('http://') or
+                startsWith('https://') or
+                startsWith('#') or
+                matches('^urn:oid:[0-2](\\.(0|[1-9]\\d*))*$') or
+                matches('^urn:uuid:[A-Fa-f\\d]{8}-[A-Fa-f\\d]{4}-[A-Fa-f\\d]{4}-[A-Fa-f\\d]{4}-[A-Fa-f\\d]{12}$') or
+                (startsWith('urn:').not() and startsWith('#').not() and matches('^[A-Za-z]{3,}/[^/]+$'))
+                )
+ 
+- name: example-codeableconcept-display-text
+  error: https://fake-acme.org/fhir/qa/errors|example-codeableconcept-display-text
+  error-message: "CodeableConcept does not have a .coding.display or a .text value or an extension." 
+  severity: warning
+  status: "Checking if all CodeableConcept elements contain either a coding.display or a text value if no Coding exists or has an extension (e.g. a nullFlavor or data-absent-reason extension)."
+  category: example
+  predicate: descendants().where($this.is(CodeableConcept))
+                .all(
+                (coding.display.exists() or (coding.exists().not() and text.exists())) or extension.exists())
+ 

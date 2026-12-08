@@ -1,0 +1,8 @@
+- name: System Architecture
+  filename: system-architecture.page.md
+- name: Actor Requirements
+  filename: actor-requirements.page.md
+- name: Patient Device
+  filename: patient-device.page.md
+- name: Practitioner App
+  filename: practitioner-app.page.md

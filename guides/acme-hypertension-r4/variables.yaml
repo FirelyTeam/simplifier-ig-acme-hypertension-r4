@@ -1,0 +1,13 @@
+# Rendering settings
+expand: yes
+
+# Project details
+project-url-key: acme-hypertension-r4
+
+# Guide details
+guide-url-key: acme-hypertension-r4
+guide-status: draft
+publisher-name: ACME
+publisher-url: https://fake-acme.org
+publish-box: ACME is a fictional organisation. This guide is an example of a Simplifier project and is not meant for real-world implementation.
+

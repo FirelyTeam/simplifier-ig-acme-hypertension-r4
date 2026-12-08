@@ -1,0 +1,119 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "ht-antihypertensive-medications",
+  "url": "https://fake-acme.org/fhir/CodeSystem/ht-antihypertensive-medications",
+  "name": "HtAntihypertensiveMedications",
+  "title": "ACME Antihypertensive Medications",
+  "status": "active",
+  "experimental": true,
+  "publisher": "ACME",
+  "description": "A code system defining antihypertensive medications used in the ACME remote patient monitoring program for hypertension. This code system includes common blood pressure-lowering medications across multiple drug classes including ACE inhibitors, calcium channel blockers, angiotensin receptor blockers, beta blockers, and diuretics. Each code represents a specific medication with its therapeutic class and typical dosing information.",
+  "purpose": "To provide a standardized internal coding system for antihypertensive medications prescribed in the ACME remote monitoring platform. This enables consistent medication coding, supports clinical decision support, and facilitates medication management workflows specific to hypertension treatment.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 6,
+  "property": [
+    {
+      "code": "medication-class",
+      "description": "The therapeutic class of the antihypertensive medication",
+      "type": "string"
+    },
+    {
+      "code": "common-dosage",
+      "description": "Typical dosage strengths for the medication",
+      "type": "string"
+    }
+  ],
+  "concept": [
+    {
+      "code": "ACME-MED-001",
+      "display": "Lisinopril",
+      "definition": "ACE inhibitor used for treatment of hypertension and heart failure",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "ACE Inhibitor"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "10mg, 20mg"
+        }
+      ]
+    },
+    {
+      "code": "ACME-MED-002",
+      "display": "Amlodipine",
+      "definition": "Calcium channel blocker used for treatment of hypertension and angina",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "Calcium Channel Blocker"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "5mg, 10mg"
+        }
+      ]
+    },
+    {
+      "code": "ACME-MED-003",
+      "display": "Losartan",
+      "definition": "Angiotensin receptor blocker used for treatment of hypertension",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "ARB"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "50mg, 100mg"
+        }
+      ]
+    },
+    {
+      "code": "ACME-MED-004",
+      "display": "Metoprolol",
+      "definition": "Beta blocker used for treatment of hypertension, angina, and heart failure",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "Beta Blocker"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "25mg, 50mg"
+        }
+      ]
+    },
+    {
+      "code": "ACME-MED-005",
+      "display": "Hydrochlorothiazide",
+      "definition": "Thiazide diuretic used for treatment of hypertension and edema",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "Diuretic"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "12.5mg, 25mg"
+        }
+      ]
+    },
+    {
+      "code": "ACME-MED-006",
+      "display": "Enalapril",
+      "definition": "ACE inhibitor used for treatment of hypertension and heart failure",
+      "property": [
+        {
+          "code": "medication-class",
+          "valueString": "ACE Inhibitor"
+        },
+        {
+          "code": "common-dosage",
+          "valueString": "5mg, 10mg"
+        }
+      ]
+    }
+  ]
+}

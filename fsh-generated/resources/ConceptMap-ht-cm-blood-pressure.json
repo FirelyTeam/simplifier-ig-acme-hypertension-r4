@@ -1,0 +1,119 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ht-cm-blood-pressure",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ht-cm-blood-pressure",
+  "title": "Logical Model Map: BloodPressureReading → HtBloodPressure",
+  "description": "Maps elements from the BloodPressureReading logical model to the HtBloodPressure FHIR profile (Observation).",
+  "publisher": "ACME",
+  "name": "HtCmBloodPressure",
+  "status": "draft",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure",
+      "element": [
+        {
+          "code": "patient",
+          "display": "Patient",
+          "target": [
+            {
+              "code": "Observation.subject",
+              "display": "Observation.subject",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "performer",
+          "display": "Who performed the measurement",
+          "target": [
+            {
+              "code": "Observation.performer",
+              "display": "Observation.performer",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "effectiveDateTime",
+          "display": "Measurement date/time",
+          "target": [
+            {
+              "code": "Observation.effective[x]",
+              "display": "Observation.effective[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "method",
+          "display": "Measurement method",
+          "target": [
+            {
+              "code": "Observation.method",
+              "display": "Observation.method",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "systolic.value",
+          "display": "Systolic value",
+          "target": [
+            {
+              "code": "Observation.component:SystolicBP.value[x]:valueQuantity.value",
+              "display": "Observation.component:SystolicBP.value[x]:valueQuantity.value",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "systolic.unit",
+          "display": "Systolic unit",
+          "target": [
+            {
+              "code": "Observation.component:SystolicBP.value[x]:valueQuantity.unit",
+              "display": "Observation.component:SystolicBP.value[x]:valueQuantity.unit",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "diastolic.value",
+          "display": "Diastolic value",
+          "target": [
+            {
+              "code": "Observation.component:DiastolicBP.value[x]:valueQuantity.value",
+              "display": "Observation.component:DiastolicBP.value[x]:valueQuantity.value",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "diastolic.unit",
+          "display": "Diastolic unit",
+          "target": [
+            {
+              "code": "Observation.component:DiastolicBP.value[x]:valueQuantity.unit",
+              "display": "Observation.component:DiastolicBP.value[x]:valueQuantity.unit",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "status",
+          "display": "Reading status",
+          "target": [
+            {
+              "code": "Observation.status",
+              "display": "Observation.status",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

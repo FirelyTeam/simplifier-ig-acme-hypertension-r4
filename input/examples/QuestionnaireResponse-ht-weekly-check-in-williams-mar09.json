@@ -1,0 +1,99 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "ht-weekly-check-in-williams-mar09",
+  "basedOn": [
+    {
+      "reference": "CarePlan/ht-care-plan-williams-management",
+      "display": "Comprehensive Hypertension Management Plan"
+    }
+  ],
+  "questionnaire": "https://fake-acme.org/fhir/Questionnaire/ht-weekly-check-in|1.0.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/ht-patient-williams",
+    "display": "Robert James Williams"
+  },
+  "authored": "2025-03-09T19:12:00-05:00",
+  "author": {
+    "reference": "Patient/ht-patient-williams",
+    "display": "Robert James Williams"
+  },
+  "item": [
+    {
+      "linkId": "medication",
+      "text": "Medication",
+      "item": [
+        {
+          "linkId": "missed-doses",
+          "text": "In the past 7 days, on how many days did you miss one or more doses of your blood pressure medication?",
+          "answer": [
+            {
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "linkId": "missed-doses-reason",
+          "text": "What was the main reason you missed a dose?",
+          "answer": [
+            {
+              "valueString": "I forgot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "symptoms",
+      "text": "Symptoms",
+      "item": [
+        {
+          "linkId": "symptoms-past-week",
+          "text": "Have you had any of the following in the past 7 days? Select all that apply.",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "404640003",
+                "display": "Dizziness"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "lifestyle",
+      "text": "Lifestyle",
+      "item": [
+        {
+          "linkId": "exercise-days",
+          "text": "In the past 7 days, on how many days did you do at least 30 minutes of moderate exercise, such as brisk walking or cycling?",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "salt-intake",
+          "text": "How would you describe your salt intake this week?",
+          "answer": [
+            {
+              "valueString": "Moderate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "comments",
+      "text": "Is there anything else you would like your care team to know?",
+      "answer": [
+        {
+          "valueString": "Since starting the new water pill I sometimes feel lightheaded when I get out of bed in the morning. It passes after a minute or so."
+        }
+      ]
+    }
+  ]
+}

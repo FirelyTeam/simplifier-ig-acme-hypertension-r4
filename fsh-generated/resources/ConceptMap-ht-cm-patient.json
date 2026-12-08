@@ -1,0 +1,119 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ht-cm-patient",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ht-cm-patient",
+  "title": "Logical Model Map: HypertensionPatient → HtPatient",
+  "description": "Maps elements from the HypertensionPatient logical model to the HtPatient FHIR profile.",
+  "publisher": "ACME",
+  "name": "HtCmPatient",
+  "status": "draft",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ht-patient",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-patient",
+      "element": [
+        {
+          "code": "identifier",
+          "display": "Unique patient identifier(s)",
+          "target": [
+            {
+              "code": "Patient.identifier",
+              "display": "Patient.identifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "name",
+          "display": "Patient name(s)",
+          "target": [
+            {
+              "code": "Patient.name",
+              "display": "Patient.name",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "name.family",
+          "display": "Family name",
+          "target": [
+            {
+              "code": "Patient.name.family",
+              "display": "Patient.name.family",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "name.given",
+          "display": "Given name(s)",
+          "target": [
+            {
+              "code": "Patient.name.given",
+              "display": "Patient.name.given",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "gender",
+          "display": "Administrative gender",
+          "target": [
+            {
+              "code": "Patient.gender",
+              "display": "Patient.gender",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "birthDate",
+          "display": "Date of birth",
+          "target": [
+            {
+              "code": "Patient.birthDate",
+              "display": "Patient.birthDate",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "contact",
+          "display": "Contact details",
+          "target": [
+            {
+              "code": "Patient.contact",
+              "display": "Patient.contact",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "contact.telecom",
+          "display": "Telecom details",
+          "target": [
+            {
+              "code": "Patient.contact.telecom",
+              "display": "Patient.contact.telecom",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "contact.address",
+          "display": "Address",
+          "target": [
+            {
+              "code": "Patient.contact.address",
+              "display": "Patient.contact.address",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

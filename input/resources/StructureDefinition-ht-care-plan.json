@@ -1,0 +1,785 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-care-plan",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan",
+  "name": "HtCarePlan",
+  "title": "Hypertension Management Plan",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Care plan profile for structured hypertension clinical management in a remote patient monitoring context. This profile defines a comprehensive care plan that coordinates all aspects of hypertension management, including monitoring schedules, treatment goals, medication regimens, and lifestyle modifications. It references blood pressure goals, medication requests, and activity definitions, providing a cohesive framework for managing the patient's condition. The plan tracks the care team involved and ensures proper categorization as a hypertension clinical management plan.",
+  "purpose": "To provide a structured framework for coordinating all elements of hypertension care in a remote monitoring program. This profile enables healthcare teams to document and communicate treatment strategies, monitoring protocols, and patient goals. It supports care coordination across multiple providers, tracks progress toward blood pressure targets, and ensures that all stakeholders have a clear understanding of the management approach. The profile facilitates longitudinal care management and quality improvement initiatives.",
+  "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "ht-lm-management-plan",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "name": "Hypertension Management Plan logical model"
+    }
+  ],
+  "kind": "resource",
+  "abstract": false,
+  "type": "CarePlan",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/CarePlan",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "CarePlan.identifier",
+        "path": "CarePlan.identifier",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "min": 1,
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.identifier"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.status",
+        "path": "CarePlan.status",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.status"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.category",
+        "path": "CarePlan.category",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "comment": "Hypertension clinical management plan (record artifact)\r\nSCTID: 736286003",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "736286003"
+            }
+          ]
+        },
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.category"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.subject",
+        "path": "CarePlan.subject",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-patient"
+            ]
+          }
+        ],
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.patient"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.period",
+        "path": "CarePlan.period",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.period"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.created",
+        "path": "CarePlan.created",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "min": 1,
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.created"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.author",
+        "path": "CarePlan.author",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+              "http://hl7.org/fhir/StructureDefinition/Patient",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Device",
+              "http://hl7.org/fhir/StructureDefinition/RelatedPerson",
+              "http://hl7.org/fhir/StructureDefinition/Organization",
+              "http://hl7.org/fhir/StructureDefinition/CareTeam"
+            ]
+          }
+        ],
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.author"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.addresses",
+        "path": "CarePlan.addresses",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.condition",
+            "comment": "The hypertension diagnosis this plan addresses."
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.goal",
+        "path": "CarePlan.goal",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "min": 1,
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+            ]
+          }
+        ],
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.goal",
+            "comment": "Each inline goal backbone becomes a separate Goal resource referenced by CarePlan.goal."
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.activity.reference",
+        "path": "CarePlan.activity.reference",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.medication",
+            "comment": "Each inline medication backbone becomes a separate MedicationRequest referenced by a CarePlan activity."
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.activity.detail",
+        "path": "CarePlan.activity.detail",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.activity"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.activity.detail.code",
+        "path": "CarePlan.activity.detail.code",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "min": 1,
+        "mustSupport": true,
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.activity.code"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.activity.detail.status",
+        "path": "CarePlan.activity.detail.status",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.activity.status"
+          }
+        ]
+      },
+      {
+        "id": "CarePlan.activity.detail.description",
+        "path": "CarePlan.activity.detail.description",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-patient-app"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/obligation",
+            "extension": [
+              {
+                "url": "code",
+                "valueCode": "SHALL:populate-if-known"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHALL:handle"
+              },
+              {
+                "url": "code",
+                "valueCode": "SHOULD:display"
+              },
+              {
+                "url": "actor",
+                "valueCanonical": "https://fake-acme.org/fhir/ActorDefinition/ht-practitioner-app"
+              }
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "ht-lm-management-plan",
+            "map": "HypertensionManagementPlan.activity.description"
+          }
+        ]
+      }
+    ]
+  }
+}

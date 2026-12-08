@@ -1,0 +1,106 @@
+{
+  "resourceType": "CarePlan",
+  "id": "ht-care-plan-hypertension-management",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/careplans",
+      "value": "CP-2024-HT-001"
+    }
+  ],
+  "status": "active",
+  "intent": "plan",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "736286003",
+          "display": "Hypertension clinical management plan"
+        }
+      ]
+    }
+  ],
+  "title": "Remote Hypertension Monitoring Care Plan",
+  "description": "Comprehensive care plan for remote patient monitoring and management of hypertension, including medication, lifestyle modifications, and regular blood pressure monitoring.",
+  "subject": {
+    "reference": "Patient/ht-patient-johnson",
+    "display": "Sarah Marie Johnson"
+  },
+  "period": {
+    "start": "2024-11-01",
+    "end": "2025-05-01"
+  },
+  "created": "2024-11-01T14:00:00-05:00",
+  "author": {
+    "reference": "Practitioner/ht-practitioner-smith",
+    "display": "Dr. John Robert Smith"
+  },
+  "addresses": [
+    {
+      "reference": "Condition/ht-condition-hypertension",
+      "display": "Hypertensive disorder"
+    }
+  ],
+  "goal": [
+    {
+      "reference": "Goal/ht-goal-bp-target",
+      "display": "Blood pressure target <130/80"
+    }
+  ],
+  "activity": [
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "135840009",
+              "display": "Blood pressure monitoring"
+            }
+          ],
+          "text": "Twice-daily home blood pressure monitoring"
+        },
+        "status": "in-progress",
+        "scheduledTiming": {
+          "repeat": {
+            "frequency": 2,
+            "period": 1,
+            "periodUnit": "d",
+            "when": [
+              "MORN",
+              "EVE"
+            ]
+          }
+        },
+        "description": "Measure and record blood pressure twice daily using automatic home monitor"
+      }
+    },
+    {
+      "reference": {
+        "reference": "MedicationRequest/ht-medication-request-lisinopril",
+        "display": "Lisinopril 20mg daily"
+      }
+    },
+    {
+      "detail": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "443402002",
+              "display": "Lifestyle education regarding hypertension"
+            }
+          ],
+          "text": "Dietary sodium restriction and lifestyle modifications"
+        },
+        "status": "in-progress",
+        "description": "Reduce sodium intake to <2300mg/day, maintain regular exercise, and monitor weight"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Move the Package Manifest to the /package folder (Mandatory according to the specification)
+manifest:
+  - source: input
+  - files: package.json
+  - move: /package
+  - target: output
+
+move-conformance-resources:
+  - source: input
+  - category: Conformance
+  - move: /package/
+  - target: output
+
+# NamingSystems and ActorDefinitions (Basic in R4) are definitions, not examples
+move-naming-systems:
+  - source: input
+  - category: Resource
+  - filter: NamingSystem.exists() or Basic.where(code.coding.code = 'ActorDefinition').exists()
+  - move: /package/
+  - target: output
+
+move-examples:
+  - source: input
+  - category: Instance
+  - filter: NamingSystem.exists().not() and Basic.where(code.coding.code = 'ActorDefinition').exists().not()
+  - move: /package/examples
+  - target: output
+
+generate-snapshots:
+  - source: output
+  - category: Profile
+  - action: snapshot
+  - filter: StructureDefinition.where(status = 'active')
+  - target: output
+
+index-file:
+  - source: output
+  - files: /package/**/*.json
+  - action: create-package-index
+  - move: /package/
+  - target: output

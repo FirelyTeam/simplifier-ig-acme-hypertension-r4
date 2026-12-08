@@ -1,0 +1,7 @@
+{
+  "suppress" : [
+    // All filters containing: `#dom-6` - ACME resources do not contain a narrative.
+    // Ignore this best practice warning for now.
+    "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+  ]
+}

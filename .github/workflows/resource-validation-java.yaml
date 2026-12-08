@@ -1,0 +1,99 @@
+name: Firely Terminal FHIR Resource Validation - JAVA
+
+on:
+  #push:
+  #  branches: [ "main", "develop", "release/*" ]
+  pull_request:
+    branches: [ "main", "develop", "release/*" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+
+  # Validate all resources using Firely Terminal 
+  CI_FHIR_VALIDATION_JAVA:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+    # ponytail: tx.fhir.org stalls have taken this job to 1h21m; fail fast instead.
+    timeout-minutes: 25
+    
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        
+      # Install .NET runtime
+      - name: Setup .NET Core SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      
+      # Install Java runtime (only needed if you want to run the offical HL7 Java validator)
+      - name: Setup Java JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'microsoft'
+          java-version: '21'
+        
+      # Terminology responses are the bottleneck: reuse them across runs
+      - name: Cache terminology server responses
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tx-cache
+          key: tx-cache-${{ github.run_id }}
+          restore-keys: tx-cache-
+
+      - name: Firely.Terminal (GitHub Actions)
+        uses: FirelyTeam/firely-terminal-pipeline@v0.11.0
+        with:
+          # Keeps ~/.fhir/packages in the GitHub Actions cache between runs.
+          # WARNING: in public repos, fork PR workflows can read this cache. Fine for public
+          # packages only; keep it off when dependencies include private Simplifier or ZTS packages.
+          FHIR_PACKAGE_CACHE_ENABLED: true
+          PATH_TO_CONFORMANCE_RESOURCES: input/resources
+          PATH_TO_EXAMPLES: input/examples
+          #PATH_TO_QUALITY_CONTROL_RULES: unittest
+          DOTNET_VALIDATION_ENABLED: false
+          JAVA_VALIDATION_ENABLED: true
+          JAVA_VALIDATION_OPTIONS: >
+            -allow-example-urls true
+            -txCache ${{ runner.temp }}/tx-cache
+            -output validation.json
+            -html-output validation.html
+            -show-message-ids
+            -language en
+            -jurisdiction uv
+            -sct intl
+            -display-issues-are-warnings
+            -advisor-file validator/advisor.json
+            -resolution-context file:input/resources/
+          EXPECTED_FAILS: VALIDATION_CONFORMANCE_JAVA VALIDATION_EXAMPLES_JAVA
+          SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
+          SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
+          SUSHI_ENABLED: false
+          FIRELY_TERMINAL_VERSION: 4.0.0
+          ##JAVA_VALIDATOR_VERSION: 6.7.1
+
+      - name: Upload validation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fhir-validation-results
+          path: |
+            validation.json
+            validation.html
+          retention-days: 1
+
+      - name: Convert Validation Report
+        uses: patrick-werner/validation-outcome-markdown-renderer@v1.5.0
+        with:
+          bundle-file: validation.json
+          include: errors
+          filters: |
+            # Format: fileName|messageId|detailsWildcard|location
+
+
+      # - name: Add & Commit
+      #   uses: EndBug/add-and-commit@v9
+      #   with:
+      #     add: 'fsh-generated/resources/'

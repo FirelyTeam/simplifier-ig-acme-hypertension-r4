@@ -1,0 +1,71 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-lm-practitioner",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+  "name": "HypertensionPractitioner",
+  "title": "Hypertension Practitioner",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "A healthcare professional involved in the management of hypertensive patients (e.g., physician, nurse practitioner).",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/HypertensionPractitioner",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "HypertensionPractitioner",
+        "path": "HypertensionPractitioner",
+        "short": "Hypertension Practitioner",
+        "definition": "A healthcare professional involved in the management of hypertensive patients (e.g., physician, nurse practitioner)."
+      },
+      {
+        "id": "HypertensionPractitioner.identifier",
+        "path": "HypertensionPractitioner.identifier",
+        "short": "Practitioner identifier(s)",
+        "definition": "Professional licence number or organisational ID.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionPractitioner.name",
+        "path": "HypertensionPractitioner.name",
+        "short": "Practitioner name(s)",
+        "definition": "The practitioner's official name.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "HumanName"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionPractitioner.specialty",
+        "path": "HypertensionPractitioner.specialty",
+        "short": "Clinical specialty",
+        "definition": "The practitioner's specialty (e.g., cardiology, family medicine).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      }
+    ]
+  }
+}

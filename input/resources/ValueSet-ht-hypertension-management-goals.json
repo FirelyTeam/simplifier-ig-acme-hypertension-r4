@@ -1,0 +1,28 @@
+{
+  "resourceType": "ValueSet",
+  "id": "ht-hypertension-management-goals",
+  "url": "https://fake-acme.org/fhir/ValueSet/ht-hypertension-management-goals",
+  "name": "HtHypertensionManagementGoals",
+  "title": "Hypertension Management Goals",
+  "status": "active",
+  "experimental": false,
+  "publisher": "ACME",
+  "description": "A value set containing SNOMED CT codes for management goals in hypertension care. This includes target blood pressure parameters (systolic and diastolic), as well as all other target parameters defined under the 'Target parameter (observable entity)' hierarchy such as weight management, medication adherence, and lifestyle modification targets. Used to code the Goal.description element in the Hypertension Treatment Goal profile to specify what clinical or behavioral parameter the goal addresses.",
+  "purpose": "To provide a standardized set of codes for documenting management goals in remote patient monitoring for hypertension. This value set enables consistent coding of blood pressure targets and related health parameters, supporting comprehensive goal tracking, care planning, and outcome measurement in hypertension management programs. By including the full target parameter hierarchy, it supports holistic patient care that addresses multiple aspects of hypertension management.",
+  "immutable": false,
+  "copyright": "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "is-a",
+            "value": "1055210001"
+          }
+        ]
+      }
+    ]
+  }
+}

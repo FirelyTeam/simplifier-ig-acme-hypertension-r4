@@ -1,0 +1,205 @@
+name: Publish package to Simplifier
+
+# This workflow builds and publishes a FHIR IG package to Simplifier.
+# 
+# PREREQUISITES:
+# - The package must already exist on Simplifier with at least one published version
+# - If this is the first version, manually publish it once via Firely Terminal before using this workflow
+# - The workflow will only publish NEW versions (checks existing versions to avoid duplicates)
+#
+# REQUIRED SECRETS:
+# - SIMPLIFIER_USERNAME: Your Simplifier account email
+# - SIMPLIFIER_PASSWORD: Your Simplifier account password  
+# - SIMPLIFIER_PROJECT_URLKEY: Project URL key (optional)
+# - PUBLISH_SIMPLIFIER_TEAM: Target team name (optional, defaults to your own Simplifier account)
+
+on:
+  release:
+    types: [ published ]
+
+jobs:
+  publish:
+    name: Build and publish package
+    ######################################################################
+    # (temporarily) disabled – publishing is done manually via Simplifier UI
+    if: false  
+    ######################################################################
+    runs-on: ubuntu-latest
+    env:
+      SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
+      SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
+      SIMPLIFIER_PROJECT_URLKEY: ${{ secrets.SIMPLIFIER_PROJECT_URLKEY }}
+      PUBLISH_SIMPLIFIER_TEAM: ${{ secrets.PUBLISH_SIMPLIFIER_TEAM }}
+      FIRELY_TERMINAL_VERSION: '4.0.0'  # Specify the desired version of Firely.Terminal
+
+    steps:
+    
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Validate release tag matches package.json version
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          # Strip leading 'v' if present (e.g. v0.4.0 -> 0.4.0)
+          TAG_VERSION="${TAG#v}"
+          PACKAGE_VERSION=$(jq -r '.version' package.json)
+          echo "Release tag version: $TAG_VERSION"
+          echo "package.json version: $PACKAGE_VERSION"
+          if [ "$TAG_VERSION" != "$PACKAGE_VERSION" ]; then
+            echo "ERROR: Release tag '$TAG' does not match package.json version '$PACKAGE_VERSION'."
+            echo "Please ensure the release tag (with or without 'v' prefix) matches the version in package.json."
+            exit 1
+          fi
+          echo "Version check passed."
+        shell: bash
+        
+      # Install .NET runtime
+      - name: Setup .NET Core SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check if .NET is installed
+        run: |
+          if ! command -v dotnet &> /dev/null
+          then
+              echo "dotnet could not be found. Please see actions/setup-dotnet to set it up before running this action."
+              exit 1
+          fi
+        shell: bash
+        
+      - name: Check .NET SDK Version
+        run: |
+          CHECK_DOTNET_VERSION=$(dotnet --version)
+          echo "DOTNET_VERSION: $CHECK_DOTNET_VERSION"
+        shell: bash
+          
+      - name: Install Firely.Terminal
+        run: |
+          if ! command -v fhir &> /dev/null
+          then
+            dotnet tool install --global Firely.Terminal --version $FIRELY_TERMINAL_VERSION > /dev/null
+          fi
+        shell: bash
+      
+      - name: Check Firely Terminal Version
+        run: |
+          CHECK_FIRELY_TERMINAL_VERSION=$(fhir -v | tr '\n' ' ') # Print everything in a single line
+          echo "FIRELY_TERMINAL_VERSION: $CHECK_FIRELY_TERMINAL_VERSION"
+        shell: bash
+    
+      - name: Simplifier login
+        run: |
+          fhir login email=$SIMPLIFIER_USERNAME password=$SIMPLIFIER_PASSWORD
+        shell: bash
+       
+      - name: FHIR Dependency restore
+        run: |
+          if [ ! -f "package.json" ]; then
+            echo "package.json does not exist. Please add it to the root folder and add all project dependencies."
+            exit 1
+          fi
+          
+          fhirVersions=("3.0.2" "4.0.1" "4.1.0" "4.6.0")
+          for fhirVersion in ${fhirVersions[@]}; do
+            fhirVersionFoundInPackageJson=$(cat package.json | jq '.fhirVersions | index('\"$fhirVersion\"')')
+            if [[ ! "$fhirVersionFoundInPackageJson" = null ]]; then
+              echo "Found FHIR version $fhirVersion in package.json"
+              if [[ "$fhirVersion" = "3.0.2" ]]; then
+                fhir spec R3
+                break
+              elif [[ "$fhirVersion" = "4.0.1" ]]; then
+                fhir spec R4
+                break
+              elif [[ "$fhirVersion" = "4.1.0" ]]; then
+                fhir spec R4B
+                break
+              elif [[ "$fhirVersion" = "4.6.0" ]]; then
+                fhir spec R5
+                break
+              else
+                echo "This FHIR version is currently not supported.";
+                exit 1
+              fi
+            fi
+          done
+
+          echo "Attempting to restore package dependencies based on package.json ..."
+          fhir config regenerate on
+          FHIR_RESTORE=$((fhir restore | tr '\n' ' ')|| true)  # Print everything in a single line
+          if [[ "$FHIR_RESTORE" == *"Cannot restore"* ]]; then
+            echo $FHIR_RESTORE
+            exit 1
+          fi
+          echo "Restore of package.json was successful: $FHIR_RESTORE"
+        shell: bash
+
+      - name: Create package (fhir pack)
+        run: fhir pack
+        shell: bash
+
+      - name: Compute package filename
+        id: compute
+        run: |
+          name=$(jq -r '.name' package.json)
+          version=$(jq -r '.version' package.json)
+          file="${name}.${version}.tgz"
+          if [ ! -f "$file" ]; then
+            echo "Package file '$file' not found"
+            exit 1
+          fi
+          echo "package_file=$file" >> $GITHUB_OUTPUT
+          echo "package_name=$name" >> $GITHUB_OUTPUT
+          echo "package_version=$version" >> $GITHUB_OUTPUT
+        shell: bash
+
+      - name: Check if package version already exists on Simplifier
+        id: check_exists
+        run: |
+          name="${{ steps.compute.outputs.package_name }}"
+          version="${{ steps.compute.outputs.package_version }}"
+          echo "Checking Simplifier for package $name version $version..."
+          
+          raw=$(fhir versions "$name" --raw 2>/dev/null || echo "")
+          if [ -z "$raw" ]; then
+            echo "No package info returned; assuming package does not exist."
+            echo "package_exists=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          
+          # Check if version exists in the JSON using jq
+          if echo "$raw" | jq -e ".versions.\"$version\"" > /dev/null 2>&1; then
+            echo "Package $name version $version already exists on Simplifier."
+            echo "package_exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "Package $name version $version not found on Simplifier."
+            echo "package_exists=false" >> $GITHUB_OUTPUT
+          fi
+        shell: bash
+
+      - name: Publish package
+        if: ${{ steps.check_exists.outputs.package_exists == 'false' }}
+        run: |
+          file="${{ steps.compute.outputs.package_file }}"
+          echo "Publishing package: $file"
+          
+          # Capture both stdout and stderr from fhir publish-package
+          output=$(fhir publish-package "./$file" 2>&1)
+          exit_code=$?
+          
+          echo "$output"
+          
+          # Check if the output contains error messages
+          if echo "$output" | grep -q "Package could not be published"; then
+            echo "ERROR: Package publication failed"
+            exit 1
+          fi
+          
+          # Also fail if the command itself failed
+          if [ $exit_code -ne 0 ]; then
+            echo "ERROR: fhir publish-package command failed with exit code $exit_code"
+            exit 1
+          fi
+          
+          echo "Package published successfully"
+        shell: bash

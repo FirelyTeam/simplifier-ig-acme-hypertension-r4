@@ -1,0 +1,41 @@
+name: Firely Terminal FHIR Resource Validation - DOTNET
+
+on:
+  push:
+    branches: [ "main", "develop", "release/*" ]
+  #pull_request:
+  #  branches: [ "main", "develop", "release/*" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+
+  # Validate all resources using Firely Terminal
+  CI_FHIR_VALIDATION_DOTNET:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup .NET Core SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      # Restores package.json, runs Quality Control and renders the issues as a job summary,
+      # annotations and the fhir-validation-report artifact
+      - name: Firely.Terminal (GitHub Actions)
+        uses: FirelyTeam/firely-terminal-pipeline@v0.11.1
+        with:
+          # Keeps ~/.fhir/packages in the GitHub Actions cache between runs.
+          # WARNING: in public repos, fork PR workflows can read this cache. Fine for public
+          # packages only; keep it off when dependencies include private Simplifier or ZTS packages.
+          FHIR_PACKAGE_CACHE_ENABLED: true
+          PATH_TO_CONFORMANCE_RESOURCES: input/resources
+          PATH_TO_EXAMPLES: input/examples
+          PATH_TO_QUALITY_CONTROL_RULES: validator/custom
+          SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
+          SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
+          FIRELY_TERMINAL_VERSION: 4.0.0

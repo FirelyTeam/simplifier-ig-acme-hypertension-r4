@@ -1,0 +1,13 @@
+Output File                                     Name                        Type      FSH File     Lines
+Basic-ht-patient-app.json                       ht-patient-app              Instance  actors.fsh   24 - 29
+Basic-ht-practitioner-app.json                  ht-practitioner-app         Instance  actors.fsh   31 - 36
+ConceptMap-ht-cm-blood-pressure.json            ht-cm-blood-pressure        Instance  logical.fsh  264 - 339
+ConceptMap-ht-cm-condition.json                 ht-cm-condition             Instance  logical.fsh  342 - 403
+ConceptMap-ht-cm-management-plan.json           ht-cm-management-plan       Instance  logical.fsh  408 - 675
+ConceptMap-ht-cm-patient.json                   ht-cm-patient               Instance  logical.fsh  149 - 224
+ConceptMap-ht-cm-practitioner.json              ht-cm-practitioner          Instance  logical.fsh  227 - 261
+StructureDefinition-ht-lm-blood-pressure.json   BloodPressureReading        Logical   logical.fsh  48 - 67
+StructureDefinition-ht-lm-condition.json        HypertensionDiagnosis       Logical   logical.fsh  72 - 87
+StructureDefinition-ht-lm-management-plan.json  HypertensionManagementPlan  Logical   logical.fsh  93 - 138
+StructureDefinition-ht-lm-patient.json          HypertensionPatient         Logical   logical.fsh  12 - 28
+StructureDefinition-ht-lm-practitioner.json     HypertensionPractitioner    Logical   logical.fsh  33 - 43

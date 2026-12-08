@@ -1,0 +1,54 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ht-cm-practitioner",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ht-cm-practitioner",
+  "title": "Logical Model Map: HypertensionPractitioner → HtPractitioner",
+  "description": "Maps elements from the HypertensionPractitioner logical model to the HtPractitioner FHIR profile.",
+  "publisher": "ACME",
+  "name": "HtCmPractitioner",
+  "status": "draft",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ht-practitioner",
+      "element": [
+        {
+          "code": "identifier",
+          "display": "Practitioner identifier(s)",
+          "target": [
+            {
+              "code": "Practitioner.identifier",
+              "display": "Practitioner.identifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "name",
+          "display": "Practitioner name(s)",
+          "target": [
+            {
+              "code": "Practitioner.name",
+              "display": "Practitioner.name",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "specialty",
+          "display": "Clinical specialty",
+          "target": [
+            {
+              "code": "Practitioner.qualification.code",
+              "display": "Practitioner.qualification.code",
+              "equivalence": "relatedto",
+              "comment": "Specialty is conceptually related to practitioner qualifications but not a direct structural equivalent."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ht-lm-management-plan",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+  "name": "HypertensionManagementPlan",
+  "title": "Hypertension Management Plan",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "A comprehensive plan that coordinates the management of a patient's hypertension. Combines the care plan, blood pressure goals, and antihypertensive medication prescriptions into a single domain concept.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/HypertensionManagementPlan",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "HypertensionManagementPlan",
+        "path": "HypertensionManagementPlan",
+        "short": "Hypertension Management Plan",
+        "definition": "A comprehensive plan that coordinates the management of a patient's hypertension. Combines the care plan, blood pressure goals, and antihypertensive medication prescriptions into a single domain concept."
+      },
+      {
+        "id": "HypertensionManagementPlan.identifier",
+        "path": "HypertensionManagementPlan.identifier",
+        "short": "Plan identifier(s)",
+        "definition": "Unique business identifier(s) for this management plan.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.patient",
+        "path": "HypertensionManagementPlan.patient",
+        "short": "Patient",
+        "definition": "The patient this plan is for.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.status",
+        "path": "HypertensionManagementPlan.status",
+        "short": "Plan status",
+        "definition": "draft | active | on-hold | revoked | completed | entered-in-error | unknown.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.category",
+        "path": "HypertensionManagementPlan.category",
+        "short": "Plan category",
+        "definition": "Always 'Hypertension clinical management plan' (SNOMED 736286003).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.period",
+        "path": "HypertensionManagementPlan.period",
+        "short": "Coverage period",
+        "definition": "The time period this plan covers.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.created",
+        "path": "HypertensionManagementPlan.created",
+        "short": "Date created",
+        "definition": "When this management plan was first created.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.author",
+        "path": "HypertensionManagementPlan.author",
+        "short": "Plan author",
+        "definition": "The practitioner responsible for authoring the plan.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.condition",
+        "path": "HypertensionManagementPlan.condition",
+        "short": "Related diagnosis",
+        "definition": "The hypertension diagnosis this plan addresses.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal",
+        "path": "HypertensionManagementPlan.goal",
+        "short": "Blood pressure goals",
+        "definition": "One or more target outcomes for blood pressure management.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.description",
+        "path": "HypertensionManagementPlan.goal.description",
+        "short": "Goal description",
+        "definition": "What is being targeted (e.g., blood pressure below 140/90).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ht-hypertension-management-goals"
+        }
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.lifecycleStatus",
+        "path": "HypertensionManagementPlan.goal.lifecycleStatus",
+        "short": "Lifecycle status",
+        "definition": "proposed | planned | accepted | active | on-hold | completed | cancelled | entered-in-error | rejected.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.statusDate",
+        "path": "HypertensionManagementPlan.goal.statusDate",
+        "short": "Status date",
+        "definition": "When the goal status was last changed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.expressedBy",
+        "path": "HypertensionManagementPlan.goal.expressedBy",
+        "short": "Who set the goal",
+        "definition": "The practitioner or patient who expressed this goal.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner",
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.target",
+        "path": "HypertensionManagementPlan.goal.target",
+        "short": "Target values",
+        "definition": "The specific numeric targets for blood pressure.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.target.measure",
+        "path": "HypertensionManagementPlan.goal.target.measure",
+        "short": "Measure",
+        "definition": "What metric is being targeted (e.g., systolic BP, diastolic BP).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.target.detailQuantity",
+        "path": "HypertensionManagementPlan.goal.target.detailQuantity",
+        "short": "Target value",
+        "definition": "The target numeric value with units.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.goal.target.dueDate",
+        "path": "HypertensionManagementPlan.goal.target.dueDate",
+        "short": "Due date",
+        "definition": "When the target should be achieved.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication",
+        "path": "HypertensionManagementPlan.medication",
+        "short": "Antihypertensive medications",
+        "definition": "Medications prescribed as part of this management plan.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.code",
+        "path": "HypertensionManagementPlan.medication.code",
+        "short": "Medication",
+        "definition": "The prescribed antihypertensive medication.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.intent",
+        "path": "HypertensionManagementPlan.medication.intent",
+        "short": "Intent",
+        "definition": "proposal | plan | order | original-order | reflex-order | filler-order | instance-order | option.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.authoredOn",
+        "path": "HypertensionManagementPlan.medication.authoredOn",
+        "short": "Authored on",
+        "definition": "When the prescription was written.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.requester",
+        "path": "HypertensionManagementPlan.medication.requester",
+        "short": "Prescriber",
+        "definition": "The practitioner who prescribed the medication.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.reason",
+        "path": "HypertensionManagementPlan.medication.reason",
+        "short": "Reason",
+        "definition": "The condition or blood pressure reading that prompted this prescription.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition",
+              "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.dosageInstruction",
+        "path": "HypertensionManagementPlan.medication.dosageInstruction",
+        "short": "Dosage instructions",
+        "definition": "How the medication should be taken.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.dosageInstruction.text",
+        "path": "HypertensionManagementPlan.medication.dosageInstruction.text",
+        "short": "Dosage text",
+        "definition": "Free-text dosage instruction (e.g., 'Take 10mg once daily').",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.dosageInstruction.timing",
+        "path": "HypertensionManagementPlan.medication.dosageInstruction.timing",
+        "short": "Timing",
+        "definition": "When the medication should be taken.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Timing"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.dosageInstruction.dose",
+        "path": "HypertensionManagementPlan.medication.dosageInstruction.dose",
+        "short": "Dose per administration",
+        "definition": "Amount of medication per dose.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.medication.dosageInstruction.route",
+        "path": "HypertensionManagementPlan.medication.dosageInstruction.route",
+        "short": "Route",
+        "definition": "How the medication enters the body (e.g., oral).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.activity",
+        "path": "HypertensionManagementPlan.activity",
+        "short": "Planned activities",
+        "definition": "Non-medication interventions and steps in the management plan.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.activity.code",
+        "path": "HypertensionManagementPlan.activity.code",
+        "short": "Activity code",
+        "definition": "What activity is planned (e.g., lifestyle counselling, monitoring).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.activity.description",
+        "path": "HypertensionManagementPlan.activity.description",
+        "short": "Activity description",
+        "definition": "Free-text description of the planned activity.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "HypertensionManagementPlan.activity.status",
+        "path": "HypertensionManagementPlan.activity.status",
+        "short": "Activity status",
+        "definition": "not-started | scheduled | in-progress | on-hold | completed | cancelled | stopped | unknown | entered-in-error.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      }
+    ]
+  }
+}

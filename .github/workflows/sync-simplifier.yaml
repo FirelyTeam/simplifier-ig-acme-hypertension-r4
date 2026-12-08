@@ -1,0 +1,42 @@
+name: Simplifier Sync using Firely Terminal
+on:
+  workflow_dispatch: {}
+  #push:
+    #branches: [ main, develop ]
+
+jobs:
+  sync-simplifier:
+    name: Sync to Simplifier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install Firely.Terminal
+        run: |
+          echo "Install Firely.Terminal"
+          if ! command -v fhir &> /dev/null; then
+            dotnet tool install --global Firely.Terminal > /dev/null
+          fi
+
+      - name: Check Firely Terminal Version
+        run: |
+          echo "Check Firely Terminal Version"
+          CHECK_FIRELY_TERMINAL_VERSION=$(fhir -v | tr '\n' ' ')
+          echo "FIRELY_TERMINAL_VERSION: $CHECK_FIRELY_TERMINAL_VERSION"
+
+      - name: Simplifier login and sync
+        env:
+          SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
+          SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
+          SIMPLIFIER_PROJECT_URLKEY: ${{ secrets.SIMPLIFIER_PROJECT_URLKEY }}
+        run: |
+          echo "Simplifier login and sync"
+          fhir login email=$SIMPLIFIER_USERNAME password=$SIMPLIFIER_PASSWORD
+          fhir project link $SIMPLIFIER_PROJECT_URLKEY --strategy TakeLocal
+          fhir project sync

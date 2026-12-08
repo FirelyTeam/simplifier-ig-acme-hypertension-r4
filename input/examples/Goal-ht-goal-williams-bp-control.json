@@ -1,0 +1,85 @@
+{
+  "resourceType": "Goal",
+  "id": "ht-goal-williams-bp-control",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+    ]
+  },
+  "lifecycleStatus": "active",
+  "achievementStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+        "code": "improving",
+        "display": "Improving"
+      }
+    ]
+  },
+  "description": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "315612005",
+        "display": "Target systolic blood pressure"
+      }
+    ],
+    "text": "Achieve and maintain blood pressure below 135/85 mmHg"
+  },
+  "subject": {
+    "reference": "Patient/ht-patient-williams",
+    "display": "Robert James Williams"
+  },
+  "startDate": "2025-01-05",
+  "target": [
+    {
+      "measure": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          }
+        ]
+      },
+      "detailQuantity": {
+        "value": 135,
+        "comparator": "<",
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      },
+      "dueDate": "2025-07-05"
+    },
+    {
+      "measure": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          }
+        ]
+      },
+      "detailQuantity": {
+        "value": 85,
+        "comparator": "<",
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      },
+      "dueDate": "2025-07-05"
+    }
+  ],
+  "statusDate": "2025-01-05",
+  "expressedBy": {
+    "reference": "Practitioner/ht-practitioner-chen",
+    "display": "Dr. Emily Lin Chen"
+  },
+  "addresses": [
+    {
+      "reference": "Condition/ht-condition-williams-hypertension",
+      "display": "Hypertensive disorder"
+    }
+  ]
+}
