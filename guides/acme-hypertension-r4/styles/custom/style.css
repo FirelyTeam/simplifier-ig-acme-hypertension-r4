@@ -2182,6 +2182,25 @@ div.itoc.page-toc {
     div.itoc.page-toc { float: none; width: auto; margin: 0 0 16px 0; }
 }
 
+/* Mermaid draws inside a <pre>: undo the code font, the pre wrapping and Bootstrap's .label,
+   so labels render in the font and size Mermaid measured them with. */
+pre.mermaid {
+    font-family: var(--acme-font-body) !important;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    background: #ffffff;
+}
+pre.mermaid p { margin: 0; color: inherit; }  /* page p colour would override the label colour */
+pre.mermaid .label {
+    font-size: 100%;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0;
+    color: inherit;
+}
+pre.mermaid foreignObject { overflow: visible; }  /* rounding: text a pixel or two wider than Mermaid measured */
+
 /* ------------------------------------------------------------------ */
 /* Diagram viewer: "Expand diagram" dialog for Mermaid diagrams.        */
 /* The script is at the end of master.html.                             */

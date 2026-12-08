@@ -21,7 +21,6 @@ topic: guidance-general-requirements
 </div>
 <!-- AUTO-TOC:END -->
 
-
 ## Conforming to this guide {#conforming-to-this-guide}
 
 The requirements of the FHIR standard and [FHIR Conformance Rules](http://hl7.org/fhir/R4/conformance-rules.html) apply. They also define the conformance verbs used in this guide: **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT** and **MAY**.
