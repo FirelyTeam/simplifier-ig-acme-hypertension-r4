@@ -90,7 +90,9 @@ def build_diagram(profiles, examples):
         for el in sd.get("differential", {}).get("element", []):
             if "." in el["id"]:
                 types = ", ".join(t["code"] for t in el.get("type", []))
-                lines.append(f'  {el["id"].split(".", 1)[1]} {cardinality(el)}{" " + types if types else ""}')
+                member = f'{el["id"].split(".", 1)[1]} {cardinality(el)}{" " + types if types else ""}'
+                # A trailing * marks an abstract member in Mermaid (italic, * dropped): write it as entity code #42;
+                lines.append("  " + member.replace("*", "#42;"))
         lines.append("}")
 
     edges, externals = {}, set()  # edges: a dict keeps the first-seen order without duplicates
