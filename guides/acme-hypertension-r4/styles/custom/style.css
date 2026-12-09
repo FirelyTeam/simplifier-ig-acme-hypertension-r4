@@ -2264,6 +2264,94 @@ pre.mermaid[data-expandable] { cursor: zoom-in; }
 }
 html:has(.acme-diagram-dialog[open]) { overflow: hidden; }  /* no page scrolling behind the dialog */
 
+/* Tabs (<tabs> on the pages, rendered as .cool-tabs): underlined in ACME navy instead of
+   Simplifier's filled cyan tab, and no box around the tab content */
+.cool-tabs .nav-tabs {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e3eaee;
+}
+.cool-tabs .nav-tabs > li { margin-bottom: -1px; }
+.cool-tabs .nav-tabs > li > a,
+.cool-tabs .nav-tabs > li > a:hover,
+.cool-tabs .nav-tabs > li > a:focus {
+    margin-right: 0.25rem;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #5b6b73;
+    font: 500 15px/1.4 var(--acme-font-body);
+}
+.cool-tabs .nav-tabs > li > a:hover,
+.cool-tabs .nav-tabs > li > a:focus-visible {
+    color: var(--acme-navy);
+    border-bottom-color: var(--acme-line);
+}
+.cool-tabs .nav-tabs > li.active > a,
+.cool-tabs .nav-tabs > li.active > a:hover,
+.cool-tabs .nav-tabs > li.active > a:focus {
+    border: 0;
+    border-bottom: 3px solid var(--acme-navy);
+    background: transparent;
+    color: var(--acme-navy);
+    font-weight: 700;
+}
+.cool-tabs .tab-content { border: 0; }
+
+/* Tree view buttons (diff / hybrid / snapshot, and the settings): an ACME segmented control
+   in the style of .acme-diagram-button instead of Simplifier's light blue */
+.stu3-treetable .treetable-buttons .tree-control { width: auto; }
+.stu3-treetable .treetable-buttons .tree-control,
+.stu3-treetable .treetable-buttons .tree-settings {
+    display: inline-flex;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button {
+    width: auto;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--acme-navy);
+    border-radius: 0;
+    background: #ffffff;
+    color: var(--acme-navy);
+    font: 500 13px/1.4 var(--acme-font-body);
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button + .tree-button,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button + .tree-button {
+    border-left: 0;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:first-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:first-child {
+    border-radius: 4px 0 0 4px;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:last-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:last-child {
+    border-radius: 0 4px 4px 0;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:only-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:only-child {
+    border-radius: 4px;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:hover,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:hover {
+    background: #eaf1f4;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button.active,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button.active {
+    background: var(--acme-navy);
+    color: #ffffff;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:focus-visible,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:focus-visible {
+    outline: 2px solid var(--acme-cyan);
+    outline-offset: 1px;
+}
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:disabled:not(.active) {
+    border-color: #c4d0d6;
+    background: #f1f4f5;
+    color: #9aa7ad;
+}
+
 @media print {
     .acme-diagram-expand, .acme-diagram-dialog { display: none !important; }
 }

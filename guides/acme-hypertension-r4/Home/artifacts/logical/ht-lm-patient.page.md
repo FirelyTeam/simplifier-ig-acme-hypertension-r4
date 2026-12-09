@@ -1,6 +1,8 @@
 ---
 topic: logical-ht-lm-patient
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient
+resource-status: draft
+computable-name: HypertensionPatient
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  A person enrolled in and monitored by a hypertension management program.
 
 ### Logical model content
 

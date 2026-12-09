@@ -1,6 +1,8 @@
 ---
 topic: logical-ht-lm-practitioner
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-practitioner
+resource-status: draft
+computable-name: HypertensionPractitioner
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  A healthcare professional involved in the management of hypertensive patients (e.g., physician, nurse practitioner).
 
 ### Logical model content
 

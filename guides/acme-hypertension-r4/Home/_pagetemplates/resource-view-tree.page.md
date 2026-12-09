@@ -17,7 +17,4 @@ topic: resource-view-tree
     <tab title="JSON">
         {{json}}
     </tab>
-    <tab title="Examples">
-        {{page:FQL-get-examples}}
-    </tab>
 </tabs>

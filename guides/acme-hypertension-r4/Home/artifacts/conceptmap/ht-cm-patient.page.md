@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-ht-cm-patient
 canonical: https://fake-acme.org/fhir/ConceptMap/ht-cm-patient
+resource-status: draft
+computable-name: HtCmPatient
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps elements from the HypertensionPatient logical model to the HtPatient FHIR profile.
 
 ### Mapping
 

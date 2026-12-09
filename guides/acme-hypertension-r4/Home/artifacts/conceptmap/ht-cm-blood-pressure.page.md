@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-ht-cm-blood-pressure
 canonical: https://fake-acme.org/fhir/ConceptMap/ht-cm-blood-pressure
+resource-status: draft
+computable-name: HtCmBloodPressure
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps elements from the BloodPressureReading logical model to the HtBloodPressure FHIR profile (Observation).
 
 ### Mapping
 

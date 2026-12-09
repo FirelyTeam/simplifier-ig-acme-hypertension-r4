@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-ht-condition
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-condition
+parent: http://hl7.org/fhir/StructureDefinition/Condition
+resource-status: draft
+computable-name: HtCondition
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Condition profile representing a hypertension diagnosis for patients enrolled in remote monitoring programs. This profile captures the clinical status, verification status, and severity of hypertensive disorders. It requires coded hypertension diagnoses (hypertensive disorder, systemic arterial, or more specific subtypes) and tracks the onset date and clinical course. The profile ensures that the diagnosis is properly verified and linked to the patient being monitored, supporting accurate clinical decision-making and treatment planning.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Condition
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

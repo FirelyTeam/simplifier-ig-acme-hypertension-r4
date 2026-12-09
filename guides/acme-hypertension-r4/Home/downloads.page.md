@@ -23,14 +23,14 @@ Add the package to the `dependencies` in your project's `package.json`:
 ```json
 "dependencies": {
   "hl7.fhir.r4.core": "4.0.1",
-  "acme.hypertension.r4": "1.0.0"
+  "acme.hypertension.r4": "1.0.1"
 }
 ```
 
 Or install it with Firely Terminal:
 
 ```
-fhir install acme.hypertension.r4 1.0.0
+fhir install acme.hypertension.r4 1.0.1
 ```
 
 ### Validating
@@ -38,6 +38,6 @@ fhir install acme.hypertension.r4 1.0.0
 Validate your resources against the profiles with Firely Terminal. A resource is checked against the profiles it claims in `meta.profile`:
 
 ```
-fhir install acme.hypertension.r4 1.0.0
+fhir install acme.hypertension.r4 1.0.1
 fhir validate my-blood-pressure.json
 ```
