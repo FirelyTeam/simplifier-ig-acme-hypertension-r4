@@ -4,6 +4,10 @@ topic: change-log
 
 ## Change log
 
+### Unreleased
+
+<!-- Add the changes for the next version here. -->
+
 ### 1.0.1 (2026-12-09)
 
 Fixes to the guide; the profiles, terminology and examples are unchanged.
