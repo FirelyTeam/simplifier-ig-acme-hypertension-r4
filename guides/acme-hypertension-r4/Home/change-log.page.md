@@ -6,7 +6,11 @@ topic: change-log
 
 ### Unreleased
 
-<!-- Add the changes for the next version here. -->
+Fixes to the guide; the profiles, terminology and examples are unchanged.
+
+- Artifact pages now show the parent, status, computable name and description. They were empty in 1.0.0.
+- Profile pages now list their examples, in an Examples section below the formal views.
+- The tabs are underlined in ACME navy without a box around their content, and the tree view buttons match the ACME house style.
 
 ### 1.0.0 (2026-12-08)
 
