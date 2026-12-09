@@ -2,8 +2,20 @@
 
 How a version of the ACME Hypertension Remote Patient Monitoring IG goes from `develop` to a published package and guide on Simplifier. Copy this flow for your own Simplifier project: it needs only Git, the GitHub CLI (`gh`), Python, SUSHI and Firely Terminal.
 
-```
-develop ──► release/x.y.z ──PR──► main ──► GitHub release vx.y.z ──► develop ──► Simplifier package + guide version
+```mermaid
+flowchart LR
+    subgraph gh["GitHub"]
+        dev["develop"] -->|"1 · cut"| rel["release/x.y.z"]
+        rel -->|"2 · set_version.py x.y.z<br/>build.ps1"| rel
+        rel -->|"3 · pull request<br/>merge commit"| main["main"]
+        main -->|"4 · gh release create"| tag["tag vx.y.z<br/>GitHub release"]
+        main -->|"5 · merge back<br/>new ### Unreleased"| dev2["develop"]
+    end
+    subgraph sp["Simplifier"]
+        sync["fhir project sync"] --> pkg["package<br/>acme.hypertension.r4 x.y.z"]
+        sync --> guide["guide version x.y.z"]
+    end
+    dev2 -->|"6 · by hand"| sync
 ```
 
 ## Ground rules

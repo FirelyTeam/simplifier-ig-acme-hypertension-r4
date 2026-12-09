@@ -6,7 +6,7 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 
 | | |
 |---|---|
-| Package | [`acme.hypertension.r4`](https://simplifier.net/packages/acme.hypertension.r4): not published yet, the first release will be 1.0.0 |
+| Package | [`acme.hypertension.r4`](https://simplifier.net/packages/acme.hypertension.r4) 1.0.0 |
 | Simplifier project | [ACME Hypertension RPM R4](https://simplifier.net/acme-hypertension-r4) |
 | Implementation Guide | [ACME Hypertension Remote Patient Monitoring IG](https://simplifier.net/guide/acme-hypertension-r4) |
 | Canonical base | `https://fake-acme.org/fhir` |
@@ -31,7 +31,23 @@ The guide also describes the API interactions of the patient device and the prac
 
 - `develop` is where work happens. Open pull requests against `develop`. The Simplifier project follows `develop`, so the live guide is the current build.
 - `release/x.y.z` branches prepare a release: version numbers, dates and last fixes.
-- `main` holds releases only. Every release is a merge of a release branch, tagged `vx.y.z`, with a GitHub release and a package and guide version on Simplifier. The first will be 1.0.0.
+- `main` holds releases only. Every release is a merge of a release branch, tagged `vx.y.z`, with a GitHub release and a package and guide version on Simplifier.
+
+```mermaid
+flowchart LR
+    subgraph gh["GitHub"]
+        dev["develop"] -->|"1 · cut"| rel["release/x.y.z"]
+        rel -->|"2 · set_version.py x.y.z<br/>build.ps1"| rel
+        rel -->|"3 · pull request<br/>merge commit"| main["main"]
+        main -->|"4 · gh release create"| tag["tag vx.y.z<br/>GitHub release"]
+        main -->|"5 · merge back<br/>new ### Unreleased"| dev2["develop"]
+    end
+    subgraph sp["Simplifier"]
+        sync["fhir project sync"] --> pkg["package<br/>acme.hypertension.r4 x.y.z"]
+        sync --> guide["guide version x.y.z"]
+    end
+    dev2 -->|"6 · by hand"| sync
+```
 
 See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme-hypertension-r4/Home/change-log.page.md) for what changed in each version.
 
@@ -51,12 +67,13 @@ See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme
 ├── sushi-config.yaml             # SUSHI settings (FSH only, no IG Publisher)
 ├── scripts/                      # Build scripts; templates/ holds the artifact page templates
 ├── validator/                    # Quality control rules and validator advisor
-└── .github/workflows/            # Validation, Simplifier sync and package publication
+├── .github/workflows/            # Validation, release check, Simplifier sync and package publication
+└── azure-pipelines/              # The same validation and sync for Azure DevOps (demo)
 ```
 
 ## Building locally
 
-Needs Python 3.9+ with PyYAML, [SUSHI](https://fshschool.org/docs/sushi/) and [Firely Terminal](https://fire.ly/products/firely-terminal/).
+Needs Python 3.9+ with PyYAML, [SUSHI](https://fshschool.org/docs/sushi/) and [Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/).
 
 ```powershell
 ./scripts/build.ps1          # SUSHI + build the guide pages + quality control
@@ -64,6 +81,44 @@ Needs Python 3.9+ with PyYAML, [SUSHI](https://fshschool.org/docs/sushi/) and [F
 ```
 
 `python scripts/build_ig.py` on its own only regenerates the guide. See [scripts/ig-tooling.md](scripts/ig-tooling.md) for details.
+
+### Building further
+
+Edit the sources on the left; everything in the build box is generated.
+
+```mermaid
+flowchart LR
+    subgraph src["You edit"]
+        fsh["input/fsh/*.fsh<br/>logical models, ConceptMaps, actors"]
+        res["input/resources/<br/>profiles, terminology, CapabilityStatements"]
+        ex["input/examples/"]
+        pages["guides/acme-hypertension-r4/Home/<br/>pages, toc.yaml order"]
+        log["change log<br/>### Unreleased"]
+    end
+    subgraph build["./scripts/build.ps1"]
+        sushi["SUSHI<br/>→ fsh-generated/"] --> ig["build_ig.py<br/>→ artifact pages, toc.yaml,<br/>ImplementationGuide.json, diagrams"]
+        ig --> qc["fhir restore + fhir check custom<br/>validator/custom.rules.yaml"]
+    end
+    fsh --> sushi
+    res --> ig
+    ex --> ig
+    pages --> ig
+    qc -->|"errors: fix the source"| src
+    qc -->|"clean"| pr["pull request to develop<br/>CI validates"]
+    log --> pr
+    pr --> sync["fhir project sync"] --> live["live guide on Simplifier"]
+```
+
+## Continuous integration
+
+[`.github/workflows/`](.github/workflows/README.md) holds the GitHub Actions for this repository: QC with Firely Terminal on every push, the HL7 Java validator on pull requests, the release check, and the Simplifier sync and package publication (manual or disabled for now).
+
+[`azure-pipelines/`](azure-pipelines/README.md) has the same validation and Simplifier sync as Azure DevOps pipelines. They are **for demo purposes**: an example to copy if your project lives in Azure DevOps. They are not connected to this repository and nothing runs them.
+
+## Documentation
+
+- [Simplifier](https://docs.fire.ly/projects/Simplifier/): [Implementation Guides](https://docs.fire.ly/projects/Simplifier/implementation_guide/implementation_guide.html), [FQL](https://docs.fire.ly/projects/Simplifier/features/fql/fql.html), [packages](https://docs.fire.ly/projects/Simplifier/package_releases/package_releases.html) and [quality control](https://docs.fire.ly/projects/Simplifier/quality_control/quality_control.html)
+- [Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/): the `fhir` command line, and its [quality control](https://docs.fire.ly/projects/Firely-Terminal/Quality-Control.html) rules as used in [`validator/custom.rules.yaml`](validator/custom.rules.yaml)
 
 ## License
 
