@@ -1,0 +1,115 @@
+# FHIR Resource Validation - JAVA (runs on pull request)
+#
+# Validates resources with the official HL7 validator_cli.jar. The validator resolves all dependencies itself from
+# packages.fhir.org, and every dep in package.json is public. If you add a PRIVATE
+# Simplifier package, add a Firely Terminal install + `fhir login` + `fhir restore`
+# step before validation (see the .NET pipeline).
+
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+      - release/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PATH_TO_CONFORMANCE_RESOURCES: input/resources
+  PATH_TO_EXAMPLES: fsh-generated/resources
+  FHIR_VERSION: 4.0.1
+
+steps:
+  # ubuntu-latest ships several pre-installed JDKs. If you need a specific one,
+  # set JAVA_HOME via JavaToolInstaller@0 instead of relying on the default.
+  - script: java -version
+    displayName: Check Java version
+
+  - script: |
+      curl -L -o validator_cli.jar \
+        https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar
+      ls -lh validator_cli.jar
+    displayName: Download HL7 Java validator
+
+  - script: |
+      set -e
+
+      # Resource files only (*.json). Passing a folder makes the validator try to
+      # parse every file in it (e.g. README.md) and fail, so expand to json files.
+      SOURCES=()
+      for d in "$(PATH_TO_CONFORMANCE_RESOURCES)" "$(PATH_TO_EXAMPLES)"; do
+        [ -d "$d" ] && while IFS= read -r f; do SOURCES+=( "$f" ); done < <(find "$d" -maxdepth 1 -name '*.json')
+      done
+      if [ ${#SOURCES[@]} -eq 0 ]; then
+        echo "No .json resources found to validate."; exit 1
+      fi
+
+      # -ig context: every dependency from package.json + local conformance
+      # resources as individual files (folder scan would choke on README.md).
+      IG_ARGS=()
+      while IFS= read -r dep; do
+        IG_ARGS+=( -ig "$dep" )
+      done < <(jq -r '.dependencies | to_entries[] | "\(.key)#\(.value)"' package.json)
+      while IFS= read -r f; do
+        IG_ARGS+=( -ig "$f" )
+      done < <(find "$(PATH_TO_CONFORMANCE_RESOURCES)" -maxdepth 1 -name '*.json')
+
+      echo "Validating: ${SOURCES[*]}"
+      echo "IGs: ${IG_ARGS[*]}"
+
+      # Conformance/example failures are tolerated: a non-zero validator exit
+      # must NOT fail the build here (the report is the signal).
+      java -jar validator_cli.jar "${SOURCES[@]}" \
+        -version $(FHIR_VERSION) \
+        "${IG_ARGS[@]}" \
+        -allow-example-urls true \
+        -output validation.json \
+        -html-output validation.html \
+        -show-message-ids \
+        -display-issues-are-warnings \
+        -advisor-file validator/advisor.json \
+        -resolution-context file:input/resources/ \
+        || echo "Validator exited non-zero (expected fails tolerated)"
+    displayName: Run HL7 Java validation
+    condition: succeededOrFailed()
+
+  - script: |
+      mkdir -p "$(Build.ArtifactStagingDirectory)/fhir-validation-results"
+      cp validation.json validation.html "$(Build.ArtifactStagingDirectory)/fhir-validation-results/" 2>/dev/null || true
+    displayName: Stage validation artifacts
+    condition: succeededOrFailed()
+
+  - task: PublishPipelineArtifact@1
+    displayName: Upload validation artifacts
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/fhir-validation-results
+      artifact: fhir-validation-results
+
+  # Normalise the validator output to a Bundle and render a markdown report.
+  - script: |
+      if [ ! -f validation.json ]; then
+        echo "validation.json not found, skipping report."; exit 0
+      fi
+
+      if jq -e '.resourceType == "Bundle"' validation.json > /dev/null 2>&1; then
+        cp validation.json validation-bundle.json
+      elif jq -e 'type == "array"' validation.json > /dev/null 2>&1; then
+        jq '{resourceType:"Bundle",type:"collection",entry:[.[]|{resource:.}]}' validation.json > validation-bundle.json
+      else
+        jq '{resourceType:"Bundle",type:"collection",entry:[{resource:.}]}' validation.json > validation-bundle.json
+      fi
+
+      # The report exits 1 when errors are present; tolerate it so the summary
+      # still gets attached.
+      python3 azure-pipelines/scripts/generate_validation_report.py validation-bundle.json || true
+
+      if [ -f "validation-report.md" ]; then
+        cat validation-report.md
+        echo "##vso[task.uploadsummary]$(System.DefaultWorkingDirectory)/validation-report.md"
+      fi
+    displayName: Convert Validation Report
+    condition: succeededOrFailed()

@@ -1,0 +1,69 @@
+# Firely Terminal FHIR Resource Validation - DOTNET (runs on push)
+#
+# Requires a package.json in the repo root (see azure-pipelines/README.md).
+# Define SIMPLIFIER_USERNAME and SIMPLIFIER_PASSWORD as *secret* pipeline
+# variables (or in a variable group linked to this pipeline).
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+      - release/*
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  FIRELY_TERMINAL_VERSION: 4.0.0
+  # Rule series name = the "<series>.rules.yaml" filename prefix, not a path.
+  # A custom series needs an active Simplifier license; use "free" without one.
+  QC_RULE_SERIES: validator/custom
+
+steps:
+  - task: UseDotNet@2
+    displayName: Setup .NET SDK
+    inputs:
+      version: 10.0.x
+
+  - script: |
+      set -euo pipefail
+      dotnet tool install --global Firely.Terminal --version $(FIRELY_TERMINAL_VERSION)
+      fhir -v
+    displayName: Install Firely Terminal
+
+  - script: fhir login email=$SIMPLIFIER_USERNAME password=$SIMPLIFIER_PASSWORD
+    displayName: Simplifier login
+    env:
+      SIMPLIFIER_USERNAME: $(SIMPLIFIER_USERNAME)
+      SIMPLIFIER_PASSWORD: $(SIMPLIFIER_PASSWORD)
+
+  - script: |
+      set -euo pipefail
+      if [ ! -f package.json ]; then
+        echo "package.json not found in the repo root. Firely Terminal needs it to resolve"
+        echo "dependencies. See azure-pipelines/README.md (SUSHI projects: generate one first)."
+        exit 1
+      fi
+      fhir config regenerate on
+      fhir restore
+    displayName: FHIR dependency restore
+
+  - script: fhir check $(QC_RULE_SERIES) --output validation-bundle.json --failOn error
+    displayName: Run quality control checks
+    # The pass/fail gate: fails the build when there are errors or fatals.
+
+  - script: |
+      python3 azure-pipelines/scripts/generate_validation_report.py validation-bundle.json || true
+      echo "##vso[task.uploadsummary]$(System.DefaultWorkingDirectory)/validation-report.md"
+    displayName: Generate validation report
+    condition: succeededOrFailed()
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish validation bundle
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: validation-bundle.json
+      artifact: fhir-validation-results
