@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-{{ig-var: id }}
 canonical: {{ig-var: url }}
+parent: {{ig-var: parent }}
+resource-status: {{ig-var: status }}
+computable-name: {{ig-var: name }}
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  {{ig-var: description }}
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from {{ig-var: base-type }}
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

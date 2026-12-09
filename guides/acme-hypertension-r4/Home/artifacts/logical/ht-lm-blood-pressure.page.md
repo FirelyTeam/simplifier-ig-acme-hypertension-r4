@@ -1,6 +1,8 @@
 ---
 topic: logical-ht-lm-blood-pressure
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure
+resource-status: draft
+computable-name: BloodPressureReading
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  A single blood pressure measurement recording systolic and diastolic values, the method used, and contextual information.
 
 ### Logical model content
 

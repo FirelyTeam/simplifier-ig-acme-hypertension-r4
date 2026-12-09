@@ -1,6 +1,8 @@
 ---
 topic: logical-ht-lm-management-plan
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan
+resource-status: draft
+computable-name: HypertensionManagementPlan
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  A comprehensive plan that coordinates the management of a patient's hypertension. Combines the care plan, blood pressure goals, and antihypertensive medication prescriptions into a single domain concept.
 
 ### Logical model content
 

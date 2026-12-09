@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-ht-goal
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-goal
+parent: http://hl7.org/fhir/StructureDefinition/Goal
+resource-status: draft
+computable-name: HtGoal
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Goal profile for defining blood pressure targets and treatment objectives in remote patient monitoring for hypertension. This profile captures specific, measurable goals such as target systolic and diastolic blood pressure ranges, lifestyle modification objectives, and medication adherence targets. It tracks the lifecycle status of goals, who expressed or set the goal, and when the goal status was last updated. The profile ensures goals are properly linked to the patient and, when applicable, to the practitioner who established them.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Goal
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

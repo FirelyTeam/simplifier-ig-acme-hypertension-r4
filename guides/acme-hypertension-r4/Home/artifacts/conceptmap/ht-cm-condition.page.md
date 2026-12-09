@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-ht-cm-condition
 canonical: https://fake-acme.org/fhir/ConceptMap/ht-cm-condition
+resource-status: draft
+computable-name: HtCmCondition
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps elements from the HypertensionDiagnosis logical model to the HtCondition FHIR profile.
 
 ### Mapping
 

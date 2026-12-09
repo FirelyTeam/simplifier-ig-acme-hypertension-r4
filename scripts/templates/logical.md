@@ -1,6 +1,8 @@
 ---
 topic: logical-{{ig-var: id }}
 canonical: {{ig-var: url }}
+resource-status: {{ig-var: status }}
+computable-name: {{ig-var: name }}
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  {{ig-var: description }}
 
 ### Logical model content
 

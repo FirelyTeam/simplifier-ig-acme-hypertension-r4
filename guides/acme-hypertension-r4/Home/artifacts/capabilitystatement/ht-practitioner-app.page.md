@@ -1,6 +1,8 @@
 ---
 topic: capabilitystatement-ht-practitioner-app
 canonical: https://fake-acme.org/fhir/CapabilityStatement/ht-practitioner-app
+resource-status: active
+computable-name: HtPractitionerApp
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Expected capabilities of the practitioner remote patient monitoring application in the hypertension remote monitoring program. The app reviews blood pressure trends and check-in questionnaires, and manages the patient's diagnosis, goals, care plan and antihypertensive medication.
 
 ### Supported profiles
 

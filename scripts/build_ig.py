@@ -144,6 +144,13 @@ def build_artifacts(artifacts):
                 "url": res.get("url", ""),
                 "folder": folder.name,
                 "reference": f"{res['resourceType']}/{res['id']}",
+                # Written in at build time: Simplifier's guide FQL returns nothing for `for Resource`
+                # and `from Resource` queries, only for typed ones such as `from StructureDefinition`.
+                "parent": res.get("baseDefinition", ""),
+                "status": res.get("status", ""),
+                "name": res.get("name", ""),
+                "description": text_of(res.get("description")) or "",
+                "base-type": res.get("type", ""),
                 **extension_vars(res),
             }), encoding="utf-8")
             entries.append({"name": res["id"], "filename": f"{res['id']}.page.md"})

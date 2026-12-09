@@ -1,6 +1,8 @@
 ---
 topic: logical-ht-lm-condition
 canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-condition
+resource-status: draft
+computable-name: HypertensionDiagnosis
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  A clinical assertion that a patient has a hypertensive disorder, including severity, onset, and supporting evidence.
 
 ### Logical model content
 
