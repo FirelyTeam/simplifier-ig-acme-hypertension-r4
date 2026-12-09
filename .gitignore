@@ -12,6 +12,7 @@ Thumbs.db
 .simplifier/
 fhirpkg.lock.json 
 project.yaml
+feed.config.json
 
 ## Log files
 *.log
