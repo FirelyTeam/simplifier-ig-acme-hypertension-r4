@@ -45,8 +45,11 @@ flowchart LR
     subgraph sp["Simplifier"]
         sync["fhir project sync"] --> pkg["package<br/>acme.hypertension.r4 x.y.z"]
         sync --> guide["guide version x.y.z"]
+        sync -.-> live["live guide<br/>current build"]
     end
     dev2 -->|"6 · by hand"| sync
+    dev -.->|"any time:<br/>check QC and pages"| sync
+    rel -.->|"any time"| sync
 ```
 
 See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme-hypertension-r4/Home/change-log.page.md) for what changed in each version.
