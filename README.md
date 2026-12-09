@@ -42,14 +42,18 @@ flowchart LR
         main -->|"4 · gh release create"| tag["tag vx.y.z<br/>GitHub release"]
         main -->|"5 · merge back<br/>new ### Unreleased"| dev2["develop"]
     end
-    subgraph sp["Simplifier"]
-        sync["fhir project sync"] --> pkg["package<br/>acme.hypertension.r4 x.y.z"]
-        sync --> guide["guide version x.y.z"]
-        sync -.-> live["live guide<br/>current build"]
+    subgraph local["Local machine · Firely Terminal"]
+        sync["fhir project sync"]
     end
-    dev2 -->|"6 · by hand"| sync
-    dev -.->|"any time:<br/>check QC and pages"| sync
-    rel -.->|"any time"| sync
+    subgraph sp["Simplifier"]
+        proj["project acme-hypertension-r4<br/>QC and live guide"]
+        proj -->|"6 · publish by hand"| pkg["package<br/>acme.hypertension.r4 x.y.z"]
+        proj -->|"6 · publish by hand"| guide["guide version x.y.z"]
+    end
+    dev -.->|"any time, to check"| sync
+    rel -.->|"any time, to check"| sync
+    dev2 -->|"6 · sync the release"| sync
+    sync --> proj
 ```
 
 See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme-hypertension-r4/Home/change-log.page.md) for what changed in each version.
