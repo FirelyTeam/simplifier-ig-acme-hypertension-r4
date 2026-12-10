@@ -8,8 +8,9 @@ topic: change-log
 
 <!-- Add the changes for the next version here. -->
 
-Changes to the guide; the profiles, terminology and examples are unchanged.
+Changes to the guide; the profiles and terminology are unchanged.
 
+- New enrollment Questionnaire, which patients complete in the patient app when they join the program: their home blood pressure monitor, health history and reminder preferences. Sarah Johnson's enrollment is the new example response.
 - Profile pages have a filter menu on the tree, the detailed descriptions and a new Table tab: show only the must support, mandatory or bound elements, or use this guide's own filters for required bindings, fixed values and elements in a logical model.
 - The obligations filter shows what each actor has to do with each element. General Requirements has an example for the Patient Application.
 - Logical models have the view buttons and the filter menu as well.

@@ -22,6 +22,8 @@
   filename: ht-condition-hypertension.page.md
 - name: ht-condition-williams-hypertension
   filename: ht-condition-williams-hypertension.page.md
+- name: ht-enrollment-johnson
+  filename: ht-enrollment-johnson.page.md
 - name: ht-goal-bp-target
   filename: ht-goal-bp-target.page.md
 - name: ht-goal-williams-bp-control

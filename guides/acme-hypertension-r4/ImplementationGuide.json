@@ -51,6 +51,14 @@
       },
       {
         "reference": {
+          "reference": "Questionnaire/ht-enrollment"
+        },
+        "name": "Hypertension Monitoring Enrollment",
+        "description": "One-time intake for patients who join the hypertension remote monitoring program, covering the home blood pressure monitor, health history and reminder preferences. Patients complete it in the patient app when they enroll; the care team uses it to set up monitoring and the care plan.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "Questionnaire/ht-weekly-check-in"
         },
         "name": "Hypertension Weekly Check-in",
@@ -397,6 +405,14 @@
       },
       {
         "reference": {
+          "reference": "QuestionnaireResponse/ht-enrollment-johnson"
+        },
+        "name": "Ht Enrollment Johnson",
+        "description": "QuestionnaireResponse for Sarah Marie Johnson",
+        "exampleBoolean": true
+      },
+      {
+        "reference": {
           "reference": "QuestionnaireResponse/ht-weekly-check-in-williams-mar09"
         },
         "name": "Ht Weekly Check In Williams Mar09",
@@ -579,6 +595,11 @@
               "generation": "generated",
               "page": [
                 {
+                  "nameUrl": "Home/artifacts/questionnaire/ht-enrollment.page.md",
+                  "title": "ht-enrollment",
+                  "generation": "markdown"
+                },
+                {
                   "nameUrl": "Home/artifacts/questionnaire/ht-weekly-check-in.page.md",
                   "title": "ht-weekly-check-in",
                   "generation": "markdown"
@@ -712,6 +733,11 @@
                 {
                   "nameUrl": "Home/artifacts/examples/ht-condition-williams-hypertension.page.md",
                   "title": "ht-condition-williams-hypertension",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-enrollment-johnson.page.md",
+                  "title": "ht-enrollment-johnson",
                   "generation": "markdown"
                 },
                 {

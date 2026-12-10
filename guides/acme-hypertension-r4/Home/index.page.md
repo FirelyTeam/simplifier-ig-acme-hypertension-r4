@@ -24,6 +24,9 @@
 
 ## Introduction {#introduction}
 
+
+LKDJFSLKDFJLSDKJFd
+
 The Hypertension Remote Patient Monitoring (RPM) Implementation Guide provides the technical framework for sharing patient-generated health data (PGHD) and clinical interventions between patient-facing applications and clinical EHR systems.
 
 This Implementation Guide focuses on the complete lifecycle of hypertension management: from initial diagnosis and care planning to the continuous tracking of vital signs and medication adjustments. By standardizing the exchange of hypertension-related data, this IG enables seamless integration between home monitoring devices, patient applications, and healthcare provider systems.

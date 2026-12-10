@@ -1,0 +1,187 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "ht-enrollment",
+  "url": "https://fake-acme.org/fhir/Questionnaire/ht-enrollment",
+  "name": "HtEnrollment",
+  "title": "Hypertension Monitoring Enrollment",
+  "status": "active",
+  "experimental": false,
+  "subjectType": [
+    "Patient"
+  ],
+  "date": "2024-10-01",
+  "publisher": "ACME",
+  "description": "One-time intake for patients who join the hypertension remote monitoring program, covering the home blood pressure monitor, health history and reminder preferences. Patients complete it in the patient app when they enroll; the care team uses it to set up monitoring and the care plan.",
+  "item": [
+    {
+      "linkId": "monitor",
+      "text": "Home blood pressure monitor",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "has-monitor",
+          "text": "Do you have an automatic blood pressure monitor at home?",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "linkId": "monitor-type",
+          "text": "Where does the cuff of your monitor go?",
+          "type": "choice",
+          "enableWhen": [
+            {
+              "question": "has-monitor",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ],
+          "answerOption": [
+            {
+              "valueString": "Upper arm"
+            },
+            {
+              "valueString": "Wrist"
+            }
+          ]
+        },
+        {
+          "linkId": "monitor-will-be-sent",
+          "text": "The care team will send you a validated upper-arm monitor before your first measurement.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "has-monitor",
+              "operator": "=",
+              "answerBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "measurement-training",
+          "text": "Has a nurse or doctor shown you how to measure your blood pressure at home?",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "linkId": "health-history",
+      "text": "Health history",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "smoking-status",
+          "text": "Do you smoke?",
+          "type": "choice",
+          "required": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "266919005",
+                "display": "Never smoked tobacco"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "8517006",
+                "display": "Ex-smoker"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "77176002",
+                "display": "Smoker"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "conditions",
+          "text": "Has a doctor ever told you that you have any of the following? Select all that apply.",
+          "type": "choice",
+          "required": true,
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "44054006",
+                "display": "Diabetes mellitus type 2"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "709044004",
+                "display": "Chronic kidney disease"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "22298006",
+                "display": "Myocardial infarction"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "230690007",
+                "display": "Cerebrovascular accident"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "260413007",
+                "display": "None"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "family-history",
+          "text": "Does a parent, brother or sister have high blood pressure?",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "linkId": "preferences",
+      "text": "Reminders",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "reminders",
+          "text": "Would you like the app to remind you when it is time to measure your blood pressure?",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "linkId": "reminder-times",
+          "text": "When would you like to be reminded? Select all that apply.",
+          "type": "choice",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "question": "reminders",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ],
+          "answerOption": [
+            {
+              "valueString": "Morning"
+            },
+            {
+              "valueString": "Evening"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
