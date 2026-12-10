@@ -4,6 +4,7 @@ canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient
 resource-status: draft
 computable-name: HypertensionPatient
 expand: 2
+view-modes-selected: snap
 ---
 
 ## {{page-title}}
@@ -16,7 +17,7 @@ expand: 2
 
 <tabs>
 	<tab title="Tree view">
-		{{tree:https://fake-acme.org/fhir/StructureDefinition/ht-lm-patient, snap}}
+		{{tree, view-modes, view-filters}}
 	</tab>
 	<tab title="Detailed Descriptions">
 		{{dict}}

@@ -5,7 +5,8 @@ parent: https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient
 resource-status: draft
 computable-name: HtPatient
 expand: 2
-buttons: yes
+view-modes: yes
+view-filters: yes
 ---
 
 ## {{page-title}}

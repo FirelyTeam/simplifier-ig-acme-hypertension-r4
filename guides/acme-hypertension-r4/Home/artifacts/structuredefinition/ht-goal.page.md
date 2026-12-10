@@ -5,7 +5,8 @@ parent: http://hl7.org/fhir/StructureDefinition/Goal
 resource-status: draft
 computable-name: HtGoal
 expand: 2
-buttons: yes
+view-modes: yes
+view-filters: yes
 ---
 
 ## {{page-title}}

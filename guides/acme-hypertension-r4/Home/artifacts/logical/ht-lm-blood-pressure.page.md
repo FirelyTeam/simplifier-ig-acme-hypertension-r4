@@ -4,6 +4,7 @@ canonical: https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure
 resource-status: draft
 computable-name: BloodPressureReading
 expand: 2
+view-modes-selected: snap
 ---
 
 ## {{page-title}}
@@ -16,7 +17,7 @@ expand: 2
 
 <tabs>
 	<tab title="Tree view">
-		{{tree:https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure, snap}}
+		{{tree, view-modes, view-filters}}
 	</tab>
 	<tab title="Detailed Descriptions">
 		{{dict}}

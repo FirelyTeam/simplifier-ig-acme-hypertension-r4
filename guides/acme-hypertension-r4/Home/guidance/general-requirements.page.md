@@ -73,6 +73,10 @@ The obligations follow from what the actor does with the resource in its Capabil
 | {{pagelink:structuredefinition-ht-care-plan, text:CarePlan}}, {{pagelink:structuredefinition-ht-goal, text:Goal}}, {{pagelink:structuredefinition-ht-medication-request, text:MedicationRequest}} | consumer | producer and consumer |
 | {{pagelink:structuredefinition-ht-patient, text:Patient}}, {{pagelink:structuredefinition-ht-practitioner, text:Practitioner}} | consumer | consumer |
 
+On every profile page, the **obligations** button next to the filter menu shows only the elements with an obligation, for the actors and obligation codes you check. This is what the Patient Application must populate in a blood pressure reading:
+
+{{tree:https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure, view-modes, view-modes-selected: diff, view-filters, view-filters-selected.obligation.actor: ht-patient-app, view-filters-selected.obligation.code: SHALL:populate-if-known}}
+
 ActorDefinition is an R5 resource. In this R4 guide each actor is a Basic resource that conforms to the cross-version ActorDefinition profile of `hl7.fhir.uv.xver-r5.r4`, and the obligations refer to the actors by their ActorDefinition canonical URL.
 
 ## Missing data {#missing-data}

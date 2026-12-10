@@ -42,7 +42,7 @@ GUIDE = next((ROOT / "guides").glob("*/guide.yaml")).parent  # ponytail: one gui
 
 # resource types that get their own artifacts folder; any other resource is shown as an example
 ARTIFACT_TYPES = {"CapabilityStatement", "CodeSystem", "ConceptMap", "MessageDefinition",
-                  "NamingSystem", "SearchParameter", "StructureDefinition", "ValueSet"}
+                  "NamingSystem", "Questionnaire", "SearchParameter", "StructureDefinition", "ValueSet"}
 
 
 def read_toc(folder):
@@ -139,7 +139,9 @@ def build_artifacts(artifacts):
         entries = [{"name": "Index", "filename": "index.page.md"}]
         page = template(folder.name)
         for res in sorted(groups[name], key=lambda r: r["id"]):
-            (folder / f"{res['id']}.page.md").write_text(fill(page, {
+            # a page for one resource type in the folder, e.g. examples.questionnaireresponse.md
+            own = TEMPLATES / f"{folder.name}.{res['resourceType'].lower()}.md"
+            (folder / f"{res['id']}.page.md").write_text(fill(own.read_text(encoding="utf-8") if own.is_file() else page, {
                 "id": res["id"],
                 "url": res.get("url", ""),
                 "folder": folder.name,

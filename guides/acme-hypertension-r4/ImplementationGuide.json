@@ -574,6 +574,18 @@
               ]
             },
             {
+              "nameUrl": "Home/artifacts/questionnaire",
+              "title": "Questionnaire",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/questionnaire/ht-weekly-check-in.page.md",
+                  "title": "ht-weekly-check-in",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
               "nameUrl": "Home/artifacts/structuredefinition",
               "title": "StructureDefinition",
               "generation": "generated",
@@ -745,11 +757,6 @@
                 {
                   "nameUrl": "Home/artifacts/examples/ht-practitioner-smith.page.md",
                   "title": "ht-practitioner-smith",
-                  "generation": "markdown"
-                },
-                {
-                  "nameUrl": "Home/artifacts/examples/ht-weekly-check-in.page.md",
-                  "title": "ht-weekly-check-in",
                   "generation": "markdown"
                 },
                 {

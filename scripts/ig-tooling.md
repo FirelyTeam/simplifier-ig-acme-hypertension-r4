@@ -43,7 +43,7 @@ Create `guides/<url-key>/Home/<section>/<name>.page.md` and run the build. The p
 
 ### Artifact page templates
 
-`scripts/templates/<folder>.md` is the page for one resource and `<folder>.index.md` is the overview of its folder. Resource types without their own template use `default.md` and `default.index.md`. Placeholders filled by the build: `{{ig-var: id}}`, `{{ig-var: url}}`, `{{ig-var: folder}}`, `{{ig-var: reference}}` (`ResourceType/id`) and, in index templates, `{{ig-var: type}}`. Reusable FQL snippets that the templates include with `{{page:...}}` live in `guides/<url-key>/Home/_pagetemplates/`. Folders that start with `_` hold such fragments: the build keeps them out of the TOC.
+`scripts/templates/<folder>.md` is the page for one resource and `<folder>.index.md` is the overview of its folder. Resource types without their own template use `default.md` and `default.index.md`. `<folder>.<resourcetype>.md` is the page for one resource type in a folder, such as `examples.questionnaireresponse.md`. Placeholders filled by the build: `{{ig-var: id}}`, `{{ig-var: url}}`, `{{ig-var: folder}}`, `{{ig-var: reference}}` (`ResourceType/id`) and, in index templates, `{{ig-var: type}}`. Reusable FQL snippets that the templates include with `{{page:...}}` live in `guides/<url-key>/Home/_pagetemplates/`. Folders that start with `_` hold such fragments: the build keeps them out of the TOC.
 
 ### Folder structure
 
