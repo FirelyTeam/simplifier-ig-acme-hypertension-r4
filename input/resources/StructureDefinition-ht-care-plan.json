@@ -24,6 +24,19 @@
   "differential": {
     "element": [
       {
+        "id": "CarePlan",
+        "path": "CarePlan",
+        "constraint": [
+          {
+            "key": "ht-cp-1",
+            "severity": "warning",
+            "human": "An active CarePlan should have a start date for its period.",
+            "expression": "status = 'active' implies period.start.exists()",
+            "source": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+          }
+        ]
+      },
+      {
         "id": "CarePlan.identifier",
         "path": "CarePlan.identifier",
         "extension": [

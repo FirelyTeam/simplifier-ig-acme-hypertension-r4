@@ -4,6 +4,15 @@ topic: change-log
 
 ## Change log
 
+### 1.2.0 (2026-12-10)
+
+Four profiles have new invariants. They are warnings, so every instance that was valid stays valid.
+
+- Hypertension Monitoring Blood Pressure: the systolic value should be higher than the diastolic value (`ht-bp-1`).
+- Antihypertensive Medication Request: an active request should have a dosage instruction (`ht-medreq-1`).
+- Hypertension Treatment Goal: an active goal should have a target with a due date or duration (`ht-goal-1`).
+- Hypertension Management Plan: an active plan should have a start date (`ht-cp-1`).
+
 ### 1.1.0 (2026-12-10)
 
 Changes to the guide; the profiles and terminology are unchanged.

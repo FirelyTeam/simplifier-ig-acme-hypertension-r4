@@ -24,6 +24,19 @@
   "differential": {
     "element": [
       {
+        "id": "MedicationRequest",
+        "path": "MedicationRequest",
+        "constraint": [
+          {
+            "key": "ht-medreq-1",
+            "severity": "warning",
+            "human": "An active MedicationRequest should have a dosage instruction, so that the patient app can show the patient how to take the medication.",
+            "expression": "status = 'active' implies dosageInstruction.exists()",
+            "source": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+          }
+        ]
+      },
+      {
         "id": "MedicationRequest.intent",
         "path": "MedicationRequest.intent",
         "extension": [
