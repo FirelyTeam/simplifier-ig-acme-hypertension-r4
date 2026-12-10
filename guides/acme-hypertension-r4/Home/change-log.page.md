@@ -4,9 +4,7 @@ topic: change-log
 
 ## Change log
 
-### Unreleased
-
-<!-- Add the changes for the next version here. -->
+### 1.2.0 (2026-12-10)
 
 Four profiles have new invariants. They are warnings, so every instance that was valid stays valid.
 
