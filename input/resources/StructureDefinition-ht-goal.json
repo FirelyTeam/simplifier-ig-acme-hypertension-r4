@@ -24,6 +24,19 @@
   "differential": {
     "element": [
       {
+        "id": "Goal",
+        "path": "Goal",
+        "constraint": [
+          {
+            "key": "ht-goal-1",
+            "severity": "warning",
+            "human": "An active Goal should have a target with a due date or duration, so that progress can be reviewed against it.",
+            "expression": "lifecycleStatus = 'active' implies target.due.exists()",
+            "source": "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+          }
+        ]
+      },
+      {
         "id": "Goal.lifecycleStatus",
         "path": "Goal.lifecycleStatus",
         "extension": [

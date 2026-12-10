@@ -24,6 +24,19 @@
   "differential": {
     "element": [
       {
+        "id": "Observation",
+        "path": "Observation",
+        "constraint": [
+          {
+            "key": "ht-bp-1",
+            "severity": "warning",
+            "human": "The systolic blood pressure should be higher than the diastolic blood pressure. A reading where it is not is most likely a measurement or entry error.",
+            "expression": "(component.where(code.coding.where(system = 'http://loinc.org' and code = '8480-6').exists()).value.ofType(Quantity).value.exists() and component.where(code.coding.where(system = 'http://loinc.org' and code = '8462-4').exists()).value.ofType(Quantity).value.exists()) implies component.where(code.coding.where(system = 'http://loinc.org' and code = '8480-6').exists()).value.ofType(Quantity).value.first() > component.where(code.coding.where(system = 'http://loinc.org' and code = '8462-4').exists()).value.ofType(Quantity).value.first()",
+            "source": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+          }
+        ]
+      },
+      {
         "id": "Observation.status",
         "path": "Observation.status",
         "extension": [
