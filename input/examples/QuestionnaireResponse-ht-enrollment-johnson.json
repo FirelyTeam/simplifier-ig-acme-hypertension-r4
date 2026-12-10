@@ -1,0 +1,124 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "ht-enrollment-johnson",
+  "basedOn": [
+    {
+      "reference": "CarePlan/ht-care-plan-hypertension-management",
+      "display": "Remote Hypertension Monitoring Care Plan"
+    }
+  ],
+  "questionnaire": "https://fake-acme.org/fhir/Questionnaire/ht-enrollment",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/ht-patient-johnson",
+    "display": "Sarah Marie Johnson"
+  },
+  "authored": "2024-11-01T15:20:00-05:00",
+  "author": {
+    "reference": "Patient/ht-patient-johnson",
+    "display": "Sarah Marie Johnson"
+  },
+  "item": [
+    {
+      "linkId": "monitor",
+      "text": "Home blood pressure monitor",
+      "item": [
+        {
+          "linkId": "has-monitor",
+          "text": "Do you have an automatic blood pressure monitor at home?",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "monitor-type",
+          "text": "Where does the cuff of your monitor go?",
+          "answer": [
+            {
+              "valueString": "Upper arm"
+            }
+          ]
+        },
+        {
+          "linkId": "measurement-training",
+          "text": "Has a nurse or doctor shown you how to measure your blood pressure at home?",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "health-history",
+      "text": "Health history",
+      "item": [
+        {
+          "linkId": "smoking-status",
+          "text": "Do you smoke?",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "8517006",
+                "display": "Ex-smoker"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "conditions",
+          "text": "Has a doctor ever told you that you have any of the following? Select all that apply.",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "260413007",
+                "display": "None"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "family-history",
+          "text": "Does a parent, brother or sister have high blood pressure?",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "preferences",
+      "text": "Reminders",
+      "item": [
+        {
+          "linkId": "reminders",
+          "text": "Would you like the app to remind you when it is time to measure your blood pressure?",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "reminder-times",
+          "text": "When would you like to be reminded? Select all that apply.",
+          "answer": [
+            {
+              "valueString": "Morning"
+            },
+            {
+              "valueString": "Evening"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2102,6 +2102,31 @@ h3 { font-size: 17px; }
     border-radius: 2px;
 }
 
+/* --- Versions banner ({{ dynamic:versions-banner }}): shaped like the publish box, coloured per state.
+       Simplifier's own colours are in styles/dependencies/common/main.min.css. --- */
+.simplifier-dynamic-content.versions-banner.preview,
+.simplifier-dynamic-content.versions-banner.latest,
+.simplifier-dynamic-content.versions-banner.not-latest {
+    border: none;
+    border-left: 4px solid var(--acme-cyan);
+    border-radius: 2px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    min-height: 0;
+    color: var(--acme-text);
+    background-color: #eaf7fb;
+}
+
+.simplifier-dynamic-content.versions-banner.latest {
+    border-left-color: var(--acme-navy);
+    background-color: var(--acme-paper);
+}
+
+.simplifier-dynamic-content.versions-banner.not-latest {
+    border-left-color: var(--acme-red);
+    background-color: var(--stu-note-background-color);
+}
+
 /* --- Footer --- */
 #segment-footer > .container .inner-wrapper { padding: 28px 20px; }
 

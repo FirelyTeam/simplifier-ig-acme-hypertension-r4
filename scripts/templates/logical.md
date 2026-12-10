@@ -4,6 +4,7 @@ canonical: {{ig-var: url }}
 resource-status: {{ig-var: status }}
 computable-name: {{ig-var: name }}
 expand: 2
+view-modes-selected: snap
 ---
 
 ## {{page-title}}
@@ -16,7 +17,7 @@ expand: 2
 
 <tabs>
 	<tab title="Tree view">
-		{{tree:{{ig-var: url }}, snap}}
+		{{tree, view-modes, view-filters}}
 	</tab>
 	<tab title="Detailed Descriptions">
 		{{dict}}

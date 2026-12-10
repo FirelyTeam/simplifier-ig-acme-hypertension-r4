@@ -2,7 +2,7 @@
   "resourceType": "ImplementationGuide",
   "id": "acme.hypertension.r4",
   "url": "https://fake-acme.org/fhir/ImplementationGuide/acme.hypertension.r4",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "ACMEHypertensionRemotePatientMonitoringIG",
   "title": "ACME Hypertension Remote Patient Monitoring IG",
   "status": "draft",
@@ -47,6 +47,14 @@
         },
         "name": "ACME Antihypertensive Medications",
         "description": "A code system defining antihypertensive medications used in the ACME remote patient monitoring program for hypertension. This code system includes common blood pressure-lowering medications across multiple drug classes including ACE inhibitors, calcium channel blockers, angiotensin receptor blockers, beta blockers, and diuretics. Each code represents a specific medication with its therapeutic class and typical dosing information.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Questionnaire/ht-enrollment"
+        },
+        "name": "Hypertension Monitoring Enrollment",
+        "description": "One-time intake for patients who join the hypertension remote monitoring program, covering the home blood pressure monitor, health history and reminder preferences. Patients complete it in the patient app when they enroll; the care team uses it to set up monitoring and the care plan.",
         "exampleBoolean": false
       },
       {
@@ -397,6 +405,14 @@
       },
       {
         "reference": {
+          "reference": "QuestionnaireResponse/ht-enrollment-johnson"
+        },
+        "name": "Ht Enrollment Johnson",
+        "description": "QuestionnaireResponse for Sarah Marie Johnson",
+        "exampleBoolean": true
+      },
+      {
+        "reference": {
           "reference": "QuestionnaireResponse/ht-weekly-check-in-williams-mar09"
         },
         "name": "Ht Weekly Check In Williams Mar09",
@@ -574,6 +590,23 @@
               ]
             },
             {
+              "nameUrl": "Home/artifacts/questionnaire",
+              "title": "Questionnaire",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/questionnaire/ht-enrollment.page.md",
+                  "title": "ht-enrollment",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/questionnaire/ht-weekly-check-in.page.md",
+                  "title": "ht-weekly-check-in",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
               "nameUrl": "Home/artifacts/structuredefinition",
               "title": "StructureDefinition",
               "generation": "generated",
@@ -703,6 +736,11 @@
                   "generation": "markdown"
                 },
                 {
+                  "nameUrl": "Home/artifacts/examples/ht-enrollment-johnson.page.md",
+                  "title": "ht-enrollment-johnson",
+                  "generation": "markdown"
+                },
+                {
                   "nameUrl": "Home/artifacts/examples/ht-goal-bp-target.page.md",
                   "title": "ht-goal-bp-target",
                   "generation": "markdown"
@@ -745,11 +783,6 @@
                 {
                   "nameUrl": "Home/artifacts/examples/ht-practitioner-smith.page.md",
                   "title": "ht-practitioner-smith",
-                  "generation": "markdown"
-                },
-                {
-                  "nameUrl": "Home/artifacts/examples/ht-weekly-check-in.page.md",
-                  "title": "ht-weekly-check-in",
                   "generation": "markdown"
                 },
                 {

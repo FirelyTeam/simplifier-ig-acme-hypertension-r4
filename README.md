@@ -22,7 +22,7 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 | Terminology | CodeSystem and ValueSets for antihypertensive medications, blood pressure methods, hypertensive disorders and management goals |
 | CapabilityStatements | The patient app and the practitioner app |
 | Actors and obligations | ActorDefinitions for both apps (in FSH, as R4 `Basic` resources via `hl7.fhir.uv.xver-r5.r4`), with obligations on every profiled element |
-| Questionnaire | Weekly check-in |
+| Questionnaires | Enrollment and weekly check-in |
 | Examples | Two complete patient scenarios with observations, care plans, goals and medication |
 
 The guide also describes the API interactions of the patient device and the practitioner app (`guides/acme-hypertension-r4/Home/specification/`).

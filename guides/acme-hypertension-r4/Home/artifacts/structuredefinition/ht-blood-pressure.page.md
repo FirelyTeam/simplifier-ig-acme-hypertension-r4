@@ -5,7 +5,8 @@ parent: http://hl7.org/fhir/StructureDefinition/bp
 resource-status: draft
 computable-name: HtBloodPressure
 expand: 2
-buttons: yes
+view-modes: yes
+view-filters: yes
 ---
 
 ## {{page-title}}

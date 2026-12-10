@@ -5,7 +5,8 @@ parent: {{ig-var: parent }}
 resource-status: {{ig-var: status }}
 computable-name: {{ig-var: name }}
 expand: 2
-buttons: yes
+view-modes: yes
+view-filters: yes
 ---
 
 ## {{page-title}}

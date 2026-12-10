@@ -10,6 +10,8 @@
   filename: conceptmap
 - name: Logical
   filename: logical
+- name: Questionnaire
+  filename: questionnaire
 - name: StructureDefinition
   filename: structuredefinition
 - name: ValueSet

@@ -83,6 +83,8 @@
             <div class="row">
                 <div class="inner-wrapper">
                     <div class="col-12">
+                        <!-- Published versions: an older version links to the latest one; the live guide says it is a preview -->
+                        {{ dynamic:versions-banner }}
                         <p id="publish-box">{{variable:publish-box}}</p>
                         {{ page }}
                     </div>

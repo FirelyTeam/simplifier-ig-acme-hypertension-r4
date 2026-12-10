@@ -1,6 +1,6 @@
 title: ACME Hypertension Remote Patient Monitoring IG
 description: The Implementation Guide for remote patient monitoring of hypertension in FHIR R4
-version: 1.0.1
+version: 1.1.0
 style-root: project
 style-name: custom
 numbered-headings: false

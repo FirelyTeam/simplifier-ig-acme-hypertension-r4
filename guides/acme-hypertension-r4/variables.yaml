@@ -11,3 +11,18 @@ publisher-name: ACME
 publisher-url: https://fake-acme.org
 publish-box: ACME is a fictional organisation. This guide is an example of a Simplifier project and is not meant for real-world implementation.
 
+
+# Filters of our own in the filter menu of every profile tree, Detailed Descriptions and Table
+custom-view-filters:
+  required:
+    expression: "binding.strength = 'required'"
+    name: required binding
+    description: Elements bound to a value set with required strength
+  fixedvalue:
+    expression: "(fixed | pattern).exists()"
+    name: fixed value
+    description: Elements with a fixed value or a pattern
+  logicalmodel:
+    expression: "mapping.where(identity.startsWith('ht-lm-')).exists()"
+    name: in logical model
+    description: Elements mapped to one of this guide's logical models

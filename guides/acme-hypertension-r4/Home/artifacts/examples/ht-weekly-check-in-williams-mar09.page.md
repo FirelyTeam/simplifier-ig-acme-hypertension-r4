@@ -6,5 +6,10 @@ expand: yes
 
 ## {{page-title}}
 
-{{page:Resource-View-Example}}
+### Response
 
+{{form, buttons}}
+
+### Formal views
+
+{{page:Resource-View-Example}}

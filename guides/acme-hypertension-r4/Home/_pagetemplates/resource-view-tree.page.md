@@ -11,6 +11,9 @@ topic: resource-view-tree
     <tab title="Detailed Descriptions">
         {{dict}}
     </tab>
+    <tab title="Table">
+        {{table}}
+    </tab>
     <tab title="XML">
         {{xml}}
     </tab>

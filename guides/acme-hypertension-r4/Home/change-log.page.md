@@ -4,6 +4,17 @@ topic: change-log
 
 ## Change log
 
+### 1.1.0 (2026-12-10)
+
+Changes to the guide; the profiles and terminology are unchanged.
+
+- New enrollment Questionnaire, which patients complete in the patient app when they join the program: their home blood pressure monitor, health history and reminder preferences. Sarah Johnson's enrollment is the new example response.
+- Profile pages have a filter menu on the tree, the detailed descriptions and a new Table tab: show only the must support, mandatory or bound elements, or use this guide's own filters for required bindings, fixed values and elements in a logical model.
+- The obligations filter shows what each actor has to do with each element. General Requirements has an example for the Patient Application.
+- Logical models have the view buttons and the filter menu as well.
+- The weekly check-in Questionnaire has its own page under Artifacts, where you can try it out as a form and see the tree of its items. Its example response shows as the filled-in form.
+- Published versions of the guide show a banner: an older version links to the latest one, and the live guide says it is a preview.
+
 ### 1.0.1 (2026-12-09)
 
 Fixes to the guide; the profiles, terminology and examples are unchanged.
