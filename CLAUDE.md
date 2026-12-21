@@ -8,6 +8,7 @@ ACME Hypertension Remote Patient Monitoring IG: a public example Simplifier proj
 ./scripts/build.ps1          # SUSHI -> scripts/build_ig.py -> fhir restore -> fhir check custom
 ./scripts/build.ps1 -Sync    # ... then fhir project sync (only when asked: it updates the live guide)
 python scripts/build_ig.py   # regenerate the guide only
+python scripts/build_maps.py # compile input/maps/*.map and run them on their samples (Java; before the build)
 python scripts/set_version.py --check
 ```
 
@@ -20,6 +21,7 @@ QC must end with 0 errors. Warnings are reported but don't fail the build. `fhir
 | `input/resources/`: profiles, terminology, CapabilityStatements, Questionnaire (JSON) | `fsh-generated/`: SUSHI output |
 | `input/examples/`: example instances | `guides/acme-hypertension-r4/Home/artifacts/`: wiped and rebuilt from `scripts/templates/` |
 | `input/fsh/`: logical models, ConceptMaps, ActorDefinitions (FSH) | `guides/acme-hypertension-r4/ImplementationGuide.json` |
+| `input/maps/`: StructureMaps in FML (`<id>.map`) and their sample source (`<id>.json`) | `input/resources/StructureMap-*.json` and `input/examples/*-result.json`: `build_maps.py` output |
 | `guides/acme-hypertension-r4/Home/**/*.page.md`, `guide.yaml`, `variables.yaml`, `styles/` | The profile diagram, actor requirements and in-page TOCs that `build_ig.py` writes into pages |
 | `toc.yaml`: order and names (the build only adds and drops entries) | |
 | `scripts/templates/`: the artifact pages | |

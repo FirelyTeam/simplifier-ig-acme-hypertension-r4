@@ -123,6 +123,22 @@
       },
       {
         "reference": {
+          "reference": "StructureMap/ht-sm-blood-pressure"
+        },
+        "name": "Map: BloodPressureReading to HtBloodPressure",
+        "description": "Transforms a blood pressure reading in the shape of the BloodPressureReading logical model, as a home monitor or device platform sends it, into an Observation that conforms to HtBloodPressure.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureMap/ht-sm-management-plan"
+        },
+        "name": "Map: HypertensionManagementPlan to a transaction Bundle",
+        "description": "Transforms a management plan in the shape of the HypertensionManagementPlan logical model, as an EHR exports it, into a transaction Bundle: an HtCarePlan, an HtGoal per goal and an HtMedicationRequest per medication. The care plan refers to the goals and medication requests by their entries' urn:uuid, which the server replaces with the ids it assigns.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "ValueSet/ht-antihypertensive-medications"
         },
         "name": "Antihypertensive Medications",
@@ -249,6 +265,13 @@
       },
       {
         "reference": {
+          "reference": "Bundle/ht-sm-management-plan-result"
+        },
+        "name": "Ht Sm Management Plan Result",
+        "exampleBoolean": true
+      },
+      {
+        "reference": {
           "reference": "CarePlan/ht-care-plan-hypertension-management"
         },
         "name": "Remote Hypertension Monitoring Care Plan",
@@ -372,6 +395,14 @@
           "reference": "Observation/ht-blood-pressure-williams-home-mar10"
         },
         "name": "Ht Blood Pressure Williams Home Mar10",
+        "description": "Observation for Robert James Williams",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+      },
+      {
+        "reference": {
+          "reference": "Observation/ht-sm-blood-pressure-result"
+        },
+        "name": "Ht Sm Blood Pressure Result",
         "description": "Observation for Robert James Williams",
         "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
       },
@@ -649,6 +680,23 @@
               ]
             },
             {
+              "nameUrl": "Home/artifacts/structuremap",
+              "title": "StructureMap",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/structuremap/ht-sm-blood-pressure.page.md",
+                  "title": "ht-sm-blood-pressure",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuremap/ht-sm-management-plan.page.md",
+                  "title": "ht-sm-management-plan",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
               "nameUrl": "Home/artifacts/valueset",
               "title": "ValueSet",
               "generation": "generated",
@@ -783,6 +831,16 @@
                 {
                   "nameUrl": "Home/artifacts/examples/ht-practitioner-smith.page.md",
                   "title": "ht-practitioner-smith",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-sm-blood-pressure-result.page.md",
+                  "title": "ht-sm-blood-pressure-result",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/ht-sm-management-plan-result.page.md",
+                  "title": "ht-sm-management-plan-result",
                   "generation": "markdown"
                 },
                 {

@@ -37,6 +37,15 @@ python scripts/build_ig.py
 > python scripts/build_ig.py
 > ```
 
+### StructureMaps
+
+`input/maps/<id>.map` is a map in the FHIR Mapping Language, and `input/maps/<id>.json` a sample source for it: JSON in the shape of a logical model, with the logical model's canonical URL as `resourceType`. `python scripts/build_maps.py` uses the HL7 Java validator (it needs Java and downloads the validator the first time) to
+
+- compile each map to `input/resources/StructureMap-<id>.json`. R4 FML has no syntax for metadata, so the script takes it from the map's `/// key = "value"` lines,
+- transform the sample into `input/examples/<ResourceType>-<id>-result.json`, which the QC validates like any other example.
+
+Run it after changing a map or a sample, and before the build. It takes a few minutes. The validator keeps its own FHIR package cache in the system temp folder, because it would empty `~/.fhir/packages` that Firely Terminal uses. `input/maps/` is not uploaded to Simplifier (`.simplifierupload`).
+
 ### Adding a page
 
 Create `guides/<url-key>/Home/<section>/<name>.page.md` and run the build. The page is added to the end of that folder's `toc.yaml` under a name made from the file name; move or rename the entry there if you like. A new folder with pages becomes a new menu item.
