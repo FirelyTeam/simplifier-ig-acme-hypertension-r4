@@ -10,6 +10,8 @@
     - "!validator/**"
     - "!fhirpkg.lock.json"
     - "!fsh-generated/data/**"
+    # The sources of the StructureMaps: FML and sample JSON in the shape of a logical model, not FHIR
+    - "!input/maps/**"
     - "!**/bin/**"
 
 # Validate in four passes, so each kind of resource gets its own suppressions
@@ -110,7 +112,7 @@
   error: https://fake-acme.org/fhir/qa/errors|url-unique
   status: "Checking if all resources have a unique url"
   category: Resource
-  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap).exists()
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap or StructureMap).exists()
   unique: url
   # custom error messages for unique checks do not work.
  
@@ -118,7 +120,7 @@
   error: https://fake-acme.org/fhir/qa/errors|url-starts-with-correct-base
   status: "Checking if all resources have a canonical URL that start with the correct base"
   category: Resource
-  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap).exists()
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or ConceptMap or StructureMap).exists()
   predicate: url.exists() and url.startsWith('https://fake-acme.org/fhir/')
   error-message: "Resource canonical URL doesn't start with 'https://fake-acme.org/fhir/'"  
   
@@ -127,7 +129,7 @@
   error-message: "Resource does not have a name"
   status: "Checking if all conformance resources contain a name"
   category: Resource
-  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap or StructureMap).exists()
   predicate: name.exists()
  
 - name: name-format-starts-with
@@ -151,7 +153,7 @@
   error-message: "Resource does not contain a description" 
   category: Resource
   status: "Checking if resource contain a description"
-  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap or StructureMap).exists()
   predicate: description.exists()
  
 - name: publisher-filled
@@ -159,7 +161,7 @@
   error-message: "Incorrect publisher info, should be 'ACME'" 
   category: Resource
   status: "Checking if all resources have 'ACME' as publisher"
-  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
+  filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap or StructureMap).exists()
   predicate: publisher.exists() and publisher = 'ACME'
  
 - name: abstract-false
@@ -174,7 +176,7 @@
   error-message: "Example resource does not claim conformance to a profile" 
   status: "Checking if example has a meta.profile"
   category: example
-  filter: (NamingSystem or ConceptMap or Questionnaire).exists().not()
+  filter: (NamingSystem or ConceptMap or Questionnaire or StructureMap).exists().not()
   files: 
     - fsh-generated/resources/**
     - input/resources/**

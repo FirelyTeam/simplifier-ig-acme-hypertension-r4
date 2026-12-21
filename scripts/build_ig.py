@@ -42,7 +42,8 @@ GUIDE = next((ROOT / "guides").glob("*/guide.yaml")).parent  # ponytail: one gui
 
 # resource types that get their own artifacts folder; any other resource is shown as an example
 ARTIFACT_TYPES = {"CapabilityStatement", "CodeSystem", "ConceptMap", "MessageDefinition",
-                  "NamingSystem", "Questionnaire", "SearchParameter", "StructureDefinition", "ValueSet"}
+                  "NamingSystem", "Questionnaire", "SearchParameter", "StructureDefinition", "StructureMap",
+                  "ValueSet"}
 
 
 def read_toc(folder):
@@ -72,6 +73,10 @@ def load_resources(*folders):
             if res.get("resourceType") and res.get("id"):
                 seen.setdefault((res["resourceType"], res["id"]), res)
     return list(seen.values())
+
+
+def read_text(path):
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
 def fill(template, variables):
@@ -153,6 +158,8 @@ def build_artifacts(artifacts):
                 "name": res.get("name", ""),
                 "description": text_of(res.get("description")) or "",
                 "base-type": res.get("type", ""),
+                # a StructureMap's sample source, see scripts/build_maps.py
+                "map-source": read_text(INPUT / "maps" / f"{res['id']}.json").strip(),
                 **extension_vars(res),
             }), encoding="utf-8")
             entries.append({"name": res["id"], "filename": f"{res['id']}.page.md"})

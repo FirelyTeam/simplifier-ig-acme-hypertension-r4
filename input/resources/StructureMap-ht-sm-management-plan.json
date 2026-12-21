@@ -1,0 +1,1406 @@
+{
+  "resourceType": "StructureMap",
+  "id": "ht-sm-management-plan",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><pre>/// url = \"https://fake-acme.org/fhir/StructureMap/ht-sm-management-plan\"\n/// name = \"HtSmManagementPlan\"\n/// title = \"Map: HypertensionManagementPlan to a transaction Bundle\"\n/// status = \"draft\"\n/// publisher = \"ACME\"\n/// description = \"Transforms a management plan in the shape of the HypertensionManagementPlan logical model, as an EHR exports it, into a transaction Bundle: an HtCarePlan, an HtGoal per goal and an HtMedicationRequest per medication. The care plan refers to the goals and medication requests by their entries' urn:uuid, which the server replaces with the ids it assigns.\"\n\nuses \"https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan\" alias ManagementPlan as source\nuses \"http://hl7.org/fhir/StructureDefinition/Bundle\" alias Bundle as target\nuses \"http://hl7.org/fhir/StructureDefinition/CarePlan\" alias CarePlan as target\nuses \"http://hl7.org/fhir/StructureDefinition/Goal\" alias Goal as target\nuses \"http://hl7.org/fhir/StructureDefinition/MedicationRequest\" alias MedicationRequest as target\n\ngroup ManagementPlan(source src : ManagementPlan, target bundle : Bundle) {\n  src -&gt; bundle.type = 'transaction' \"type\";\n  src -&gt; bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),\n         entry.resource = create('CarePlan') as plan,\n         entry.request as request, request.method = 'POST', request.url = 'CarePlan'\n         then CarePlan(src, plan, bundle) \"carePlan\";\n}\n\ngroup CarePlan(source src : ManagementPlan, target plan : CarePlan, target bundle : Bundle) {\n  src -&gt; plan.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-care-plan' \"profile\";\n  src.identifier as identifier -&gt; plan.identifier = identifier \"identifier\";\n  src.status as status -&gt; plan.status = status \"status\";\n  // Not in the logical model: a management plan is always a plan\n  src -&gt; plan.intent = 'plan' \"intent\";\n  src.category as category -&gt; plan.category = category \"category\";\n  src.patient as patient -&gt; plan.subject = patient \"subject\";\n  src.period as period -&gt; plan.period = period \"period\";\n  src.created as created -&gt; plan.created = created \"created\";\n  src.author as author -&gt; plan.author = author \"author\";\n  src.condition as condition -&gt; plan.addresses = condition \"addresses\";\n  // Each goal becomes a Goal entry that CarePlan.goal refers to\n  src.goal as goal -&gt; bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),\n         entry.resource = create('Goal') as tgtGoal,\n         entry.request as request, request.method = 'POST', request.url = 'Goal',\n         plan.goal as reference, reference.reference = append('urn:uuid:', uid) then {\n    goal.description as description then {\n      description.text as text -&gt; reference.display = text \"display\";\n    } \"description\";\n    goal then Goal(src, goal, tgtGoal) \"fill\";\n  } \"goal\";\n  // Each medication becomes a MedicationRequest entry that a CarePlan activity refers to\n  src.medication as medication -&gt; bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),\n         entry.resource = create('MedicationRequest') as request,\n         entry.request as entryRequest, entryRequest.method = 'POST', entryRequest.url = 'MedicationRequest',\n         plan.activity as activity, activity.reference as reference, reference.reference = append('urn:uuid:', uid) then {\n    medication.code as code then {\n      code.text as text -&gt; reference.display = text \"display\";\n    } \"code\";\n    medication then MedicationRequest(src, medication, request) \"fill\";\n  } \"medication\";\n  src.activity as srcActivity -&gt; plan.activity as activity, activity.detail as detail then {\n    srcActivity.code as code -&gt; detail.code = code \"code\";\n    srcActivity.status as status -&gt; detail.status = status \"status\";\n    srcActivity.description as description -&gt; detail.description = description \"description\";\n  } \"activity\";\n}\n\ngroup Goal(source src : ManagementPlan, source goal, target tgt : Goal) {\n  src -&gt; tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-goal' \"profile\";\n  goal.lifecycleStatus as status -&gt; tgt.lifecycleStatus = status \"lifecycleStatus\";\n  goal.description as description -&gt; tgt.description = description \"description\";\n  // The plan's patient is the subject of each goal\n  src.patient as patient -&gt; tgt.subject = patient \"subject\";\n  goal.target as target -&gt; tgt.target as tgtTarget then {\n    target.measure as measure -&gt; tgtTarget.measure = measure \"measure\";\n    target.detailQuantity as quantity -&gt; tgtTarget.detail = quantity \"detail\";\n    target.dueDate as due -&gt; tgtTarget.due = due \"due\";\n  } \"target\";\n  goal.statusDate as statusDate -&gt; tgt.statusDate = statusDate \"statusDate\";\n  goal.expressedBy as expressedBy -&gt; tgt.expressedBy = expressedBy \"expressedBy\";\n}\n\ngroup MedicationRequest(source src : ManagementPlan, source medication, target tgt : MedicationRequest) {\n  src -&gt; tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-medication-request' \"profile\";\n  // Not in the logical model: a medication in the plan is taken to be active\n  src -&gt; tgt.status = 'active' \"status\";\n  medication.intent as intent -&gt; tgt.intent = intent \"intent\";\n  medication.code as code -&gt; tgt.medication = code \"medication\";\n  // The plan's patient is the subject of each medication request\n  src.patient as patient -&gt; tgt.subject = patient \"subject\";\n  medication.authoredOn as authoredOn -&gt; tgt.authoredOn = authoredOn \"authoredOn\";\n  medication.requester as requester -&gt; tgt.requester = requester \"requester\";\n  medication.reason as reason -&gt; tgt.reasonReference = reason \"reason\";\n  medication.dosageInstruction as dosage -&gt; tgt.dosageInstruction as tgtDosage then {\n    dosage.text as text -&gt; tgtDosage.text = text \"text\";\n    dosage.timing as timing -&gt; tgtDosage.timing = timing \"timing\";\n    dosage.route as route -&gt; tgtDosage.route = route \"route\";\n    dosage.dose as dose -&gt; tgtDosage.doseAndRate as doseAndRate, doseAndRate.dose = dose \"dose\";\n  } \"dosageInstruction\";\n}\n</pre></div>"
+  },
+  "url": "https://fake-acme.org/fhir/StructureMap/ht-sm-management-plan",
+  "name": "HtSmManagementPlan",
+  "title": "Map: HypertensionManagementPlan to a transaction Bundle",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Transforms a management plan in the shape of the HypertensionManagementPlan logical model, as an EHR exports it, into a transaction Bundle: an HtCarePlan, an HtGoal per goal and an HtMedicationRequest per medication. The care plan refers to the goals and medication requests by their entries' urn:uuid, which the server replaces with the ids it assigns.",
+  "structure": [
+    {
+      "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan",
+      "mode": "source",
+      "alias": "ManagementPlan"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Bundle",
+      "mode": "target",
+      "alias": "Bundle"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/CarePlan",
+      "mode": "target",
+      "alias": "CarePlan"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Goal",
+      "mode": "target",
+      "alias": "Goal"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/MedicationRequest",
+      "mode": "target",
+      "alias": "MedicationRequest"
+    }
+  ],
+  "group": [
+    {
+      "name": "ManagementPlan",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "ManagementPlan",
+          "mode": "source"
+        },
+        {
+          "name": "bundle",
+          "type": "Bundle",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "type",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "bundle",
+              "contextType": "variable",
+              "element": "type",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "transaction"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carePlan",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "bundle",
+              "contextType": "variable",
+              "element": "entry",
+              "variable": "entry"
+            },
+            {
+              "contextType": "variable",
+              "variable": "uid",
+              "transform": "uuid"
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "fullUrl",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "urn:uuid:"
+                },
+                {
+                  "valueId": "uid"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "resource",
+              "variable": "plan",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "CarePlan"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "request",
+              "variable": "request"
+            },
+            {
+              "context": "request",
+              "contextType": "variable",
+              "element": "method",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "POST"
+                }
+              ]
+            },
+            {
+              "context": "request",
+              "contextType": "variable",
+              "element": "url",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "CarePlan"
+                }
+              ]
+            }
+          ],
+          "dependent": [
+            {
+              "name": "CarePlan",
+              "variable": [
+                "src",
+                "plan",
+                "bundle"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarePlan",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "ManagementPlan",
+          "mode": "source"
+        },
+        {
+          "name": "plan",
+          "type": "CarePlan",
+          "mode": "target"
+        },
+        {
+          "name": "bundle",
+          "type": "Bundle",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "profile",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "meta",
+              "variable": "meta"
+            },
+            {
+              "context": "meta",
+              "contextType": "variable",
+              "element": "profile",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "identifier",
+          "source": [
+            {
+              "context": "src",
+              "element": "identifier",
+              "variable": "identifier"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "identifier",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "identifier"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "source": [
+            {
+              "context": "src",
+              "element": "status",
+              "variable": "status"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "status",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "status"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "intent",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "plan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "source": [
+            {
+              "context": "src",
+              "element": "category",
+              "variable": "category"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "category",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "category"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subject",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient",
+              "variable": "patient"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "subject",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "patient"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "period",
+          "source": [
+            {
+              "context": "src",
+              "element": "period",
+              "variable": "period"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "period",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "period"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "created",
+          "source": [
+            {
+              "context": "src",
+              "element": "created",
+              "variable": "created"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "created",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "created"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "author",
+          "source": [
+            {
+              "context": "src",
+              "element": "author",
+              "variable": "author"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "author",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "author"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "addresses",
+          "source": [
+            {
+              "context": "src",
+              "element": "condition",
+              "variable": "condition"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "addresses",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "condition"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "goal",
+          "source": [
+            {
+              "context": "src",
+              "element": "goal",
+              "variable": "goal"
+            }
+          ],
+          "target": [
+            {
+              "context": "bundle",
+              "contextType": "variable",
+              "element": "entry",
+              "variable": "entry"
+            },
+            {
+              "contextType": "variable",
+              "variable": "uid",
+              "transform": "uuid"
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "fullUrl",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "urn:uuid:"
+                },
+                {
+                  "valueId": "uid"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "resource",
+              "variable": "tgtGoal",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Goal"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "request",
+              "variable": "request"
+            },
+            {
+              "context": "request",
+              "contextType": "variable",
+              "element": "method",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "POST"
+                }
+              ]
+            },
+            {
+              "context": "request",
+              "contextType": "variable",
+              "element": "url",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Goal"
+                }
+              ]
+            },
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "goal",
+              "variable": "reference"
+            },
+            {
+              "context": "reference",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "urn:uuid:"
+                },
+                {
+                  "valueId": "uid"
+                }
+              ]
+            }
+          ],
+          "rule": [
+            {
+              "name": "description",
+              "source": [
+                {
+                  "context": "goal",
+                  "element": "description",
+                  "variable": "description"
+                }
+              ],
+              "rule": [
+                {
+                  "name": "display",
+                  "source": [
+                    {
+                      "context": "description",
+                      "element": "text",
+                      "variable": "text"
+                    }
+                  ],
+                  "target": [
+                    {
+                      "context": "reference",
+                      "contextType": "variable",
+                      "element": "display",
+                      "transform": "copy",
+                      "parameter": [
+                        {
+                          "valueId": "text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "fill",
+              "source": [
+                {
+                  "context": "goal"
+                }
+              ],
+              "dependent": [
+                {
+                  "name": "Goal",
+                  "variable": [
+                    "src",
+                    "goal",
+                    "tgtGoal"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "medication",
+          "source": [
+            {
+              "context": "src",
+              "element": "medication",
+              "variable": "medication"
+            }
+          ],
+          "target": [
+            {
+              "context": "bundle",
+              "contextType": "variable",
+              "element": "entry",
+              "variable": "entry"
+            },
+            {
+              "contextType": "variable",
+              "variable": "uid",
+              "transform": "uuid"
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "fullUrl",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "urn:uuid:"
+                },
+                {
+                  "valueId": "uid"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "resource",
+              "variable": "request",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "MedicationRequest"
+                }
+              ]
+            },
+            {
+              "context": "entry",
+              "contextType": "variable",
+              "element": "request",
+              "variable": "entryRequest"
+            },
+            {
+              "context": "entryRequest",
+              "contextType": "variable",
+              "element": "method",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "POST"
+                }
+              ]
+            },
+            {
+              "context": "entryRequest",
+              "contextType": "variable",
+              "element": "url",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "MedicationRequest"
+                }
+              ]
+            },
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "activity",
+              "variable": "activity"
+            },
+            {
+              "context": "activity",
+              "contextType": "variable",
+              "element": "reference",
+              "variable": "reference"
+            },
+            {
+              "context": "reference",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "urn:uuid:"
+                },
+                {
+                  "valueId": "uid"
+                }
+              ]
+            }
+          ],
+          "rule": [
+            {
+              "name": "code",
+              "source": [
+                {
+                  "context": "medication",
+                  "element": "code",
+                  "variable": "code"
+                }
+              ],
+              "rule": [
+                {
+                  "name": "display",
+                  "source": [
+                    {
+                      "context": "code",
+                      "element": "text",
+                      "variable": "text"
+                    }
+                  ],
+                  "target": [
+                    {
+                      "context": "reference",
+                      "contextType": "variable",
+                      "element": "display",
+                      "transform": "copy",
+                      "parameter": [
+                        {
+                          "valueId": "text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "fill",
+              "source": [
+                {
+                  "context": "medication"
+                }
+              ],
+              "dependent": [
+                {
+                  "name": "MedicationRequest",
+                  "variable": [
+                    "src",
+                    "medication",
+                    "request"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "source": [
+            {
+              "context": "src",
+              "element": "activity",
+              "variable": "srcActivity"
+            }
+          ],
+          "target": [
+            {
+              "context": "plan",
+              "contextType": "variable",
+              "element": "activity",
+              "variable": "activity"
+            },
+            {
+              "context": "activity",
+              "contextType": "variable",
+              "element": "detail",
+              "variable": "detail"
+            }
+          ],
+          "rule": [
+            {
+              "name": "code",
+              "source": [
+                {
+                  "context": "srcActivity",
+                  "element": "code",
+                  "variable": "code"
+                }
+              ],
+              "target": [
+                {
+                  "context": "detail",
+                  "contextType": "variable",
+                  "element": "code",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "code"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "status",
+              "source": [
+                {
+                  "context": "srcActivity",
+                  "element": "status",
+                  "variable": "status"
+                }
+              ],
+              "target": [
+                {
+                  "context": "detail",
+                  "contextType": "variable",
+                  "element": "status",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "status"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "description",
+              "source": [
+                {
+                  "context": "srcActivity",
+                  "element": "description",
+                  "variable": "description"
+                }
+              ],
+              "target": [
+                {
+                  "context": "detail",
+                  "contextType": "variable",
+                  "element": "description",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "description"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Goal",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "ManagementPlan",
+          "mode": "source"
+        },
+        {
+          "name": "goal",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Goal",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "profile",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "meta",
+              "variable": "meta"
+            },
+            {
+              "context": "meta",
+              "contextType": "variable",
+              "element": "profile",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lifecycleStatus",
+          "source": [
+            {
+              "context": "goal",
+              "element": "lifecycleStatus",
+              "variable": "status"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "lifecycleStatus",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "status"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "description",
+          "source": [
+            {
+              "context": "goal",
+              "element": "description",
+              "variable": "description"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "description",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "description"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subject",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient",
+              "variable": "patient"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "subject",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "patient"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "source": [
+            {
+              "context": "goal",
+              "element": "target",
+              "variable": "target"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "target",
+              "variable": "tgtTarget"
+            }
+          ],
+          "rule": [
+            {
+              "name": "measure",
+              "source": [
+                {
+                  "context": "target",
+                  "element": "measure",
+                  "variable": "measure"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtTarget",
+                  "contextType": "variable",
+                  "element": "measure",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "measure"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "detail",
+              "source": [
+                {
+                  "context": "target",
+                  "element": "detailQuantity",
+                  "variable": "quantity"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtTarget",
+                  "contextType": "variable",
+                  "element": "detail",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "quantity"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "due",
+              "source": [
+                {
+                  "context": "target",
+                  "element": "dueDate",
+                  "variable": "due"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtTarget",
+                  "contextType": "variable",
+                  "element": "due",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "due"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "statusDate",
+          "source": [
+            {
+              "context": "goal",
+              "element": "statusDate",
+              "variable": "statusDate"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "statusDate",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "statusDate"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "expressedBy",
+          "source": [
+            {
+              "context": "goal",
+              "element": "expressedBy",
+              "variable": "expressedBy"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "expressedBy",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "expressedBy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MedicationRequest",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "ManagementPlan",
+          "mode": "source"
+        },
+        {
+          "name": "medication",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "MedicationRequest",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "profile",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "meta",
+              "variable": "meta"
+            },
+            {
+              "context": "meta",
+              "contextType": "variable",
+              "element": "profile",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "status",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "active"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "source": [
+            {
+              "context": "medication",
+              "element": "intent",
+              "variable": "intent"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "intent",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "intent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "medication",
+          "source": [
+            {
+              "context": "medication",
+              "element": "code",
+              "variable": "code"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "medication",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "code"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subject",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient",
+              "variable": "patient"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "subject",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "patient"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "authoredOn",
+          "source": [
+            {
+              "context": "medication",
+              "element": "authoredOn",
+              "variable": "authoredOn"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "authoredOn",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "authoredOn"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "requester",
+          "source": [
+            {
+              "context": "medication",
+              "element": "requester",
+              "variable": "requester"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "requester",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "requester"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reason",
+          "source": [
+            {
+              "context": "medication",
+              "element": "reason",
+              "variable": "reason"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "reasonReference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "reason"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dosageInstruction",
+          "source": [
+            {
+              "context": "medication",
+              "element": "dosageInstruction",
+              "variable": "dosage"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "dosageInstruction",
+              "variable": "tgtDosage"
+            }
+          ],
+          "rule": [
+            {
+              "name": "text",
+              "source": [
+                {
+                  "context": "dosage",
+                  "element": "text",
+                  "variable": "text"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtDosage",
+                  "contextType": "variable",
+                  "element": "text",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "timing",
+              "source": [
+                {
+                  "context": "dosage",
+                  "element": "timing",
+                  "variable": "timing"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtDosage",
+                  "contextType": "variable",
+                  "element": "timing",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "timing"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "route",
+              "source": [
+                {
+                  "context": "dosage",
+                  "element": "route",
+                  "variable": "route"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtDosage",
+                  "contextType": "variable",
+                  "element": "route",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "route"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dose",
+              "source": [
+                {
+                  "context": "dosage",
+                  "element": "dose",
+                  "variable": "dose"
+                }
+              ],
+              "target": [
+                {
+                  "context": "tgtDosage",
+                  "contextType": "variable",
+                  "element": "doseAndRate",
+                  "variable": "doseAndRate"
+                },
+                {
+                  "context": "doseAndRate",
+                  "contextType": "variable",
+                  "element": "dose",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "dose"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

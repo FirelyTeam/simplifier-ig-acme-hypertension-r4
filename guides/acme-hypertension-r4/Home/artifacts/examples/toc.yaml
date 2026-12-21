@@ -42,5 +42,9 @@
   filename: ht-practitioner-chen.page.md
 - name: ht-practitioner-smith
   filename: ht-practitioner-smith.page.md
+- name: ht-sm-blood-pressure-result
+  filename: ht-sm-blood-pressure-result.page.md
+- name: ht-sm-management-plan-result
+  filename: ht-sm-management-plan-result.page.md
 - name: ht-weekly-check-in-williams-mar09
   filename: ht-weekly-check-in-williams-mar09.page.md
