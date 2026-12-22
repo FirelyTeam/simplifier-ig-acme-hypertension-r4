@@ -1,0 +1,40 @@
+/// url = "https://fake-acme.org/fhir/StructureMap/ht-sm-blood-pressure"
+/// name = "HtSmBloodPressure"
+/// title = "Map: BloodPressureReading to HtBloodPressure"
+/// status = "draft"
+/// publisher = "ACME"
+/// description = "Transforms a blood pressure reading in the shape of the BloodPressureReading logical model, as a home monitor or device platform sends it, into an Observation that conforms to HtBloodPressure."
+
+uses "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure" alias BloodPressureReading as source
+uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as target
+
+group BloodPressure(source src : BloodPressureReading, target tgt : Observation) {
+  src -> tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure' "profile";
+  src.status as status -> tgt.status = status "status";
+  // Fixed by the vital signs blood pressure profile, not in the source
+  src -> tgt.category as category, category.coding as coding,
+         coding.system = 'http://terminology.hl7.org/CodeSystem/observation-category',
+         coding.code = 'vital-signs', coding.display = 'Vital Signs' "category";
+  src -> tgt.code as code, code.coding as coding,
+         coding.system = 'http://loinc.org', coding.code = '85354-9',
+         coding.display = 'Blood pressure panel with all children optional', code.text = 'Blood pressure' "code";
+  src.patient as patient -> tgt.subject = patient "subject";
+  src.performer as performer -> tgt.performer = performer "performer";
+  src.effectiveDateTime as effective -> tgt.effective = effective "effective";
+  src.method as method -> tgt.method = method "method";
+  src.systolic as systolic -> tgt.component as component, component.code as code, code.coding as coding,
+         coding.system = 'http://loinc.org', coding.code = '8480-6',
+         coding.display = 'Systolic blood pressure' then Pressure(systolic, component) "systolic";
+  src.diastolic as diastolic -> tgt.component as component, component.code as code, code.coding as coding,
+         coding.system = 'http://loinc.org', coding.code = '8462-4',
+         coding.display = 'Diastolic blood pressure' then Pressure(diastolic, component) "diastolic";
+}
+
+// A systolic or diastolic value becomes the component's valueQuantity, coded in UCUM
+group Pressure(source pressure, target component) {
+  pressure -> component.value = create('Quantity') as quantity then {
+    pressure.value as value -> quantity.value = value "value";
+    pressure.unit as unit -> quantity.unit = unit "unit";
+    pressure -> quantity.system = 'http://unitsofmeasure.org', quantity.code = 'mm[Hg]' "ucum";
+  } "quantity";
+}

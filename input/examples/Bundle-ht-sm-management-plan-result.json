@@ -1,0 +1,336 @@
+{
+  "resourceType": "Bundle",
+  "id": "ht-sm-management-plan-result",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:25f58efc-7696-5243-818d-f912461e6137",
+      "resource": {
+        "resourceType": "CarePlan",
+        "meta": {
+          "profile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ht-care-plan"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://fake-acme.org/fhir/careplans",
+            "value": "CP-2025-HT-002"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "736286003",
+                "display": "Hypertension clinical management plan"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/ht-patient-williams",
+          "display": "Robert James Williams"
+        },
+        "period": {
+          "start": "2025-01-05",
+          "end": "2025-07-05"
+        },
+        "created": "2025-01-05T09:45:00-06:00",
+        "author": {
+          "reference": "Practitioner/ht-practitioner-chen",
+          "display": "Dr. Emily Lin Chen"
+        },
+        "addresses": [
+          {
+            "reference": "Condition/ht-condition-williams-hypertension",
+            "display": "Hypertensive disorder"
+          }
+        ],
+        "goal": [
+          {
+            "reference": "urn:uuid:82210094-6eb2-538c-9049-40be592bc56e",
+            "display": "Achieve and maintain blood pressure below 135/85 mmHg"
+          }
+        ],
+        "activity": [
+          {
+            "reference": {
+              "reference": "urn:uuid:1b19fec3-c673-59b0-8513-a982c24cf031",
+              "display": "Amlodipine 5mg tablet"
+            }
+          },
+          {
+            "reference": {
+              "reference": "urn:uuid:e2dcc3ee-f23f-563f-a4fe-4025ea8ba8d9",
+              "display": "Hydrochlorothiazide 12.5mg tablet"
+            }
+          },
+          {
+            "detail": {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "135840009",
+                    "display": "Blood pressure monitoring"
+                  }
+                ],
+                "text": "Home blood pressure monitoring"
+              },
+              "status": "in-progress",
+              "description": "Measure and record blood pressure daily in the morning using home monitor, log results in patient portal"
+            }
+          },
+          {
+            "detail": {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "183063000",
+                    "display": "Low salt diet education"
+                  }
+                ],
+                "text": "DASH diet and sodium reduction"
+              },
+              "status": "in-progress",
+              "description": "Follow DASH eating plan, limit sodium to less than 2000mg daily, increase fruits and vegetables"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CarePlan"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:82210094-6eb2-538c-9049-40be592bc56e",
+      "resource": {
+        "resourceType": "Goal",
+        "meta": {
+          "profile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ht-goal"
+          ]
+        },
+        "lifecycleStatus": "active",
+        "description": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "315612005",
+              "display": "Target systolic blood pressure"
+            }
+          ],
+          "text": "Achieve and maintain blood pressure below 135/85 mmHg"
+        },
+        "subject": {
+          "reference": "Patient/ht-patient-williams",
+          "display": "Robert James Williams"
+        },
+        "target": [
+          {
+            "measure": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "detailQuantity": {
+              "value": 135,
+              "comparator": "<",
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            },
+            "dueDate": "2025-07-05"
+          },
+          {
+            "measure": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "detailQuantity": {
+              "value": 85,
+              "comparator": "<",
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            },
+            "dueDate": "2025-07-05"
+          }
+        ],
+        "statusDate": "2025-01-05",
+        "expressedBy": {
+          "reference": "Practitioner/ht-practitioner-chen",
+          "display": "Dr. Emily Lin Chen"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Goal"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1b19fec3-c673-59b0-8513-a982c24cf031",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://fake-acme.org/fhir/CodeSystem/ht-antihypertensive-medications",
+              "code": "ACME-MED-002",
+              "display": "Amlodipine"
+            }
+          ],
+          "text": "Amlodipine 5mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/ht-patient-williams",
+          "display": "Robert James Williams"
+        },
+        "authoredOn": "2025-01-05T09:45:00-06:00",
+        "requester": {
+          "reference": "Practitioner/ht-practitioner-chen",
+          "display": "Dr. Emily Lin Chen"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/ht-condition-williams-hypertension",
+            "display": "Hypertensive disorder"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "Take 5mg by mouth once daily",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e2dcc3ee-f23f-563f-a4fe-4025ea8ba8d9",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ht-medication-request"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://fake-acme.org/fhir/CodeSystem/ht-antihypertensive-medications",
+              "code": "ACME-MED-005",
+              "display": "Hydrochlorothiazide"
+            }
+          ],
+          "text": "Hydrochlorothiazide 12.5mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/ht-patient-williams",
+          "display": "Robert James Williams"
+        },
+        "authoredOn": "2025-02-25T10:30:00-06:00",
+        "requester": {
+          "reference": "Practitioner/ht-practitioner-chen",
+          "display": "Dr. Emily Lin Chen"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/ht-condition-williams-hypertension",
+            "display": "Hypertensive disorder"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "Take 12.5mg by mouth once daily in the morning",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d",
+                "when": [
+                  "MORN"
+                ]
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 12.5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

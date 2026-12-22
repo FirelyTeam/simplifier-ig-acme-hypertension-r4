@@ -19,6 +19,7 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 |------|---------|
 | Profiles | Patient and Practitioner (derived from the ACME base profiles), Condition, CarePlan, Goal, MedicationRequest, Observation (blood pressure) |
 | Logical models | The clinical data model, written in FHIR Shorthand, with ConceptMaps to the profiles |
+| StructureMaps | Two maps in the FHIR Mapping Language that turn JSON in the shape of a logical model into FHIR: a blood pressure reading, and a management plan into a transaction Bundle |
 | Terminology | CodeSystem and ValueSets for antihypertensive medications, blood pressure methods, hypertensive disorders and management goals |
 | CapabilityStatements | The patient app and the practitioner app |
 | Actors and obligations | ActorDefinitions for both apps (in FSH, as R4 `Basic` resources via `hl7.fhir.uv.xver-r5.r4`), with obligations on every profiled element |
@@ -69,7 +70,8 @@ See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme
 ├── input/
 │   ├── resources/                # Profiles, terminology, CapabilityStatements, Questionnaire
 │   ├── examples/                 # Example instances
-│   └── fsh/                      # FHIR Shorthand: logical models, ConceptMaps and actors
+│   ├── fsh/                      # FHIR Shorthand: logical models, ConceptMaps and actors
+│   └── maps/                     # StructureMaps in FML, with a sample source each
 ├── fsh-generated/                # SUSHI output - do not edit
 ├── sushi-config.yaml             # SUSHI settings (FSH only, no IG Publisher)
 ├── scripts/                      # Build scripts; templates/ holds the artifact page templates
@@ -87,7 +89,7 @@ Needs Python 3.9+ with PyYAML, [SUSHI](https://fshschool.org/docs/sushi/) and [F
 ./scripts/build.ps1 -Sync    # ... and sync with the linked Simplifier project
 ```
 
-`python scripts/build_ig.py` on its own only regenerates the guide. See [scripts/ig-tooling.md](scripts/ig-tooling.md) for details.
+`python scripts/build_ig.py` on its own only regenerates the guide. After changing a map in `input/maps/`, run `python scripts/build_maps.py` (needs Java) before the build. See [scripts/ig-tooling.md](scripts/ig-tooling.md) for details.
 
 ### Building further
 

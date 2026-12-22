@@ -1,0 +1,571 @@
+{
+  "resourceType": "StructureMap",
+  "id": "ht-sm-blood-pressure",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><pre>/// url = \"https://fake-acme.org/fhir/StructureMap/ht-sm-blood-pressure\"\n/// name = \"HtSmBloodPressure\"\n/// title = \"Map: BloodPressureReading to HtBloodPressure\"\n/// status = \"draft\"\n/// publisher = \"ACME\"\n/// description = \"Transforms a blood pressure reading in the shape of the BloodPressureReading logical model, as a home monitor or device platform sends it, into an Observation that conforms to HtBloodPressure.\"\n\nuses \"https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure\" alias BloodPressureReading as source\nuses \"http://hl7.org/fhir/StructureDefinition/Observation\" alias Observation as target\n\ngroup BloodPressure(source src : BloodPressureReading, target tgt : Observation) {\n  src -&gt; tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure' \"profile\";\n  src.status as status -&gt; tgt.status = status \"status\";\n  // Fixed by the vital signs blood pressure profile, not in the source\n  src -&gt; tgt.category as category, category.coding as coding,\n         coding.system = 'http://terminology.hl7.org/CodeSystem/observation-category',\n         coding.code = 'vital-signs', coding.display = 'Vital Signs' \"category\";\n  src -&gt; tgt.code as code, code.coding as coding,\n         coding.system = 'http://loinc.org', coding.code = '85354-9',\n         coding.display = 'Blood pressure panel with all children optional', code.text = 'Blood pressure' \"code\";\n  src.patient as patient -&gt; tgt.subject = patient \"subject\";\n  src.performer as performer -&gt; tgt.performer = performer \"performer\";\n  src.effectiveDateTime as effective -&gt; tgt.effective = effective \"effective\";\n  src.method as method -&gt; tgt.method = method \"method\";\n  src.systolic as systolic -&gt; tgt.component as component, component.code as code, code.coding as coding,\n         coding.system = 'http://loinc.org', coding.code = '8480-6',\n         coding.display = 'Systolic blood pressure' then Pressure(systolic, component) \"systolic\";\n  src.diastolic as diastolic -&gt; tgt.component as component, component.code as code, code.coding as coding,\n         coding.system = 'http://loinc.org', coding.code = '8462-4',\n         coding.display = 'Diastolic blood pressure' then Pressure(diastolic, component) \"diastolic\";\n}\n\n// A systolic or diastolic value becomes the component's valueQuantity, coded in UCUM\ngroup Pressure(source pressure, target component) {\n  pressure -&gt; component.value = create('Quantity') as quantity then {\n    pressure.value as value -&gt; quantity.value = value \"value\";\n    pressure.unit as unit -&gt; quantity.unit = unit \"unit\";\n    pressure -&gt; quantity.system = 'http://unitsofmeasure.org', quantity.code = 'mm[Hg]' \"ucum\";\n  } \"quantity\";\n}\n</pre></div>"
+  },
+  "url": "https://fake-acme.org/fhir/StructureMap/ht-sm-blood-pressure",
+  "name": "HtSmBloodPressure",
+  "title": "Map: BloodPressureReading to HtBloodPressure",
+  "status": "draft",
+  "publisher": "ACME",
+  "description": "Transforms a blood pressure reading in the shape of the BloodPressureReading logical model, as a home monitor or device platform sends it, into an Observation that conforms to HtBloodPressure.",
+  "structure": [
+    {
+      "url": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
+      "mode": "source",
+      "alias": "BloodPressureReading"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "mode": "target",
+      "alias": "Observation"
+    }
+  ],
+  "group": [
+    {
+      "name": "BloodPressure",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "BloodPressureReading",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Observation",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "profile",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "meta",
+              "variable": "meta"
+            },
+            {
+              "context": "meta",
+              "contextType": "variable",
+              "element": "profile",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "source": [
+            {
+              "context": "src",
+              "element": "status",
+              "variable": "status"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "status",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "status"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "category",
+              "variable": "category"
+            },
+            {
+              "context": "category",
+              "contextType": "variable",
+              "element": "coding",
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "http://terminology.hl7.org/CodeSystem/observation-category"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "vital-signs"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "display",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Vital Signs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "code",
+          "source": [
+            {
+              "context": "src"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "code",
+              "variable": "code"
+            },
+            {
+              "context": "code",
+              "contextType": "variable",
+              "element": "coding",
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "http://loinc.org"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "85354-9"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "display",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Blood pressure panel with all children optional"
+                }
+              ]
+            },
+            {
+              "context": "code",
+              "contextType": "variable",
+              "element": "text",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Blood pressure"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subject",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient",
+              "variable": "patient"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "subject",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "patient"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "performer",
+          "source": [
+            {
+              "context": "src",
+              "element": "performer",
+              "variable": "performer"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "performer",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "performer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "effective",
+          "source": [
+            {
+              "context": "src",
+              "element": "effectiveDateTime",
+              "variable": "effective"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "effective",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "effective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "method",
+          "source": [
+            {
+              "context": "src",
+              "element": "method",
+              "variable": "method"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "method",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "method"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "systolic",
+          "source": [
+            {
+              "context": "src",
+              "element": "systolic",
+              "variable": "systolic"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "component",
+              "variable": "component"
+            },
+            {
+              "context": "component",
+              "contextType": "variable",
+              "element": "code",
+              "variable": "code"
+            },
+            {
+              "context": "code",
+              "contextType": "variable",
+              "element": "coding",
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "http://loinc.org"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "8480-6"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "display",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Systolic blood pressure"
+                }
+              ]
+            }
+          ],
+          "dependent": [
+            {
+              "name": "Pressure",
+              "variable": [
+                "systolic",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "diastolic",
+          "source": [
+            {
+              "context": "src",
+              "element": "diastolic",
+              "variable": "diastolic"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "component",
+              "variable": "component"
+            },
+            {
+              "context": "component",
+              "contextType": "variable",
+              "element": "code",
+              "variable": "code"
+            },
+            {
+              "context": "code",
+              "contextType": "variable",
+              "element": "coding",
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "http://loinc.org"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "8462-4"
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "display",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "Diastolic blood pressure"
+                }
+              ]
+            }
+          ],
+          "dependent": [
+            {
+              "name": "Pressure",
+              "variable": [
+                "diastolic",
+                "component"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pressure",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "pressure",
+          "mode": "source"
+        },
+        {
+          "name": "component",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "quantity",
+          "source": [
+            {
+              "context": "pressure"
+            }
+          ],
+          "target": [
+            {
+              "context": "component",
+              "contextType": "variable",
+              "element": "value",
+              "variable": "quantity",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Quantity"
+                }
+              ]
+            }
+          ],
+          "rule": [
+            {
+              "name": "value",
+              "source": [
+                {
+                  "context": "pressure",
+                  "element": "value",
+                  "variable": "value"
+                }
+              ],
+              "target": [
+                {
+                  "context": "quantity",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "value"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "unit",
+              "source": [
+                {
+                  "context": "pressure",
+                  "element": "unit",
+                  "variable": "unit"
+                }
+              ],
+              "target": [
+                {
+                  "context": "quantity",
+                  "contextType": "variable",
+                  "element": "unit",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "unit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ucum",
+              "source": [
+                {
+                  "context": "pressure"
+                }
+              ],
+              "target": [
+                {
+                  "context": "quantity",
+                  "contextType": "variable",
+                  "element": "system",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "http://unitsofmeasure.org"
+                    }
+                  ]
+                },
+                {
+                  "context": "quantity",
+                  "contextType": "variable",
+                  "element": "code",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "mm[Hg]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+/// url = "https://fake-acme.org/fhir/StructureMap/ht-sm-management-plan"
+/// name = "HtSmManagementPlan"
+/// title = "Map: HypertensionManagementPlan to a transaction Bundle"
+/// status = "draft"
+/// publisher = "ACME"
+/// description = "Transforms a management plan in the shape of the HypertensionManagementPlan logical model, as an EHR exports it, into a transaction Bundle: an HtCarePlan, an HtGoal per goal and an HtMedicationRequest per medication. The care plan refers to the goals and medication requests by their entries' urn:uuid, which the server replaces with the ids it assigns."
+
+uses "https://fake-acme.org/fhir/StructureDefinition/ht-lm-management-plan" alias ManagementPlan as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/CarePlan" alias CarePlan as target
+uses "http://hl7.org/fhir/StructureDefinition/Goal" alias Goal as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicationRequest" alias MedicationRequest as target
+
+group ManagementPlan(source src : ManagementPlan, target bundle : Bundle) {
+  src -> bundle.type = 'transaction' "type";
+  src -> bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),
+         entry.resource = create('CarePlan') as plan,
+         entry.request as request, request.method = 'POST', request.url = 'CarePlan'
+         then CarePlan(src, plan, bundle) "carePlan";
+}
+
+group CarePlan(source src : ManagementPlan, target plan : CarePlan, target bundle : Bundle) {
+  src -> plan.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-care-plan' "profile";
+  src.identifier as identifier -> plan.identifier = identifier "identifier";
+  src.status as status -> plan.status = status "status";
+  // Not in the logical model: a management plan is always a plan
+  src -> plan.intent = 'plan' "intent";
+  src.category as category -> plan.category = category "category";
+  src.patient as patient -> plan.subject = patient "subject";
+  src.period as period -> plan.period = period "period";
+  src.created as created -> plan.created = created "created";
+  src.author as author -> plan.author = author "author";
+  src.condition as condition -> plan.addresses = condition "addresses";
+  // Each goal becomes a Goal entry that CarePlan.goal refers to
+  src.goal as goal -> bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),
+         entry.resource = create('Goal') as tgtGoal,
+         entry.request as request, request.method = 'POST', request.url = 'Goal',
+         plan.goal as reference, reference.reference = append('urn:uuid:', uid) then {
+    goal.description as description then {
+      description.text as text -> reference.display = text "display";
+    } "description";
+    goal then Goal(src, goal, tgtGoal) "fill";
+  } "goal";
+  // Each medication becomes a MedicationRequest entry that a CarePlan activity refers to
+  src.medication as medication -> bundle.entry as entry, uuid() as uid, entry.fullUrl = append('urn:uuid:', uid),
+         entry.resource = create('MedicationRequest') as request,
+         entry.request as entryRequest, entryRequest.method = 'POST', entryRequest.url = 'MedicationRequest',
+         plan.activity as activity, activity.reference as reference, reference.reference = append('urn:uuid:', uid) then {
+    medication.code as code then {
+      code.text as text -> reference.display = text "display";
+    } "code";
+    medication then MedicationRequest(src, medication, request) "fill";
+  } "medication";
+  src.activity as srcActivity -> plan.activity as activity, activity.detail as detail then {
+    srcActivity.code as code -> detail.code = code "code";
+    srcActivity.status as status -> detail.status = status "status";
+    srcActivity.description as description -> detail.description = description "description";
+  } "activity";
+}
+
+group Goal(source src : ManagementPlan, source goal, target tgt : Goal) {
+  src -> tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-goal' "profile";
+  goal.lifecycleStatus as status -> tgt.lifecycleStatus = status "lifecycleStatus";
+  goal.description as description -> tgt.description = description "description";
+  // The plan's patient is the subject of each goal
+  src.patient as patient -> tgt.subject = patient "subject";
+  goal.target as target -> tgt.target as tgtTarget then {
+    target.measure as measure -> tgtTarget.measure = measure "measure";
+    target.detailQuantity as quantity -> tgtTarget.detail = quantity "detail";
+    target.dueDate as due -> tgtTarget.due = due "due";
+  } "target";
+  goal.statusDate as statusDate -> tgt.statusDate = statusDate "statusDate";
+  goal.expressedBy as expressedBy -> tgt.expressedBy = expressedBy "expressedBy";
+}
+
+group MedicationRequest(source src : ManagementPlan, source medication, target tgt : MedicationRequest) {
+  src -> tgt.meta as meta, meta.profile = 'https://fake-acme.org/fhir/StructureDefinition/ht-medication-request' "profile";
+  // Not in the logical model: a medication in the plan is taken to be active
+  src -> tgt.status = 'active' "status";
+  medication.intent as intent -> tgt.intent = intent "intent";
+  medication.code as code -> tgt.medication = code "medication";
+  // The plan's patient is the subject of each medication request
+  src.patient as patient -> tgt.subject = patient "subject";
+  medication.authoredOn as authoredOn -> tgt.authoredOn = authoredOn "authoredOn";
+  medication.requester as requester -> tgt.requester = requester "requester";
+  medication.reason as reason -> tgt.reasonReference = reason "reason";
+  medication.dosageInstruction as dosage -> tgt.dosageInstruction as tgtDosage then {
+    dosage.text as text -> tgtDosage.text = text "text";
+    dosage.timing as timing -> tgtDosage.timing = timing "timing";
+    dosage.route as route -> tgtDosage.route = route "route";
+    dosage.dose as dose -> tgtDosage.doseAndRate as doseAndRate, doseAndRate.dose = dose "dose";
+  } "dosageInstruction";
+}

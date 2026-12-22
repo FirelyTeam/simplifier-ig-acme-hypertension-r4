@@ -1,0 +1,26 @@
+{
+  "resourceType": "https://fake-acme.org/fhir/StructureDefinition/ht-lm-blood-pressure",
+  "patient": {
+    "reference": "Patient/ht-patient-williams",
+    "display": "Robert James Williams"
+  },
+  "effectiveDateTime": "2025-05-12T07:40:00-05:00",
+  "method": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "95691000146106",
+        "display": "Measurement of blood pressure using automatic blood pressure monitor"
+      }
+    ]
+  },
+  "systolic": {
+    "value": 128,
+    "unit": "mmHg"
+  },
+  "diastolic": {
+    "value": 80,
+    "unit": "mmHg"
+  },
+  "status": "final"
+}
