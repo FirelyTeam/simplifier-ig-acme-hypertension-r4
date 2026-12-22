@@ -11,7 +11,8 @@ topic: change-log
 <ul>
   <li><a href="#change-log">Change log</a>
     <ul>
-    <li><a href="#unreleased">1.3.0 (2026-12-22)</a></li>
+    <li><a href="#unreleased">Unreleased</a></li>
+    <li><a href="#unreleased-2">1.3.0 (2026-12-22)</a></li>
     <li><a href="#1-2-0-2026-12-10">1.2.0 (2026-12-10)</a></li>
     <li><a href="#1-1-0-2026-12-10">1.1.0 (2026-12-10)</a></li>
     <li><a href="#1-0-1-2026-12-09">1.0.1 (2026-12-09)</a></li>
@@ -23,7 +24,11 @@ topic: change-log
 
 ## Change log {#change-log}
 
-### 1.3.0 (2026-12-22) {#unreleased}
+### Unreleased {#unreleased}
+
+<!-- Add the changes for the next version here. -->
+
+### 1.3.0 (2026-12-22) {#unreleased-2}
 
 Two StructureMaps show how a system that holds its data in the shape of a logical model can send it as FHIR. Each comes with a sample source and the FHIR it produces as an example.
 
