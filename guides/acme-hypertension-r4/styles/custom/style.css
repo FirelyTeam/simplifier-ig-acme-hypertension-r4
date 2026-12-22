@@ -2094,38 +2094,33 @@ h3 { font-size: 17px; }
 #segment-breadcrumb, #segment-breadcrumb > .container { background-color: var(--acme-paper); }
 .breadcrumb { font-size: 13px; }
 
-/* --- Publish box: the 'fictional organisation' notice --- */
-#publish-box {
-    border: none;
-    border-left: 4px solid var(--acme-yellow);
-    padding: 8px 12px;
-    border-radius: 2px;
-}
-
-/* --- Versions banner ({{ dynamic:versions-banner }}): shaped like the publish box, coloured per state.
-       Simplifier's own colours are in styles/dependencies/common/main.min.css. --- */
-.simplifier-dynamic-content.versions-banner.preview,
-.simplifier-dynamic-content.versions-banner.latest,
-.simplifier-dynamic-content.versions-banner.not-latest {
-    border: none;
-    border-left: 4px solid var(--acme-cyan);
-    border-radius: 2px;
-    padding: 8px 12px;
+/* --- Notice above every page: the versions banner ({{ dynamic:versions-banner }}) and the publish box in one box.
+       Red on an outdated version. Simplifier's own banner colours are in styles/dependencies/common/main.min.css. --- */
+.acme-notice {
     margin-bottom: 10px;
-    min-height: 0;
-    color: var(--acme-text);
-    background-color: #eaf7fb;
+    padding: 8px 12px;
+    border-left: 4px solid var(--acme-yellow);
+    border-radius: 2px;
+    background-color: var(--publish-box-bg-color);
 }
 
-.simplifier-dynamic-content.versions-banner.latest {
-    border-left-color: var(--acme-navy);
-    background-color: var(--acme-paper);
-}
-
-.simplifier-dynamic-content.versions-banner.not-latest {
+.acme-notice:has(.versions-banner.not-latest) {
     border-left-color: var(--acme-red);
     background-color: var(--stu-note-background-color);
 }
+
+.acme-notice #publish-box,
+.acme-notice .simplifier-dynamic-content.versions-banner:is(.preview, .latest, .not-latest) {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-height: 0;
+    color: var(--acme-text);
+    background: none;
+}
+
+.acme-notice .simplifier-dynamic-content.versions-banner:is(.preview, .latest, .not-latest) { margin-bottom: 4px; }
+.acme-notice .versions-banner a { color: var(--acme-navy); font-weight: 700; text-decoration: underline; }
 
 /* --- Footer --- */
 #segment-footer > .container .inner-wrapper { padding: 28px 20px; }
@@ -2376,6 +2371,37 @@ html:has(.acme-diagram-dialog[open]) { overflow: hidden; }  /* no page scrolling
     background: #f1f4f5;
     color: #9aa7ad;
 }
+
+/* The filter menus beside them (filters, and one per extension such as obligations): a button in the same style, and
+   a menu in the colours of this style */
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button.resource-filters-toggle {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--acme-navy);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--acme-navy);
+    font: 500 13px/1.4 var(--acme-font-body);
+}
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button.resource-filters-toggle:is(:hover, [aria-expanded="true"]) { background: #eaf1f4; }
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button.resource-filters-toggle:focus-visible { outline: 2px solid var(--acme-cyan); outline-offset: 1px; }
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .resource-filters-menu {
+    border-color: var(--acme-line);
+    border-radius: 4px;
+    font-family: var(--acme-font-body);
+    accent-color: var(--acme-navy);
+}
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .resource-filters-option:hover { background: #eaf1f4; }
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) :is(.resource-filters-separator, .extension-filter-field) { border-top-color: #e5e5e5; }
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button:is(.resource-filters-clear, .extension-filter-clear) {
+    padding: 0 0.5rem;
+    border: 1px solid var(--acme-navy);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--acme-navy);
+    font: 500 11px/1.6 var(--acme-font-body);
+}
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button:is(.resource-filters-clear, .extension-filter-clear):hover { background: #eaf1f4; }
+:is(.stu3-treetable, .filtered-rendering) .treetable-buttons :is(.resource-filters, .extension-filter) .tree-button:is(.resource-filters-clear, .extension-filter-clear):disabled { border-color: #d0d0d0; background: #f3f3f3; color: #767676; }
 
 @media print {
     .acme-diagram-expand, .acme-diagram-dialog { display: none !important; }

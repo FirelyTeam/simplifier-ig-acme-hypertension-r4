@@ -32,6 +32,11 @@ Two StructureMaps show how a system that holds its data in the shape of a logica
 - Map: BloodPressureReading to HtBloodPressure (`ht-sm-blood-pressure`): a reading from a home monitor becomes an Observation.
 - Map: HypertensionManagementPlan to a transaction Bundle (`ht-sm-management-plan`): a plan from the EHR becomes a CarePlan with its Goals and MedicationRequests.
 
+Changes to the look of the guide:
+
+- The version banner and the notice that ACME is fictional are now one box at the top of each page. It turns red on an outdated version.
+- The filters and obligations buttons have the same style as the diff, hybrid and snapshot buttons.
+
 ### 1.2.0 (2026-12-10) {#1-2-0-2026-12-10}
 
 Four profiles have new invariants. They are warnings, so every instance that was valid stays valid.
